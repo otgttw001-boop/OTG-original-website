@@ -73,7 +73,27 @@ export const PRODUCTS = [
     price: 22000,
     category: "tops",
     tag: "SUMMER",
-    image: "/products-ready/divine-graffiti-tanktop.jpg",
+    image: "/products-ready/divine-graffiti-tanktop-black.jpg",
+    colorImages: {
+      "Black": "/products-ready/divine-graffiti-tanktop-black.jpg",
+      "White": "/products-ready/divine-graffiti-tanktop-white.jpg",
+      "Sky Blue": "/products-ready/divine-graffiti-tanktop-sky-blue.jpg",
+      "Green": "/products-ready/divine-graffiti-tanktop-green.jpg",
+      "Yellow": "/products-ready/divine-graffiti-tanktop-yellow.jpg",
+      "Red": "/products-ready/divine-graffiti-tanktop-red.jpg",
+      "Pink": "/products-ready/divine-graffiti-tanktop-pink.jpg",
+      "Purple": "/products-ready/divine-graffiti-tanktop-purple.jpg",
+    },
+    images: [
+      "/products-ready/divine-graffiti-tanktop-black.jpg",
+      "/products-ready/divine-graffiti-tanktop-white.jpg",
+      "/products-ready/divine-graffiti-tanktop-sky-blue.jpg",
+      "/products-ready/divine-graffiti-tanktop-green.jpg",
+      "/products-ready/divine-graffiti-tanktop-yellow.jpg",
+      "/products-ready/divine-graffiti-tanktop-red.jpg",
+      "/products-ready/divine-graffiti-tanktop-pink.jpg",
+      "/products-ready/divine-graffiti-tanktop-purple.jpg",
+    ],
     description: "Raw-edge cotton tank top featuring front Divine Graffiti screen print.",
     sizes: ["S", "M", "L", "XL"],
     colors: ["Black", "White", "Sky Blue", "Green", "Yellow", "Red", "Pink", "Purple"]
@@ -642,13 +662,6 @@ function HomePage({ setPage, setSelectedProduct }) {
     }
   }, []);
 
-  const vibrantProduct = PRODUCTS.find(p => p.category === "tees" || p.category === "polos");
-  const collections = [
-    { key: "vibrant", label: "Vibrant", sub: "Tees & Polos", img: vibrantProduct?.image },
-    { key: "girls", label: "Girls Only", sub: "Feminine Drops", img: PRODUCTS.find(p=>p.category==="girls"&&p.price>0)?.image },
-    { key: "bottoms", label: "Bottoms", sub: "Sweats & More", img: PRODUCTS.find(p=>p.category==="bottoms")?.image },
-    { key: "accessories", label: "Accessories", sub: "Caps, Belts & Socks", img: PRODUCTS.find(p=>p.category==="accessories"&&p.price>0)?.image },
-  ];
   const featured = PRODUCTS.filter(p => p.price > 0).slice(0, 4);
 
   const handleVideoError = (e) => {
@@ -693,36 +706,11 @@ function HomePage({ setPage, setSelectedProduct }) {
         </div>
       </section>
 
-      {/* COLLECTIONS */}
+      {/* DELIVERY BANNER */}
       <div style={{background:"var(--grey2)",padding:"0.6rem 0",textAlign:"center",borderBottom:"1px solid var(--grey3)"}}>
         <span style={{fontFamily:"'Space Mono',monospace",fontSize:"0.55rem",letterSpacing:"0.4em",color:"var(--green-bright)"}}>
           NATIONWIDE DELIVERY WITHIN 5–7 WORKING DAYS · SECURE BACHS CHECKOUT
         </span>
-      </div>
-
-      <div style={{background:"var(--black)"}}>
-        <div className="section" style={{paddingBottom:"1rem"}}>
-          <div className="section-eyebrow">Browse by Category</div>
-          <h2 className="section-title">Collections</h2>
-          <div className="section-divider" />
-        </div>
-        <div className="collections-row" style={{maxWidth:"100%"}}>
-          {collections.map(col => (
-            <div key={col.key} className="collection-card" onClick={() => setPage("shop")}>
-              {col.img ? (
-                <img src={col.img} alt={col.label} />
-              ) : (
-                <div style={{width:"100%",height:"100%",background:`linear-gradient(135deg, var(--grey) 0%, var(--green-dim) 100%)`,display:"flex",alignItems:"center",justifyContent:"center"}}>
-                  <span style={{fontFamily:"'Boogaloo',cursive",fontSize:"3rem",opacity:0.2}}>{col.label[0]}</span>
-                </div>
-              )}
-              <div className="collection-card-overlay">
-                <div className="collection-card-name">{col.label}</div>
-                <div className="collection-card-count">{col.sub}</div>
-              </div>
-            </div>
-          ))}
-        </div>
       </div>
 
       {/* FEATURED */}
@@ -863,6 +851,24 @@ function ProductPage({ product, addToCart, setPage, openSizeGuide }) {
 
   const imgs = product.images?.length ? product.images : [product.image];
   const sizeStock = (s) => stock ? (stock[s] ?? 10) : 10;
+  const activeSrc = product.colorImages?.[color] || imgs[activeImg] || product.image;
+
+  const handleColorSelect = (c) => {
+    setColor(c);
+    const mappedImg = product.colorImages?.[c];
+    if (mappedImg) {
+      const idx = imgs.indexOf(mappedImg);
+      if (idx >= 0) setActiveImg(idx);
+    }
+  };
+
+  const handleThumbSelect = (img, i) => {
+    setActiveImg(i);
+    if (product.colorImages) {
+      const matched = Object.entries(product.colorImages).find(([, url]) => url === img);
+      if (matched) setColor(matched[0]);
+    }
+  };
 
   return (
     <div style={{paddingTop:"64px",background:"var(--black)",minHeight:"100vh"}}>
@@ -874,9 +880,10 @@ function ProductPage({ product, addToCart, setPage, openSizeGuide }) {
           {/* IMAGES */}
           <div className="product-images">
             <img 
+              key={activeSrc}
               className="product-main-img" 
-              src={imgs[activeImg]} 
-              alt={product.name} 
+              src={activeSrc} 
+              alt={`${product.name}${color ? ` - ${color}` : ""}`} 
               onError={(e) => {
                 e.target.style.display = 'none';
                 const parent = e.target.parentNode;
@@ -889,7 +896,7 @@ function ProductPage({ product, addToCart, setPage, openSizeGuide }) {
             {imgs.length > 1 && (
               <div className="product-thumbs">
                 {imgs.map((img, i) => (
-                  <img key={i} className={`product-thumb ${activeImg===i?"active":""}`} src={img} alt="" onClick={() => setActiveImg(i)} onError={e => e.target.style.opacity="0.2"} />
+                  <img key={i} className={`product-thumb ${activeSrc===img?"active":""}`} src={img} alt="" onClick={() => handleThumbSelect(img, i)} onError={e => e.target.style.opacity="0.2"} />
                 ))}
               </div>
             )}
@@ -914,7 +921,7 @@ function ProductPage({ product, addToCart, setPage, openSizeGuide }) {
                       key={c} 
                       className={`size-btn ${color===c?"selected":""}`}
                       style={{padding:"0.5rem 1.2rem",fontSize:"0.75rem",minWidth:"auto",height:"auto",width:"auto"}}
-                      onClick={() => setColor(c)}
+                      onClick={() => handleColorSelect(c)}
                     >
                       {c}
                     </button>
@@ -954,7 +961,7 @@ function ProductPage({ product, addToCart, setPage, openSizeGuide }) {
               <button className="qty-btn" onClick={() => setQty(q => q+1)}>+</button>
             </div>
 
-            <button className="btn btn-green" style={{width:"100%",justifyContent:"center",padding:"1.1rem",fontSize:"0.65rem",marginTop:"1.5rem"}} disabled={!size} onClick={() => { if(size) addToCart({ id:product.id, name:product.name, price:product.price, size, color, qty, image:product.image }); }}>
+            <button className="btn btn-green" style={{width:"100%",justifyContent:"center",padding:"1.1rem",fontSize:"0.65rem",marginTop:"1.5rem"}} disabled={!size} onClick={() => { if(size) addToCart({ id:product.id, name:product.name, price:product.price, size, color, qty, image:activeSrc }); }}>
               {size ? "Add to Bag →" : "Select a Size"}
             </button>
 
@@ -988,7 +995,7 @@ function CheckoutPage({ cart, clearCart, setCart, setPage, setReturnOrder }) {
   const f = (field) => (e) => setForm({ ...form, [field]: e.target.value });
 
   const subtotal = cart.reduce((sum, item) => sum + item.price * item.qty, 0);
-  const itemsText = cart.map(item => `${item.name} (${item.size}) ×${item.qty}`).join(', ');
+  const itemsText = cart.map(item => `${item.name} (${item.size}${item.color ? `, ${item.color}` : ""}) ×${item.qty}`).join(', ');
   const selectedZone = DELIVERY_ZONES.find(z => z.name === form.lga);
   const shipping = selectedZone ? selectedZone.price : 0;
   const discount = referralStatus === "valid" ? Math.round(subtotal * 0.05) : 0;
@@ -1010,13 +1017,14 @@ function CheckoutPage({ cart, clearCart, setCart, setPage, setReturnOrder }) {
     return new Promise((resolve, reject) => {
       const existing = document.querySelector('script[src="https://checkout.bachs.io/bachs.js"]');
       if (existing) {
-        existing.addEventListener("load", () => resolve(window.Bachs));
-        existing.addEventListener("error", () => reject(new Error("Failed to load Bachs SDK")));
-        return;
+        existing.remove();
       }
       const script = document.createElement("script");
       script.src = "https://checkout.bachs.io/bachs.js";
-      script.onload = () => resolve(window.Bachs);
+      script.onload = () => {
+        if (window.Bachs) resolve(window.Bachs);
+        else reject(new Error("Bachs SDK loaded without window.Bachs"));
+      };
       script.onerror = () => reject(new Error("Failed to load Bachs SDK"));
       document.head.appendChild(script);
     });
@@ -1067,7 +1075,10 @@ function CheckoutPage({ cart, clearCart, setCart, setPage, setReturnOrder }) {
         throw new Error("No checkout URL returned");
       }
 
+      const checkoutOrigin = new URL(checkout_url).origin;
+
       bachs.Initialize({
+        baseUrl: checkoutOrigin,
         onEvent: (event) => {
           switch (event.type) {
             case "checkout.completed":
@@ -1086,7 +1097,7 @@ function CheckoutPage({ cart, clearCart, setCart, setPage, setReturnOrder }) {
             case "checkout.error":
               setIsProcessing(false);
               console.error("Bachs error:", event.data?.message);
-              alert("Could not open payment modal. Please try again.");
+              alert(event.data?.message || "Could not open payment modal. Please try again.");
               break;
             default:
               break;
@@ -1098,7 +1109,7 @@ function CheckoutPage({ cart, clearCart, setCart, setPage, setReturnOrder }) {
     } catch (err) {
       console.error("Bachs payment error:", err);
       setIsProcessing(false);
-      alert("Could not initiate payment. Please try again.");
+      alert(err?.message || "Could not initiate payment. Please try again.");
     }
   };
 
@@ -1585,7 +1596,7 @@ function App() {
 
   const addToCart = (item) => {
     setCart(prev => {
-      const idx = prev.findIndex(i => i.id === item.id && i.size === item.size);
+      const idx = prev.findIndex(i => i.id === item.id && i.size === item.size && i.color === item.color);
       if (idx >= 0) { const n = [...prev]; n[idx] = {...n[idx], qty: n[idx].qty + item.qty}; return n; }
       return [...prev, item];
     });

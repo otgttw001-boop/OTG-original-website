@@ -1,5 +1,6 @@
 import crypto from "crypto";
 import {
+  orderExists,
   processOrder,
   decrementStock,
   applyReferralReward,
@@ -97,10 +98,17 @@ export default async function handler(req, res) {
     event.type === "checkout.completed" ||
     event.type === "collection.succeeded"
   ) {
+    if (
+      event.type === "checkout.completed" &&
+      event.data?.payment_status === "no_payment_required"
+    ) {
+      return res.status(200).json({ received: true });
+    }
+
     const metadata =
       event.data?.metadata || event.data?.object?.metadata || event.metadata;
 
-    if (metadata) {
+    if (metadata && metadata.customer_email) {
       let items = metadata.items;
       if (typeof items === "string") {
         try {
@@ -112,10 +120,17 @@ export default async function handler(req, res) {
 
       const paymentRef =
         event.data?.reference ||
+        event.data?.checkout_id ||
+        event.data?.charge?.id ||
+        event.data?.charge_id ||
         event.data?.id ||
         event.id ||
         metadata.payment_ref ||
         `BACHS-${Date.now()}`;
+
+      if (await orderExists(paymentRef)) {
+        return res.status(200).json({ received: true, duplicate: true });
+      }
 
       const orderData = {
         customer_name: metadata.customer_name || "",

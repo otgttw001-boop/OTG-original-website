@@ -19,6 +19,39 @@ function setCorsHeaders(req, res) {
   res.setHeader("Access-Control-Allow-Headers", "Content-Type, Authorization");
 }
 
+function sanitizeMetadata(metadata, items) {
+  const src = metadata || {};
+  const rawItems = Array.isArray(src.items)
+    ? src.items
+    : Array.isArray(items)
+    ? items
+    : [];
+
+  const compactItems = rawItems.map((item) => ({
+    id: item.id,
+    name: item.name,
+    price: item.price,
+    size: item.size,
+    color: item.color || "",
+    qty: item.qty,
+  }));
+
+  const cleaned = {
+    customer_name: String(src.customer_name || ""),
+    customer_email: String(src.customer_email || ""),
+    customer_phone: String(src.customer_phone || ""),
+    customer_address: String(src.customer_address || ""),
+    items: JSON.stringify(compactItems),
+    items_text: String(src.items_text || ""),
+    total: String(src.total ?? ""),
+    referral_code: String(src.referral_code || ""),
+    referral_status: String(src.referral_status || ""),
+    note: String(src.note || ""),
+  };
+
+  return cleaned;
+}
+
 export default async function handler(req, res) {
   setCorsHeaders(req, res);
 
@@ -41,7 +74,8 @@ export default async function handler(req, res) {
       typeof req.body === "string" ? JSON.parse(req.body) : req.body || {};
     const { customer, items, total, metadata } = body;
 
-    if (!customer?.email || !Number.isFinite(Number(total)) || Number(total) <= 0) {
+    const numericTotal = Number(total);
+    if (!customer?.email || !Number.isFinite(numericTotal) || numericTotal <= 0) {
       return res.status(400).json({ error: "Invalid customer or order total" });
     }
 
@@ -52,23 +86,23 @@ export default async function handler(req, res) {
         : "https://api.bachs.io/v1/checkout-sessions");
 
     const origin =
-      req.headers.origin && ALLOWED_ORIGINS.includes(req.headers.origin)
+      req.headers.origin &&
+      req.headers.origin.startsWith("https://") &&
+      (ALLOWED_ORIGINS.includes(req.headers.origin) ||
+        req.headers.origin.endsWith(".vercel.app"))
         ? req.headers.origin
         : "https://ontogod.xyz";
 
     const payload = {
       pricing: {
-        amount: Math.round(Number(total) * 100),
+        amount: numericTotal.toFixed(2),
         currency: "NGN",
       },
       customer: {
         email: customer.email,
-        name: customer.name || "",
+        ...(customer.name ? { name: customer.name } : {}),
       },
-      metadata: {
-        ...(metadata || {}),
-        items: metadata?.items ?? items ?? [],
-      },
+      metadata: sanitizeMetadata(metadata, items),
       success_url: `${origin}/?paid=1`,
       cancel_url: `${origin}/`,
     };
@@ -87,7 +121,12 @@ export default async function handler(req, res) {
     if (!bachsRes.ok) {
       console.error("Bachs API error:", bachsRes.status, data);
       return res.status(bachsRes.status).json({
-        error: data?.message || data?.error || "Failed to create Bachs checkout session",
+        error:
+          data?.detail ||
+          data?.message ||
+          data?.error ||
+          "Failed to create Bachs checkout session",
+        details: data?.errors || null,
       });
     }
 
