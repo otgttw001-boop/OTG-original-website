@@ -68,83 +68,6 @@ async function submitRedemptionRequest(email, code, amount, productNote) {
 // ── PRODUCTS ──────────────────────────────────────────────────────────────────
 export const PRODUCTS = [
   {
-    id: "homegrown-26-nigeria-jersey",
-    name: "OTG HomeGrown ‘26 Nigeria Jersey",
-    price: 40000,
-    category: "jerseys",
-    tag: "NEW",
-    image: "/products-ready/homegrown-26-nigeria-jersey.png",
-    description: "Interlock Polyester (220–250 GSM). Hybrid (3D Screen Print + Embroidery + Flock).",
-    sizes: ["S", "M", "L", "XL", "XXL"],
-    colors: ["Black", "White"]
-  },
-  {
-    id: "longsleeve-camo-green",
-    name: "OTG Above Average Long Sleeve",
-    price: 35000,
-    category: "tops",
-    tag: "BESTSELLER",
-    image: "/products-ready/longsleeve-camo-green-front.jpg",
-    description: "Heavyweight 280 GSM premium cotton long sleeve tee with custom sleeve graphics.",
-    sizes: ["S", "M", "L", "XL"],
-    colors: ["Camo Green"]
-  },
-  {
-    id: "archive-camo-shorts",
-    name: "OTG Archive ‘26 camo Jorts",
-    price: 32000,
-    category: "bottoms",
-    tag: "NEW",
-    image: "/products-ready/archive-camo-shorts.jpg",
-    description: "Relaxed fit archival camo denim jorts with custom hardware and deep utility pockets.",
-    sizes: ["S", "M", "L", "XL"],
-    colors: ["Camo"]
-  },
-  {
-    id: "cold-heart-leather-belt",
-    name: "OTG Cold Heart Leather Belt",
-    price: 20000,
-    category: "accessories",
-    tag: "HOT",
-    image: "/products-ready/cold-heart-leather-belt.jpg",
-    description: "Genuine leather belt featuring a custom-molded Cold Heart metal buckle.",
-    sizes: ["One Size"],
-    colors: ["Black"]
-  },
-  {
-    id: "core-belt",
-    name: "OTG Core Belt",
-    price: 18000,
-    category: "accessories",
-    tag: "ESSENTIAL",
-    image: "/products-ready/core-belt.png",
-    description: "Heavy-duty woven tactical belt with branded quick-release metal buckle.",
-    sizes: ["One Size"],
-    colors: ["Black"]
-  },
-  {
-    id: "crossroads-raglan",
-    name: "OTG CrossRoad’s Raglan",
-    price: 30000,
-    category: "tops",
-    tag: "POPULAR",
-    image: "/products-ready/crossroads-raglan.png",
-    description: "Relaxed fit contrast raglan tee with high-density chest graphics.",
-    sizes: ["S", "M", "L", "XL"],
-    colors: ["Black/White"]
-  },
-  {
-    id: "crux-beanie",
-    name: "OTG Crux Beanie",
-    price: 12000,
-    category: "accessories",
-    tag: "ESSENTIAL",
-    image: "/products-ready/crux-beanie.jpg",
-    description: "Ribbed stretch knit beanie with embroidered Crux artwork.",
-    sizes: ["One Size"],
-    colors: ["Black"]
-  },
-  {
     id: "divine-graffiti-tanktop",
     name: "OTG Divine Graffiti TankTop",
     price: 22000,
@@ -153,40 +76,7 @@ export const PRODUCTS = [
     image: "/products-ready/divine-graffiti-tanktop.jpg",
     description: "Raw-edge cotton tank top featuring front Divine Graffiti screen print.",
     sizes: ["S", "M", "L", "XL"],
-    colors: ["Black", "White"]
-  },
-  {
-    id: "essential-trucker",
-    name: "OTG Essential Trucker",
-    price: 15000,
-    category: "accessories",
-    tag: "BESTSELLER",
-    image: "/products-ready/essential-trucker.png",
-    description: "High-profile structured snapback trucker cap with 3D front embroidery.",
-    sizes: ["One Size"],
-    colors: ["Black/White"]
-  },
-  {
-    id: "faith-sweat-pants",
-    name: "OTG Faith Sweat Pants",
-    price: 35000,
-    category: "bottoms",
-    tag: "HOT",
-    image: "/products-ready/faith-sweat-pants.jpg",
-    description: "400 GSM fleece-lined oversized sweatpants with cinched cuffs and Faith print detail.",
-    sizes: ["S", "M", "L", "XL"],
-    colors: ["Black", "Grey"]
-  },
-  {
-    id: "fly-gyal-polo",
-    name: "OTG Fly Gyal Polo",
-    price: 32000,
-    category: "girls",
-    tag: "POPULAR",
-    image: "/products-ready/fly-gyal-polo.jpg",
-    description: "Cropped heavyweight cotton pique polo with custom chest branding.",
-    sizes: ["S", "M", "L", "XL"],
-    colors: ["Black"]
+    colors: ["Black", "White", "Sky Blue", "Green", "Yellow", "Red", "Pink", "Purple"]
   },
   {
     id: "heart-over-logic-tee",
@@ -194,164 +84,14 @@ export const PRODUCTS = [
     price: 25000,
     category: "tees",
     tag: "NEW",
-    image: "/products-ready/heart-over-logic-tee.jpg",
-    description: "240 GSM combed cotton tee featuring high-density Heart Over Logic graphic print.",
+    image: "/products-ready/heart-over-logic-tee.png",
+    images: [
+      "/products-ready/heart-over-logic-tee.png",
+      "/products-ready/heart-over-logic-tee-front.png"
+    ],
+    description: "High Quality cotton tee featuring high-density Heart Over Logic graphic print.",
     sizes: ["S", "M", "L", "XL"],
-    colors: ["Washed Black", "White"]
-  },
-  {
-    id: "heavens-league-polo",
-    name: "OTG Heaven’s League Polo",
-    price: 35000,
-    category: "polos",
-    tag: "FEATURED",
-    image: "/products-ready/heavens-league-polo.png",
-    description: "Athletic-fit jersey polo featuring sublimated crests and knitted rib collar.",
-    sizes: ["S", "M", "L", "XL"],
-    colors: ["Navy", "White"]
-  },
-  {
-    id: "made-different-set",
-    name: "OTG Made Different Set",
-    price: 65000,
-    category: "sets",
-    tag: "LIMITED",
-    image: "/products-ready/made-different-set.png",
-    description: "2-piece coordinated tracksuit set with high-density puff embroidery.",
-    sizes: ["S", "M", "L", "XL"],
-    colors: ["Black"]
-  },
-  {
-    id: "members-only-jersey",
-    name: "OTG Members Only Jersey",
-    price: 38000,
-    category: "jerseys",
-    tag: "LIMITED",
-    image: "/products-ready/members-only-jersey.jpeg",
-    description: "Breathable mesh match jersey with custom felt crests and sleeve patches.",
-    sizes: ["S", "M", "L", "XL", "XXL"],
-    colors: ["Black/Gold"]
-  },
-  {
-    id: "n2f2p-polo",
-    name: "OTG N2F2P Polo",
-    price: 32000,
-    category: "polos",
-    tag: "NEW",
-    image: "/products-ready/n2f2p-polo.jpeg",
-    description: "Bespoke cotton pique polo featuring N2F2P chest and sleeve screen print details.",
-    sizes: ["S", "M", "L", "XL"],
-    colors: ["Black"]
-  },
-  {
-    id: "nations-polo",
-    name: "OTG Nations Polo",
-    price: 35000,
-    category: "polos",
-    tag: "FEATURED",
-    image: "/products-ready/nations-polo.png",
-    description: "Heavyweight cultural flag polo with custom rib collar and woven sleeve badge.",
-    sizes: ["S", "M", "L", "XL"],
-    colors: ["Green/White"]
-  },
-  {
-    id: "out-this-world-polo",
-    name: "OTG Out This World Polo",
-    price: 35000,
-    category: "polos",
-    tag: "HOT",
-    image: "/products-ready/out-this-world-polo.png",
-    description: "Oversized cotton polo featuring celestial screen artwork and custom hardware buttons.",
-    sizes: ["S", "M", "L", "XL"],
-    colors: ["Dark Grey"]
-  },
-  {
-    id: "paint-our-culture-polo",
-    name: "OTG Paint Our Culture Polo",
-    price: 35000,
-    category: "polos",
-    tag: "BESTSELLER",
-    image: "/products-ready/paint-our-culture-polo.png",
-    description: "Heavy cotton pique polo featuring bespoke cultural graphic artwork.",
-    sizes: ["S", "M", "L", "XL"],
-    colors: ["Cream", "Black"]
-  },
-  {
-    id: "signature-socks",
-    name: "OTG Signature Socks",
-    price: 8000,
-    category: "accessories",
-    tag: "ESSENTIAL",
-    image: "/products-ready/signature-socks.png",
-    description: "Cushioned rib-knit crew socks with jacquard woven OTG logos.",
-    sizes: ["One Size"],
-    colors: ["White", "Black"]
-  },
-  {
-    id: "since-60-long-sleeve",
-    name: "OTG Since ‘60 Long Sleeve",
-    price: 35000,
-    category: "tops",
-    tag: "POPULAR",
-    image: "/products-ready/since-60-long-sleeve.png",
-    description: "280 GSM long sleeve jersey tee featuring archival Independence print graphics.",
-    sizes: ["S", "M", "L", "XL"],
-    colors: ["White", "Green"]
-  },
-  {
-    id: "territory-long-sleeve",
-    name: "OTG Territory Long Sleeve",
-    price: 35000,
-    category: "tops",
-    tag: "NEW",
-    image: "/products-ready/territory-long-sleeve.png",
-    description: "Heavy cotton long sleeve shirt with printed arm graphics and cuff ribbing.",
-    sizes: ["S", "M", "L", "XL"],
-    colors: ["Black"]
-  },
-  {
-    id: "too-hot-crop-tee",
-    name: "OTG Too Hot Crop Tee",
-    price: 24000,
-    category: "girls",
-    tag: "HOT",
-    image: "/products-ready/too-hot-crop-tee.png",
-    description: "Boxy fitted crop tee in 240 GSM single jersey cotton with bold graphic print.",
-    sizes: ["S", "M", "L", "XL"],
-    colors: ["Black", "Red"]
-  },
-  {
-    id: "unmasked-tee",
-    name: "OTG Unmasked Tee",
-    price: 27000,
-    category: "tees",
-    tag: "LIMITED",
-    image: "/products-ready/unmasked-tee.jpg",
-    description: "Drop-shoulder boxy tee with multi-color oversized back print.",
-    sizes: ["S", "M", "L", "XL"],
-    colors: ["Washed Charcoal"]
-  },
-  {
-    id: "velocity-track-pants",
-    name: "OTG Velocity Track-Pants",
-    price: 38000,
-    category: "bottoms",
-    tag: "ESSENTIAL",
-    image: "/products-ready/velocity-track-pants.png",
-    description: "Custom tailored track pants with zippered side pockets and adjustable drawstrings.",
-    sizes: ["S", "M", "L", "XL"],
-    colors: ["Black"]
-  },
-  {
-    id: "wildside-set",
-    name: "OTG WildSide Set",
-    price: 68000,
-    category: "girls",
-    tag: "NEW",
-    image: "/products-ready/wildside-set.jpeg",
-    description: "Premium matching two-piece streetwear set with custom paneling and piping.",
-    sizes: ["S", "M", "L", "XL"],
-    colors: ["Black/Camo"]
+    colors: ["Washed Black", "White", "Sky Blue", "Green", "Yellow", "Red", "Pink", "Purple"]
   }
 ];
 
@@ -360,27 +100,27 @@ PRODUCTS.forEach(p => { DEFAULT_STOCK[p.id] = {}; (p.sizes || ["S","M","L","XL",
 
 // ── DELIVERY ZONES ────────────────────────────────────────────────────────────
 const DELIVERY_ZONES = [
-  { name: "Central Lagos", price: 1500 },
-  { name: "Lagos Mainland (Yaba / Ebute-Metta)", price: 2000 },
-  { name: "Mushin", price: 2000 },
-  { name: "Shomolu (Bariga / Gbagada)", price: 2500 },
-  { name: "Kosofe (Ketu / Ojota / Alapere)", price: 3000 },
-  { name: "Oshodi-Isolo (Oshodi / Isolo / Ejigbo)", price: 2500 },
-  { name: "Ajeromi-Ifelodun (Ajegunle / Olodi)", price: 3000 },
-  { name: "Apapa", price: 3500 },
-  { name: "Ikeja (Allen / Maryland / GRA)", price: 3500 },
-  { name: "Agege (Dopemu / Orile Agege)", price: 3500 },
-  { name: "Ifako-Ijaye (Ifako / Ogba / Abule-Egba)", price: 4000 },
-  { name: "Amuwo-Odofin (Festac / Satellite Town)", price: 3500 },
-  { name: "Alimosho (Ikotun / Iyana-Ipaja / Egbeda)", price: 5000 },
-  { name: "Ojo (Ojo / Okokomaiko / Iba)", price: 5500 },
-  { name: "Lagos Island (CMS / Broad Street / Balogun)", price: 4000 },
-  { name: "Eti-Osa (Victoria Island / Ikoyi / Lekki Ph1)", price: 5000 },
-  { name: "Ibeju-Lekki (Ajah / Sangotedo / Abraham Adesanya)", price: 7000 },
-  { name: "Ikorodu", price: 7500 },
-  { name: "Badagry", price: 8500 },
-  { name: "Epe", price: 9000 },
-  { name: "Outside Lagos (nationwide)", price: 10000 },
+  { name: "Central Lagos", price: 2500 },
+  { name: "Lagos Mainland (Yaba / Ebute-Metta)", price: 3000 },
+  { name: "Mushin", price: 3000 },
+  { name: "Shomolu (Bariga / Gbagada)", price: 3500 },
+  { name: "Kosofe (Ketu / Ojota / Alapere)", price: 4000 },
+  { name: "Oshodi-Isolo (Oshodi / Isolo / Ejigbo)", price: 3500 },
+  { name: "Ajeromi-Ifelodun (Ajegunle / Olodi)", price: 4000 },
+  { name: "Apapa", price: 4500 },
+  { name: "Ikeja (Allen / Maryland / GRA)", price: 4500 },
+  { name: "Agege (Dopemu / Orile Agege)", price: 4500 },
+  { name: "Ifako-Ijaye (Ifako / Ogba / Abule-Egba)", price: 5000 },
+  { name: "Amuwo-Odofin (Festac / Satellite Town)", price: 4500 },
+  { name: "Alimosho (Ikotun / Iyana-Ipaja / Egbeda)", price: 6000 },
+  { name: "Ojo (Ojo / Okokomaiko / Iba)", price: 6500 },
+  { name: "Lagos Island (CMS / Broad Street / Balogun)", price: 5000 },
+  { name: "Eti-Osa (Victoria Island / Ikoyi / Lekki Ph1)", price: 6000 },
+  { name: "Ibeju-Lekki (Ajah / Sangotedo / Abraham Adesanya)", price: 8000 },
+  { name: "Ikorodu", price: 8500 },
+  { name: "Badagry", price: 9500 },
+  { name: "Epe", price: 10000 },
+  { name: "Outside Lagos (nationwide)", price: 11000 },
 ];
 
 // ── SIZE CHART ────────────────────────────────────────────────────────────────
@@ -1030,10 +770,8 @@ function ShopPage({ setPage, setSelectedProduct }) {
   const [search, setSearch] = useState("");
   const cats = [
     { key: "all", label: "All Products" },
-    { key: "vibrant", label: "Vibrant" },
-    { key: "bottoms", label: "Bottoms" },
-    { key: "girls", label: "Girls Only" },
-    { key: "accessories", label: "Accessories" },
+    { key: "tops", label: "Tops" },
+    { key: "tees", label: "Tees" },
   ];
   const filtered = PRODUCTS
     .filter(p => filter === "all" || p.category === filter)
