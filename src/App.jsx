@@ -1,8 +1,18 @@
 import React, { useState, useEffect, useRef } from 'react';
+import {
+  saveToSupabase,
+  saveToSheet,
+  sendEmail,
+  sendBuyerEmail,
+  processOrder,
+  decrementStock,
+  applyReferralReward,
+  validateReferralCode,
+  fetchStock,
+} from '../lib/orders.js';
 
 // ── CONFIG ────────────────────────────────────────────────────────────────────
 const CONFIG = {
-  PAYSTACK_KEY: "pk_live_c419a18c89062faca4fb926a2f5eac74598fe1da",
   SUPABASE_URL: "https://mhfxqfmdfgdztoijkiev.supabase.co",
   SUPABASE_KEY: "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Im1oZnhxZm1kZmdkenRvaWpraWV2Iiwicm9sZSI6ImFub24iLCJpYXQiOjE3NzMyNjMwMTYsImV4cCI6MjA4ODgzOTAxNn0.Mrmtx2QrY0WvKTaB8smAeqWAe9AzvVmJ8B5Ld7KqqME",
   SHEET_URL: "https://script.google.com/macros/s/AKfycby0znXUwCPww9Mxje4whT1BvTT-RcEFIkA57f-7RXKnxa_j9q-qMEvDRvxdFhvlebWSaA/exec",
@@ -10,116 +20,13 @@ const CONFIG = {
   EMAILJS_TEMPLATE: "template_omjmm57",
   EMAILJS_KEY: "BimCOxBdVetnTSGUl",
   CREATORS_PASSWORD: "OTG2025",
+  BACHS_CREATE_CHECKOUT_URL: "/api/create-bachs-checkout",
 };
 
 const IMG = "https://f76d931c-ab95-49f5-94bf-257350810ce.vercel.app/images/uploads";
 const fmt = (n) => `₦${Number(n).toLocaleString()}`;
 
-// ── BACKEND HELPERS ───────────────────────────────────────────────────────────
-async function saveToSupabase(order) {
-  try {
-    const res = await fetch(`${CONFIG.SUPABASE_URL}/rest/v1/orders`, {
-      method: "POST",
-      headers: { "Content-Type": "application/json", "apikey": CONFIG.SUPABASE_KEY, "Authorization": `Bearer ${CONFIG.SUPABASE_KEY}`, "Prefer": "return=minimal" },
-      body: JSON.stringify(order),
-    });
-    return res.ok;
-  } catch(e) { return false; }
-}
-
-async function saveToSheet(order) {
-  try {
-    await fetch(CONFIG.SHEET_URL, {
-      method: "POST", headers: { "Content-Type": "text/plain" },
-      body: JSON.stringify({ name: order.customer_name, email: order.customer_email, phone: order.customer_phone, address: order.customer_address, items: order.items_text, total: `₦${order.total.toLocaleString()}`, ref: order.payment_ref }),
-    });
-    return true;
-  } catch(e) { return false; }
-}
-
-async function sendEmail(order) {
-  try {
-    const res = await fetch("https://api.emailjs.com/api/v1.0/email/send", {
-      method: "POST", headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ service_id: CONFIG.EMAILJS_SERVICE, template_id: CONFIG.EMAILJS_TEMPLATE, user_id: CONFIG.EMAILJS_KEY, template_params: { customer_name: order.customer_name, customer_email: order.customer_email, customer_phone: order.customer_phone, customer_address: order.customer_address, items: order.items_text, total: `₦${order.total.toLocaleString()}`, order_ref: order.payment_ref } }),
-    });
-    return res.ok;
-  } catch(e) { return false; }
-}
-
-async function sendBuyerEmail(order) {
-  try {
-    const res = await fetch("https://api.emailjs.com/api/v1.0/email/send", {
-      method: "POST", headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ service_id: CONFIG.EMAILJS_SERVICE, template_id: CONFIG.EMAILJS_TEMPLATE, user_id: CONFIG.EMAILJS_KEY, template_params: { customer_name: order.customer_name, customer_email: order.customer_email, customer_phone: order.customer_phone, customer_address: order.customer_address, items: order.items_text, total: `₦${order.total.toLocaleString()}`, order_ref: order.payment_ref, to_email: order.customer_email } }),
-    });
-    return res.ok;
-  } catch(e) { return false; }
-}
-
-async function processOrder(orderData) {
-  await Promise.allSettled([saveToSupabase(orderData), saveToSheet(orderData), sendEmail(orderData), sendBuyerEmail(orderData)]);
-  return true;
-}
-
-async function validateReferralCode(code) {
-  try {
-    const res = await fetch(`${CONFIG.SUPABASE_URL}/rest/v1/referral_codes?code=eq.${code.toUpperCase()}&select=*`, { headers: { "apikey": CONFIG.SUPABASE_KEY, "Authorization": `Bearer ${CONFIG.SUPABASE_KEY}` } });
-    const data = await res.json();
-    return data.length > 0 ? data[0] : null;
-  } catch(e) { return null; }
-}
-
-async function applyReferralReward(code, orderTotal, buyerEmail, orderRef) {
-  try {
-    const referrerCredit = Math.round(orderTotal * 0.07);
-    const buyerDiscount = Math.round(orderTotal * 0.05);
-    await fetch(`${CONFIG.SUPABASE_URL}/rest/v1/referral_uses`, {
-      method: "POST", headers: { "Content-Type": "application/json", "apikey": CONFIG.SUPABASE_KEY, "Authorization": `Bearer ${CONFIG.SUPABASE_KEY}`, "Prefer": "return=minimal" },
-      body: JSON.stringify({ code: code.toUpperCase(), buyer_email: buyerEmail, order_ref: orderRef, order_total: orderTotal, buyer_discount: buyerDiscount, referrer_credit: referrerCredit }),
-    });
-    const codeData = await validateReferralCode(code);
-    if (!codeData) return;
-    const existing = await fetch(`${CONFIG.SUPABASE_URL}/rest/v1/referral_credits?owner_email=eq.${encodeURIComponent(codeData.owner_email)}&select=*`, { headers: { "apikey": CONFIG.SUPABASE_KEY, "Authorization": `Bearer ${CONFIG.SUPABASE_KEY}` } });
-    const existingData = await existing.json();
-    if (existingData.length > 0) {
-      await fetch(`${CONFIG.SUPABASE_URL}/rest/v1/referral_credits?owner_email=eq.${encodeURIComponent(codeData.owner_email)}`, {
-        method: "PATCH", headers: { "Content-Type": "application/json", "apikey": CONFIG.SUPABASE_KEY, "Authorization": `Bearer ${CONFIG.SUPABASE_KEY}`, "Prefer": "return=minimal" },
-        body: JSON.stringify({ credit: existingData[0].credit + referrerCredit, total_earned: existingData[0].total_earned + referrerCredit, updated_at: new Date().toISOString() }),
-      });
-    } else {
-      await fetch(`${CONFIG.SUPABASE_URL}/rest/v1/referral_credits`, {
-        method: "POST", headers: { "Content-Type": "application/json", "apikey": CONFIG.SUPABASE_KEY, "Authorization": `Bearer ${CONFIG.SUPABASE_KEY}`, "Prefer": "return=minimal" },
-        body: JSON.stringify({ owner_email: codeData.owner_email, credit: referrerCredit, total_earned: referrerCredit }),
-      });
-    }
-  } catch(e) { console.error("Referral reward error:", e); }
-}
-
-async function fetchStock(productId) {
-  try {
-    const res = await fetch(`${CONFIG.SUPABASE_URL}/rest/v1/inventory?product_id=eq.${productId}&select=size,stock`, { headers: { "apikey": CONFIG.SUPABASE_KEY, "Authorization": `Bearer ${CONFIG.SUPABASE_KEY}` } });
-    if (!res.ok) throw new Error("fetch failed");
-    const rows = await res.json();
-    if (!rows.length) return null;
-    const stock = {};
-    rows.forEach(r => { stock[r.size] = r.stock; });
-    return stock;
-  } catch(e) { return null; }
-}
-
-async function decrementStock(cartItems) {
-  try {
-    for (const item of cartItems) {
-      const current = await fetchStock(item.id) || {};
-      const newQty = Math.max(0, (current[item.size] || 10) - item.qty);
-      await fetch(`${CONFIG.SUPABASE_URL}/rest/v1/inventory`, {
-        method: "POST", headers: { "Content-Type": "application/json", "apikey": CONFIG.SUPABASE_KEY, "Authorization": `Bearer ${CONFIG.SUPABASE_KEY}`, "Prefer": "resolution=merge-duplicates" },
-        body: JSON.stringify({ product_id: item.id, size: item.size, stock: newQty }),
-      });
-    }
-  } catch(e) { console.error("Stock error:", e); }
-}
+// ── CREATORS / INFLUENCER HELPERS ─────────────────────────────────────────────
 
 async function fetchInfluencerData(code) {
   try {
@@ -161,83 +68,6 @@ async function submitRedemptionRequest(email, code, amount, productNote) {
 // ── PRODUCTS ──────────────────────────────────────────────────────────────────
 export const PRODUCTS = [
   {
-    id: "homegrown-26-nigeria-jersey",
-    name: "OTG HomeGrown ‘26 Nigeria Jersey",
-    price: 40000,
-    category: "jerseys",
-    tag: "NEW",
-    image: "/products-ready/homegrown-26-nigeria-jersey.png",
-    description: "Interlock Polyester (220–250 GSM). Hybrid (3D Screen Print + Embroidery + Flock).",
-    sizes: ["S", "M", "L", "XL", "XXL"],
-    colors: ["Black", "White"]
-  },
-  {
-    id: "longsleeve-camo-green",
-    name: "OTG Above Average Long Sleeve",
-    price: 35000,
-    category: "tops",
-    tag: "BESTSELLER",
-    image: "/products-ready/longsleeve-camo-green-front.jpg",
-    description: "Heavyweight 280 GSM premium cotton long sleeve tee with custom sleeve graphics.",
-    sizes: ["S", "M", "L", "XL"],
-    colors: ["Camo Green"]
-  },
-  {
-    id: "archive-camo-shorts",
-    name: "OTG Archive ‘26 camo Jorts",
-    price: 32000,
-    category: "bottoms",
-    tag: "NEW",
-    image: "/products-ready/archive-camo-shorts.jpg",
-    description: "Relaxed fit archival camo denim jorts with custom hardware and deep utility pockets.",
-    sizes: ["S", "M", "L", "XL"],
-    colors: ["Camo"]
-  },
-  {
-    id: "cold-heart-leather-belt",
-    name: "OTG Cold Heart Leather Belt",
-    price: 20000,
-    category: "accessories",
-    tag: "HOT",
-    image: "/products-ready/cold-heart-leather-belt.jpg",
-    description: "Genuine leather belt featuring a custom-molded Cold Heart metal buckle.",
-    sizes: ["One Size"],
-    colors: ["Black"]
-  },
-  {
-    id: "core-belt",
-    name: "OTG Core Belt",
-    price: 18000,
-    category: "accessories",
-    tag: "ESSENTIAL",
-    image: "/products-ready/core-belt.png",
-    description: "Heavy-duty woven tactical belt with branded quick-release metal buckle.",
-    sizes: ["One Size"],
-    colors: ["Black"]
-  },
-  {
-    id: "crossroads-raglan",
-    name: "OTG CrossRoad’s Raglan",
-    price: 30000,
-    category: "tops",
-    tag: "POPULAR",
-    image: "/products-ready/crossroads-raglan.png",
-    description: "Relaxed fit contrast raglan tee with high-density chest graphics.",
-    sizes: ["S", "M", "L", "XL"],
-    colors: ["Black/White"]
-  },
-  {
-    id: "crux-beanie",
-    name: "OTG Crux Beanie",
-    price: 12000,
-    category: "accessories",
-    tag: "ESSENTIAL",
-    image: "/products-ready/crux-beanie.jpg",
-    description: "Ribbed stretch knit beanie with embroidered Crux artwork.",
-    sizes: ["One Size"],
-    colors: ["Black"]
-  },
-  {
     id: "divine-graffiti-tanktop",
     name: "OTG Divine Graffiti TankTop",
     price: 22000,
@@ -246,40 +76,7 @@ export const PRODUCTS = [
     image: "/products-ready/divine-graffiti-tanktop.jpg",
     description: "Raw-edge cotton tank top featuring front Divine Graffiti screen print.",
     sizes: ["S", "M", "L", "XL"],
-    colors: ["Black", "White"]
-  },
-  {
-    id: "essential-trucker",
-    name: "OTG Essential Trucker",
-    price: 15000,
-    category: "accessories",
-    tag: "BESTSELLER",
-    image: "/products-ready/essential-trucker.png",
-    description: "High-profile structured snapback trucker cap with 3D front embroidery.",
-    sizes: ["One Size"],
-    colors: ["Black/White"]
-  },
-  {
-    id: "faith-sweat-pants",
-    name: "OTG Faith Sweat Pants",
-    price: 35000,
-    category: "bottoms",
-    tag: "HOT",
-    image: "/products-ready/faith-sweat-pants.jpg",
-    description: "400 GSM fleece-lined oversized sweatpants with cinched cuffs and Faith print detail.",
-    sizes: ["S", "M", "L", "XL"],
-    colors: ["Black", "Grey"]
-  },
-  {
-    id: "fly-gyal-polo",
-    name: "OTG Fly Gyal Polo",
-    price: 32000,
-    category: "girls",
-    tag: "POPULAR",
-    image: "/products-ready/fly-gyal-polo.jpg",
-    description: "Cropped heavyweight cotton pique polo with custom chest branding.",
-    sizes: ["S", "M", "L", "XL"],
-    colors: ["Black"]
+    colors: ["Black", "White", "Sky Blue", "Green", "Yellow", "Red", "Pink", "Purple"]
   },
   {
     id: "heart-over-logic-tee",
@@ -287,164 +84,14 @@ export const PRODUCTS = [
     price: 25000,
     category: "tees",
     tag: "NEW",
-    image: "/products-ready/heart-over-logic-tee.jpg",
-    description: "240 GSM combed cotton tee featuring high-density Heart Over Logic graphic print.",
+    image: "/products-ready/heart-over-logic-tee.png",
+    images: [
+      "/products-ready/heart-over-logic-tee.png",
+      "/products-ready/heart-over-logic-tee-front.png"
+    ],
+    description: "High Quality cotton tee featuring high-density Heart Over Logic graphic print.",
     sizes: ["S", "M", "L", "XL"],
-    colors: ["Washed Black", "White"]
-  },
-  {
-    id: "heavens-league-polo",
-    name: "OTG Heaven’s League Polo",
-    price: 35000,
-    category: "polos",
-    tag: "FEATURED",
-    image: "/products-ready/heavens-league-polo.png",
-    description: "Athletic-fit jersey polo featuring sublimated crests and knitted rib collar.",
-    sizes: ["S", "M", "L", "XL"],
-    colors: ["Navy", "White"]
-  },
-  {
-    id: "made-different-set",
-    name: "OTG Made Different Set",
-    price: 65000,
-    category: "sets",
-    tag: "LIMITED",
-    image: "/products-ready/made-different-set.png",
-    description: "2-piece coordinated tracksuit set with high-density puff embroidery.",
-    sizes: ["S", "M", "L", "XL"],
-    colors: ["Black"]
-  },
-  {
-    id: "members-only-jersey",
-    name: "OTG Members Only Jersey",
-    price: 38000,
-    category: "jerseys",
-    tag: "LIMITED",
-    image: "/products-ready/members-only-jersey.jpeg",
-    description: "Breathable mesh match jersey with custom felt crests and sleeve patches.",
-    sizes: ["S", "M", "L", "XL", "XXL"],
-    colors: ["Black/Gold"]
-  },
-  {
-    id: "n2f2p-polo",
-    name: "OTG N2F2P Polo",
-    price: 32000,
-    category: "polos",
-    tag: "NEW",
-    image: "/products-ready/n2f2p-polo.jpeg",
-    description: "Bespoke cotton pique polo featuring N2F2P chest and sleeve screen print details.",
-    sizes: ["S", "M", "L", "XL"],
-    colors: ["Black"]
-  },
-  {
-    id: "nations-polo",
-    name: "OTG Nations Polo",
-    price: 35000,
-    category: "polos",
-    tag: "FEATURED",
-    image: "/products-ready/nations-polo.png",
-    description: "Heavyweight cultural flag polo with custom rib collar and woven sleeve badge.",
-    sizes: ["S", "M", "L", "XL"],
-    colors: ["Green/White"]
-  },
-  {
-    id: "out-this-world-polo",
-    name: "OTG Out This World Polo",
-    price: 35000,
-    category: "polos",
-    tag: "HOT",
-    image: "/products-ready/out-this-world-polo.png",
-    description: "Oversized cotton polo featuring celestial screen artwork and custom hardware buttons.",
-    sizes: ["S", "M", "L", "XL"],
-    colors: ["Dark Grey"]
-  },
-  {
-    id: "paint-our-culture-polo",
-    name: "OTG Paint Our Culture Polo",
-    price: 35000,
-    category: "polos",
-    tag: "BESTSELLER",
-    image: "/products-ready/paint-our-culture-polo.png",
-    description: "Heavy cotton pique polo featuring bespoke cultural graphic artwork.",
-    sizes: ["S", "M", "L", "XL"],
-    colors: ["Cream", "Black"]
-  },
-  {
-    id: "signature-socks",
-    name: "OTG Signature Socks",
-    price: 8000,
-    category: "accessories",
-    tag: "ESSENTIAL",
-    image: "/products-ready/signature-socks.png",
-    description: "Cushioned rib-knit crew socks with jacquard woven OTG logos.",
-    sizes: ["One Size"],
-    colors: ["White", "Black"]
-  },
-  {
-    id: "since-60-long-sleeve",
-    name: "OTG Since ‘60 Long Sleeve",
-    price: 35000,
-    category: "tops",
-    tag: "POPULAR",
-    image: "/products-ready/since-60-long-sleeve.png",
-    description: "280 GSM long sleeve jersey tee featuring archival Independence print graphics.",
-    sizes: ["S", "M", "L", "XL"],
-    colors: ["White", "Green"]
-  },
-  {
-    id: "territory-long-sleeve",
-    name: "OTG Territory Long Sleeve",
-    price: 35000,
-    category: "tops",
-    tag: "NEW",
-    image: "/products-ready/territory-long-sleeve.png",
-    description: "Heavy cotton long sleeve shirt with printed arm graphics and cuff ribbing.",
-    sizes: ["S", "M", "L", "XL"],
-    colors: ["Black"]
-  },
-  {
-    id: "too-hot-crop-tee",
-    name: "OTG Too Hot Crop Tee",
-    price: 24000,
-    category: "girls",
-    tag: "HOT",
-    image: "/products-ready/too-hot-crop-tee.png",
-    description: "Boxy fitted crop tee in 240 GSM single jersey cotton with bold graphic print.",
-    sizes: ["S", "M", "L", "XL"],
-    colors: ["Black", "Red"]
-  },
-  {
-    id: "unmasked-tee",
-    name: "OTG Unmasked Tee",
-    price: 27000,
-    category: "tees",
-    tag: "LIMITED",
-    image: "/products-ready/unmasked-tee.jpg",
-    description: "Drop-shoulder boxy tee with multi-color oversized back print.",
-    sizes: ["S", "M", "L", "XL"],
-    colors: ["Washed Charcoal"]
-  },
-  {
-    id: "velocity-track-pants",
-    name: "OTG Velocity Track-Pants",
-    price: 38000,
-    category: "bottoms",
-    tag: "ESSENTIAL",
-    image: "/products-ready/velocity-track-pants.png",
-    description: "Custom tailored track pants with zippered side pockets and adjustable drawstrings.",
-    sizes: ["S", "M", "L", "XL"],
-    colors: ["Black"]
-  },
-  {
-    id: "wildside-set",
-    name: "OTG WildSide Set",
-    price: 68000,
-    category: "girls",
-    tag: "NEW",
-    image: "/products-ready/wildside-set.jpeg",
-    description: "Premium matching two-piece streetwear set with custom paneling and piping.",
-    sizes: ["S", "M", "L", "XL"],
-    colors: ["Black/Camo"]
+    colors: ["Washed Black", "White", "Sky Blue", "Green", "Yellow", "Red", "Pink", "Purple"]
   }
 ];
 
@@ -453,27 +100,27 @@ PRODUCTS.forEach(p => { DEFAULT_STOCK[p.id] = {}; (p.sizes || ["S","M","L","XL",
 
 // ── DELIVERY ZONES ────────────────────────────────────────────────────────────
 const DELIVERY_ZONES = [
-  { name: "Central Lagos", price: 1500 },
-  { name: "Lagos Mainland (Yaba / Ebute-Metta)", price: 2000 },
-  { name: "Mushin", price: 2000 },
-  { name: "Shomolu (Bariga / Gbagada)", price: 2500 },
-  { name: "Kosofe (Ketu / Ojota / Alapere)", price: 3000 },
-  { name: "Oshodi-Isolo (Oshodi / Isolo / Ejigbo)", price: 2500 },
-  { name: "Ajeromi-Ifelodun (Ajegunle / Olodi)", price: 3000 },
-  { name: "Apapa", price: 3500 },
-  { name: "Ikeja (Allen / Maryland / GRA)", price: 3500 },
-  { name: "Agege (Dopemu / Orile Agege)", price: 3500 },
-  { name: "Ifako-Ijaye (Ifako / Ogba / Abule-Egba)", price: 4000 },
-  { name: "Amuwo-Odofin (Festac / Satellite Town)", price: 3500 },
-  { name: "Alimosho (Ikotun / Iyana-Ipaja / Egbeda)", price: 5000 },
-  { name: "Ojo (Ojo / Okokomaiko / Iba)", price: 5500 },
-  { name: "Lagos Island (CMS / Broad Street / Balogun)", price: 4000 },
-  { name: "Eti-Osa (Victoria Island / Ikoyi / Lekki Ph1)", price: 5000 },
-  { name: "Ibeju-Lekki (Ajah / Sangotedo / Abraham Adesanya)", price: 7000 },
-  { name: "Ikorodu", price: 7500 },
-  { name: "Badagry", price: 8500 },
-  { name: "Epe", price: 9000 },
-  { name: "Outside Lagos (nationwide)", price: 10000 },
+  { name: "Central Lagos", price: 2500 },
+  { name: "Lagos Mainland (Yaba / Ebute-Metta)", price: 3000 },
+  { name: "Mushin", price: 3000 },
+  { name: "Shomolu (Bariga / Gbagada)", price: 3500 },
+  { name: "Kosofe (Ketu / Ojota / Alapere)", price: 4000 },
+  { name: "Oshodi-Isolo (Oshodi / Isolo / Ejigbo)", price: 3500 },
+  { name: "Ajeromi-Ifelodun (Ajegunle / Olodi)", price: 4000 },
+  { name: "Apapa", price: 4500 },
+  { name: "Ikeja (Allen / Maryland / GRA)", price: 4500 },
+  { name: "Agege (Dopemu / Orile Agege)", price: 4500 },
+  { name: "Ifako-Ijaye (Ifako / Ogba / Abule-Egba)", price: 5000 },
+  { name: "Amuwo-Odofin (Festac / Satellite Town)", price: 4500 },
+  { name: "Alimosho (Ikotun / Iyana-Ipaja / Egbeda)", price: 6000 },
+  { name: "Ojo (Ojo / Okokomaiko / Iba)", price: 6500 },
+  { name: "Lagos Island (CMS / Broad Street / Balogun)", price: 5000 },
+  { name: "Eti-Osa (Victoria Island / Ikoyi / Lekki Ph1)", price: 6000 },
+  { name: "Ibeju-Lekki (Ajah / Sangotedo / Abraham Adesanya)", price: 8000 },
+  { name: "Ikorodu", price: 8500 },
+  { name: "Badagry", price: 9500 },
+  { name: "Epe", price: 10000 },
+  { name: "Outside Lagos (nationwide)", price: 11000 },
 ];
 
 // ── SIZE CHART ────────────────────────────────────────────────────────────────
@@ -1049,7 +696,7 @@ function HomePage({ setPage, setSelectedProduct }) {
       {/* COLLECTIONS */}
       <div style={{background:"var(--grey2)",padding:"0.6rem 0",textAlign:"center",borderBottom:"1px solid var(--grey3)"}}>
         <span style={{fontFamily:"'Space Mono',monospace",fontSize:"0.55rem",letterSpacing:"0.4em",color:"var(--green-bright)"}}>
-          NATIONWIDE DELIVERY WITHIN 5–7 WORKING DAYS · SECURE PAYSTACK CHECKOUT
+          NATIONWIDE DELIVERY WITHIN 5–7 WORKING DAYS · SECURE BACHS CHECKOUT
         </span>
       </div>
 
@@ -1123,10 +770,8 @@ function ShopPage({ setPage, setSelectedProduct }) {
   const [search, setSearch] = useState("");
   const cats = [
     { key: "all", label: "All Products" },
-    { key: "vibrant", label: "Vibrant" },
-    { key: "bottoms", label: "Bottoms" },
-    { key: "girls", label: "Girls Only" },
-    { key: "accessories", label: "Accessories" },
+    { key: "tops", label: "Tops" },
+    { key: "tees", label: "Tees" },
   ];
   const filtered = PRODUCTS
     .filter(p => filter === "all" || p.category === filter)
@@ -1318,7 +963,7 @@ function ProductPage({ product, addToCart, setPage, openSizeGuide }) {
               <div style={{fontFamily:"'Space Mono',monospace",fontSize:"0.58rem",letterSpacing:"0.2em",color:"var(--green-bright)",marginBottom:"0.7rem"}}>DELIVERY & SHIPPING</div>
               <p style={{fontSize:"0.85rem",color:"var(--text-muted)",lineHeight:1.6}}>
                 🚚 We deliver nationwide within 5–7 working days.<br/>
-                💳 All payments securely processed via Paystack.
+                💳 All payments securely processed via Bachs.
               </p>
             </div>
           </div>
@@ -1328,16 +973,17 @@ function ProductPage({ product, addToCart, setPage, openSizeGuide }) {
   );
 }
 
-// ── CHECKOUT PAGE (FIXED: no stuck loading) ────────────────────────────────
+// ── CHECKOUT PAGE (BACHS INTEGRATED) ─────────────────────────────────────────
 function CheckoutPage({ cart, clearCart, setCart, setPage, setReturnOrder }) {
   const [step, setStep] = useState(1);
   const [form, setForm] = useState({ firstName:"", lastName:"", email:"", phone:"", address:"", city:"", state:"", lga:"" });
-  const [payMethod, setPayMethod] = useState("paystack");
+  const [payMethod, setPayMethod] = useState("bachs");
   const [referralCode, setReferralCode] = useState("");
   const [referralStatus, setReferralStatus] = useState(null);
   const [referralData, setReferralData] = useState(null);
   const [checkingRef, setCheckingRef] = useState(false);
   const [note, setNote] = useState("");
+  const [isProcessing, setIsProcessing] = useState(false);
 
   const f = (field) => (e) => setForm({ ...form, [field]: e.target.value });
 
@@ -1358,62 +1004,126 @@ function CheckoutPage({ cart, clearCart, setCart, setPage, setReturnOrder }) {
     setCheckingRef(false);
   };
 
-  // ---- PAYSTACK HANDLER (no loading state, dynamic script load) ----
-  const handlePaystackPayment = () => {
-    if (!window.PaystackPop) {
-      const script = document.createElement('script');
-      script.src = 'https://js.paystack.co/v1/inline.js';
-      script.async = false;
-      script.onload = () => handlePaystackPayment();
-      script.onerror = () => alert('Failed to load Paystack. Please check your internet.');
+  // ---- BACHS PAYMENT HANDLER ----
+  const loadBachsSdk = () => {
+    if (window.Bachs) return Promise.resolve(window.Bachs);
+    return new Promise((resolve, reject) => {
+      const existing = document.querySelector('script[src="https://checkout.bachs.io/bachs.js"]');
+      if (existing) {
+        existing.addEventListener("load", () => resolve(window.Bachs));
+        existing.addEventListener("error", () => reject(new Error("Failed to load Bachs SDK")));
+        return;
+      }
+      const script = document.createElement("script");
+      script.src = "https://checkout.bachs.io/bachs.js";
+      script.onload = () => resolve(window.Bachs);
+      script.onerror = () => reject(new Error("Failed to load Bachs SDK"));
       document.head.appendChild(script);
-      return;
-    }
-
-    const ref = `OTG-${Date.now()}`;
-    const orderData = {
-      customer_name: `${form.firstName} ${form.lastName}`,
-      customer_email: form.email,
-      customer_phone: form.phone,
-      customer_address: `${form.address}, ${form.city}, ${form.state} (5-7 Working Days Delivery)`,
-      items: cart, items_text: itemsText,
-      total: finalTotal, payment_ref: ref, status: "paid",
-      referral_code: referralCode, referral_status: referralStatus, note,
-    };
-
-    const onPaymentSuccess = () => {
-      processOrder(orderData);
-      decrementStock(cart);
-      if (referralCode && referralStatus === "valid") applyReferralReward(referralCode, finalTotal, form.email, ref);
-      setCart([]);
-      setStep(3);
-    };
-
-    const handler = window.PaystackPop.setup({
-      key: CONFIG.PAYSTACK_KEY,
-      email: form.email,
-      amount: finalTotal * 100,
-      currency: "NGN",
-      ref,
-      callback: onPaymentSuccess,
-      onClose: () => {}
     });
-    handler.openIframe();
+  };
+
+  const handleBachsPayment = async () => {
+    setIsProcessing(true);
+
+    try {
+      const bachs = await loadBachsSdk();
+      if (!bachs) {
+        throw new Error("Payment SDK not loaded. Please refresh the page.");
+      }
+
+      const orderData = {
+        customer_name: `${form.firstName} ${form.lastName}`,
+        customer_email: form.email,
+        customer_phone: form.phone,
+        customer_address: `${form.address}, ${form.city}, ${form.state} — ${form.lga} (5-7 Working Days Delivery)`,
+        items: cart,
+        items_text: itemsText,
+        total: finalTotal,
+        payment_ref: null,
+        status: "pending",
+        referral_code: referralCode,
+        referral_status: referralStatus,
+        note,
+      };
+
+      const res = await fetch(CONFIG.BACHS_CREATE_CHECKOUT_URL, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          customer: { email: form.email, name: `${form.firstName} ${form.lastName}` },
+          items: cart,
+          total: finalTotal,
+          metadata: orderData,
+        }),
+      });
+
+      if (!res.ok) {
+        const errBody = await res.json().catch(() => ({}));
+        throw new Error(errBody.error || "Failed to create checkout session");
+      }
+
+      const { checkout_url } = await res.json();
+      if (!checkout_url) {
+        throw new Error("No checkout URL returned");
+      }
+
+      bachs.Initialize({
+        onEvent: (event) => {
+          switch (event.type) {
+            case "checkout.completed":
+              // Webhook handles order fulfilment, stock decrement, and referral rewards
+              setIsProcessing(false);
+              setCart([]);
+              setStep(3);
+              break;
+            case "checkout.failed":
+              setIsProcessing(false);
+              alert("Payment failed. Please try again.");
+              break;
+            case "checkout.closed":
+              setIsProcessing(false);
+              break;
+            case "checkout.error":
+              setIsProcessing(false);
+              console.error("Bachs error:", event.data?.message);
+              alert("Could not open payment modal. Please try again.");
+              break;
+            default:
+              break;
+          }
+        },
+      });
+
+      await bachs.Checkout.open({ checkoutUrl: checkout_url });
+    } catch (err) {
+      console.error("Bachs payment error:", err);
+      setIsProcessing(false);
+      alert("Could not initiate payment. Please try again.");
+    }
   };
 
   const handleCOD = async () => {
-    const ref = `OTG-COD-${Date.now()}`;
-    await processOrder({
-      customer_name: `${form.firstName} ${form.lastName}`,
-      customer_email: form.email,
-      customer_phone: form.phone,
-      customer_address: `${form.address}, ${form.city}, ${form.state} (5-7 Working Days Delivery)`,
-      items: cart, items_text: itemsText,
-      total: finalTotal, payment_ref: ref, status: "cash_on_delivery", note
-    });
-    decrementStock(cart);
-    setCart([]);
-    setStep(3);
+    setIsProcessing(true);
+    try {
+      const ref = `OTG-COD-${Date.now()}`;
+      await processOrder({
+        customer_name: `${form.firstName} ${form.lastName}`,
+        customer_email: form.email,
+        customer_phone: form.phone,
+        customer_address: `${form.address}, ${form.city}, ${form.state} — ${form.lga} (5-7 Working Days Delivery)`,
+        items: cart, items_text: itemsText,
+        total: finalTotal, payment_ref: ref, status: "cash_on_delivery",
+        referral_code: referralCode, referral_status: referralStatus, note
+      });
+      await decrementStock(cart);
+      if (referralCode && referralStatus === "valid") {
+        await applyReferralReward(referralCode, finalTotal, form.email, ref);
+      }
+      setCart([]);
+      setStep(3);
+    } finally {
+      setIsProcessing(false);
+    }
   };
 
   if (step === 3) {
@@ -1495,7 +1205,7 @@ function CheckoutPage({ cart, clearCart, setCart, setPage, setReturnOrder }) {
           {step === 2 && (
             <div className="checkout-card fade-up">
               <div className="checkout-card-title">Payment Method</div>
-              {[{key:"paystack",label:"Pay with Paystack",sub:"Card · Bank Transfer · USSD · QR"},{key:"cash",label:"Cash on Delivery",sub:"Pay when your order arrives"}].map(m => (
+              {[{key:"bachs",label:"Pay with Bachs",sub:"Card · Bank Transfer · USSD · QR"},{key:"cash",label:"Cash on Delivery",sub:"Pay when your order arrives"}].map(m => (
                 <div key={m.key} className={`pay-option ${payMethod===m.key?"selected":""}`} onClick={() => setPayMethod(m.key)}>
                   <div className="pay-option-radio" />
                   <div>
@@ -1522,9 +1232,10 @@ function CheckoutPage({ cart, clearCart, setCart, setPage, setReturnOrder }) {
                 <button 
                   className="btn btn-green" 
                   style={{flex:1,justifyContent:"center",padding:"1rem"}} 
-                  onClick={payMethod === "paystack" ? handlePaystackPayment : handleCOD}
+                  onClick={payMethod === "bachs" ? handleBachsPayment : handleCOD}
+                  disabled={isProcessing}
                 >
-                  {payMethod === "paystack" ? "Pay Now →" : "Place Order →"}
+                  {isProcessing ? "Processing..." : payMethod === "bachs" ? "Pay Now →" : "Place Order →"}
                 </button>
               </div>
             </div>
@@ -1890,24 +1601,10 @@ function App() {
     if (typeof window === "undefined") return;
     const params = new URLSearchParams(window.location.search);
     if (params.get("paid") === "1") {
-      const ref = params.get("ref");
-      const name = params.get("name");
-      const pending = sessionStorage.getItem("otg_pending_order");
-      if (pending) {
-        try {
-          const orderData = JSON.parse(pending);
-          processOrder(orderData).then(() => {
-            if (orderData.referral_code && orderData.referral_status === "valid") {
-              applyReferralReward(orderData.referral_code, orderData.total, orderData.customer_email, ref);
-            }
-          });
-        } catch(e) {}
-        sessionStorage.removeItem("otg_pending_order");
-      }
       setCart([]);
       window.history.replaceState({}, "", window.location.pathname);
       window.scrollTo(0, 0);
-      setReturnOrder({ ref: ref || "", name: decodeURIComponent(name || "") });
+      showToast("Payment received! Thank you for your order ✦");
       setPage("home");
     }
   }, []);
@@ -1919,8 +1616,6 @@ function App() {
   return (
     <>
       <style>{GLOBAL_CSS}</style>
-      {/* Paystack script loaded synchronously */}
-      <script src="https://js.paystack.co/v1/inline.js" />
 
       <Nav page={page} setPage={(p) => { setPage(p); setMobileOpen(false); }} cartCount={cartCount} openCart={() => setCartOpen(true)} mobileOpen={mobileOpen} setMobileOpen={setMobileOpen} />
 
