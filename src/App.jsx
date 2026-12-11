@@ -131,8 +131,9 @@ export const PRODUCTS = [
   }
 ];
 
+const DEFAULT_SIZE_STOCK = 5; // 5 per size × 4 sizes = 20 pieces per product
 const DEFAULT_STOCK = {};
-PRODUCTS.forEach(p => { DEFAULT_STOCK[p.id] = {}; (p.sizes || ["S","M","L","XL","XXL"]).forEach(s => { DEFAULT_STOCK[p.id][s] = 10; }); });
+PRODUCTS.forEach(p => { DEFAULT_STOCK[p.id] = {}; (p.sizes || ["S","M","L","XL"]).forEach(s => { DEFAULT_STOCK[p.id][s] = DEFAULT_SIZE_STOCK; }); });
 
 // ── DELIVERY ZONES ────────────────────────────────────────────────────────────
 const DELIVERY_ZONES = [
@@ -670,44 +671,62 @@ function ProductCard({ product, onClick }) {
 // ── HOME PAGE ─────────────────────────────────────────────────────────────────
 function HomePage({ setPage, setSelectedProduct }) {
   const videoRef = useRef(null);
+  const [videoFailed, setVideoFailed] = useState(false);
 
   useEffect(() => {
-    if (videoRef.current) {
-      videoRef.current.muted = true;
-      videoRef.current.play().catch(() => {});
-    }
+    const el = videoRef.current;
+    if (!el) return;
+
+    el.defaultMuted = true;
+    el.muted = true;
+    el.playsInline = true;
+    el.setAttribute('muted', '');
+    el.setAttribute('playsinline', '');
+    el.setAttribute('webkit-playsinline', '');
+
+    const tryPlay = () => {
+      if (videoRef.current) {
+        videoRef.current.muted = true;
+        videoRef.current.play().catch(() => {});
+      }
+    };
+
+    tryPlay();
+    window.addEventListener('touchstart', tryPlay, { once: true, passive: true });
+    return () => window.removeEventListener('touchstart', tryPlay);
   }, []);
 
   const featured = PRODUCTS.filter(p => p.price > 0).slice(0, 4);
-
-  const handleVideoError = (e) => {
-    console.error('Video failed to load:', e);
-    // Show fallback text if video fails
-    e.target.style.display = 'none';
-    const parent = e.target.parentNode;
-    const fallback = document.createElement('div');
-    fallback.style.cssText = 'position:absolute;inset:0;background:var(--black);display:flex;align-items:center;justify-content:center;z-index:0;font-family:"Boogaloo",cursive;font-size:3rem;color:var(--green-bright);';
-    fallback.textContent = 'OTG';
-    parent.appendChild(fallback);
-  };
 
   return (
     <div>
       {/* HERO */}
       <section className="hero">
-        <video 
-          ref={videoRef} 
-          className="hero-video" 
-          autoPlay 
-          muted 
-          loop 
-          playsInline 
-          src="/hero.mp4"
-          onError={handleVideoError}
-        >
-          <source src="/hero.mp4" type="video/mp4" />
-          Your browser does not support the video tag.
-        </video>
+        {videoFailed ? (
+          <div style={{position:'absolute',inset:0,background:'var(--black)',display:'flex',alignItems:'center',justifyContent:'center',zIndex:0,fontFamily:'"Boogaloo",cursive',fontSize:'3rem',color:'var(--green-bright)'}}>
+            OTG
+          </div>
+        ) : (
+          <video
+            ref={videoRef}
+            className="hero-video"
+            autoPlay
+            muted
+            loop
+            playsInline
+            preload="auto"
+            onCanPlay={() => {
+              if (videoRef.current) {
+                videoRef.current.muted = true;
+                videoRef.current.play().catch(() => {});
+              }
+            }}
+            onError={() => setVideoFailed(true)}
+          >
+            <source src="/hero.mp4" type="video/mp4" />
+            Your browser does not support the video tag.
+          </video>
+        )}
         <div className="hero-overlay" />
         <div className="hero-content fade-up">
           <div className="hero-eyebrow">EST. MMXXV · LAGOS, NIGERIA</div>
@@ -862,7 +881,9 @@ function ProductPage({ product, addToCart, setPage, openSizeGuide }) {
   const [imgError, setImgError] = useState(false);
 
   const imgs = product.images?.length ? product.images : [product.image];
-  const sizeStock = (s) => stock ? (stock[s] ?? 10) : 10;
+  const sizeStock = (s) => stock ? (stock[s] ?? DEFAULT_SIZE_STOCK) : DEFAULT_SIZE_STOCK;
+  const totalProductStock = product.sizes.reduce((sum, s) => sum + sizeStock(s), 0);
+  const maxQty = size ? Math.max(1, sizeStock(size)) : DEFAULT_SIZE_STOCK;
   const activeSrc = product.colorImages?.[color] || imgs[activeImg] || product.image;
 
   useEffect(() => {
@@ -960,7 +981,8 @@ function ProductPage({ product, addToCart, setPage, openSizeGuide }) {
             {/* SIZES */}
             <div style={{display:"flex",justifyContent:"space-between",alignItems:"center",marginBottom:"0.7rem"}}>
               <span style={{fontFamily:"'Space Mono',monospace",fontSize:"0.58rem",letterSpacing:"0.2em",color:"var(--text-muted)",textTransform:"uppercase"}}>
-                Select Size {size && <span style={{color:"var(--green-bright)"}}>— {size}</span>}
+                Select Size {size && <span style={{color:"var(--green-bright)"}}>— {size} ({sizeStock(size)} left)</span>}
+                {!size && <span style={{color:"var(--green-bright)"}}> · {totalProductStock} left</span>}
               </span>
               <button
                 onClick={() => openSizeGuide(product.category)}
@@ -973,7 +995,17 @@ function ProductPage({ product, addToCart, setPage, openSizeGuide }) {
               {product.sizes.map(s => {
                 const stockQty = sizeStock(s);
                 return (
-                  <button key={s} className={`size-btn ${size===s?"selected":""} ${stockQty===0?"disabled":""}`} onClick={() => stockQty > 0 && setSize(s)} disabled={stockQty === 0}>
+                  <button
+                    key={s}
+                    className={`size-btn ${size===s?"selected":""} ${stockQty===0?"disabled":""}`}
+                    onClick={() => {
+                      if (stockQty > 0) {
+                        setSize(s);
+                        setQty(q => Math.min(q, stockQty));
+                      }
+                    }}
+                    disabled={stockQty === 0}
+                  >
                     {s}{stockQty === 0 && <span style={{display:"block",fontSize:"0.45rem"}}>SOLD</span>}
                   </button>
                 );
@@ -985,7 +1017,7 @@ function ProductPage({ product, addToCart, setPage, openSizeGuide }) {
             <div className="qty-control">
               <button className="qty-btn" onClick={() => setQty(q => Math.max(1,q-1))}>−</button>
               <span className="qty-num">{qty}</span>
-              <button className="qty-btn" onClick={() => setQty(q => q+1)}>+</button>
+              <button className="qty-btn" onClick={() => setQty(q => Math.min(maxQty, q+1))}>+</button>
             </div>
 
             <button className="btn btn-green" style={{width:"100%",justifyContent:"center",padding:"1.1rem",fontSize:"0.65rem",marginTop:"1.5rem"}} disabled={!size} onClick={() => { if(size) addToCart({ id:product.id, name:product.name, price:product.price, size, color, qty, image:activeSrc }); }}>
