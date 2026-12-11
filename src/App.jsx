@@ -72,7 +72,7 @@ export const PRODUCTS = [
     name: "OTG Divine Graffiti TankTop",
     price: 22000,
     category: "tops",
-    tag: "SUMMER",
+    tag: "NEW",
     image: "/products-ready/divine-graffiti-tanktop-black.jpg",
     colorImages: {
       "Black": "/products-ready/divine-graffiti-tanktop-black.jpg",
@@ -99,19 +99,35 @@ export const PRODUCTS = [
     colors: ["Black", "White", "Sky Blue", "Green", "Yellow", "Red", "Pink", "Purple"]
   },
   {
-    id: "heart-over-logic-tee",
-    name: "OTG Heart Over Logic Tee",
+    id: "never-luck-always-god-tee",
+    name: "OTG Never Luck Always God Tee",
     price: 25000,
     category: "tees",
     tag: "NEW",
-    image: "/products-ready/heart-over-logic-tee.png",
+    image: "/products-ready/never-luck-always-tee-blue.jpg",
+    colorImages: {
+      "Black": "/products-ready/never-luck-always-tee-black.jpg",
+      "White": "/products-ready/never-luck-always-tee-white.jpg",
+      "Sky Blue": "/products-ready/never-luck-always-tee-blue.jpg",
+      "Green": "/products-ready/never-luck-always-tee-green.jpg",
+      "Yellow": "/products-ready/never-luck-always-tee-yellow.jpg",
+      "Red": "/products-ready/never-luck-always-tee-red.jpg",
+      "Pink": "/products-ready/never-luck-always-tee-pink.jpg",
+      "Purple": "/products-ready/never-luck-always-tee-purple.jpg",
+    },
     images: [
-      "/products-ready/heart-over-logic-tee.png",
-      "/products-ready/heart-over-logic-tee-front.png"
+      "/products-ready/never-luck-always-tee-black.jpg",
+      "/products-ready/never-luck-always-tee-white.jpg",
+      "/products-ready/never-luck-always-tee-blue.jpg",
+      "/products-ready/never-luck-always-tee-green.jpg",
+      "/products-ready/never-luck-always-tee-yellow.jpg",
+      "/products-ready/never-luck-always-tee-red.jpg",
+      "/products-ready/never-luck-always-tee-pink.jpg",
+      "/products-ready/never-luck-always-tee-purple.jpg",
     ],
     description: "High Quality cotton tee featuring high-density Heart Over Logic graphic print.",
     sizes: ["S", "M", "L", "XL"],
-    colors: ["Washed Black", "White", "Sky Blue", "Green", "Yellow", "Red", "Pink", "Purple"]
+    colors: ["Black", "White", "Sky Blue", "Green", "Yellow", "Red", "Pink", "Purple"]
   }
 ];
 
@@ -336,8 +352,8 @@ const GLOBAL_CSS = `
   /* ── PRODUCT PAGE ── */
   .product-page { display: grid; grid-template-columns: 1fr 1fr; gap: 3rem; padding-top: 5rem; }
   .product-images { position: sticky; top: 80px; }
-  .product-main-img { width: 100%; aspect-ratio: 3/4; object-fit: cover; background: var(--grey); margin-bottom: 0.8rem; }
-  .product-thumbs { display: flex; gap: 0.6rem; }
+  .product-main-img { width: 100%; aspect-ratio: 1/1; object-fit: contain; background: var(--grey); margin-bottom: 0.8rem; transition: opacity 0.15s ease; }
+  .product-thumbs { display: flex; gap: 0.6rem; flex-wrap: wrap; }
   .product-thumb { width: 70px; height: 90px; object-fit: cover; cursor: pointer; border: 2px solid transparent; transition: border-color 0.2s; opacity: 0.7; }
   .product-thumb.active, .product-thumb:hover { border-color: var(--green-bright); opacity: 1; }
   .product-detail-name { font-family: 'Boogaloo', cursive; font-size: 2.5rem; line-height: 1.1; margin-bottom: 0.5rem; }
@@ -843,15 +859,27 @@ function ProductPage({ product, addToCart, setPage, openSizeGuide }) {
   const [color, setColor] = useState(product.colors?.[0] || "");
   const [qty, setQty] = useState(1);
   const [stock, setStock] = useState(null);
-
-  useEffect(() => {
-    setActiveImg(0); setSize(""); setColor(product.colors?.[0] || ""); setQty(1);
-    fetchStock(product.id).then(s => setStock(s));
-  }, [product.id]);
+  const [imgError, setImgError] = useState(false);
 
   const imgs = product.images?.length ? product.images : [product.image];
   const sizeStock = (s) => stock ? (stock[s] ?? 10) : 10;
   const activeSrc = product.colorImages?.[color] || imgs[activeImg] || product.image;
+
+  useEffect(() => {
+    setActiveImg(0); setSize(""); setColor(product.colors?.[0] || ""); setQty(1); setImgError(false);
+    fetchStock(product.id).then(s => setStock(s));
+    const toPreload = [...new Set([product.image, ...(product.images || []), ...Object.values(product.colorImages || {})])];
+    toPreload.forEach((src) => {
+      if (src) {
+        const preloader = new window.Image();
+        preloader.src = src;
+      }
+    });
+  }, [product.id]);
+
+  useEffect(() => {
+    setImgError(false);
+  }, [activeSrc]);
 
   const handleColorSelect = (c) => {
     setColor(c);
@@ -879,20 +907,19 @@ function ProductPage({ product, addToCart, setPage, openSizeGuide }) {
         <div className="product-page">
           {/* IMAGES */}
           <div className="product-images">
-            <img 
-              key={activeSrc}
-              className="product-main-img" 
-              src={activeSrc} 
-              alt={`${product.name}${color ? ` - ${color}` : ""}`} 
-              onError={(e) => {
-                e.target.style.display = 'none';
-                const parent = e.target.parentNode;
-                const placeholder = document.createElement('div');
-                placeholder.style.cssText = 'width:100%;aspect-ratio:3/4;display:flex;align-items:center;justify-content:center;background:#1a1a1a;color:#888;font-size:0.9rem;padding:1rem;text-align:center;';
-                placeholder.textContent = product.name;
-                parent.appendChild(placeholder);
-              }}
-            />
+            {imgError ? (
+              <div style={{width:"100%",aspectRatio:"1/1",display:"flex",alignItems:"center",justifyContent:"center",background:"#1a1a1a",color:"#888",fontSize:"0.9rem",padding:"1rem",textAlign:"center",marginBottom:"0.8rem"}}>
+                {product.name}
+              </div>
+            ) : (
+              <img 
+                className="product-main-img" 
+                src={activeSrc} 
+                alt={`${product.name}${color ? ` - ${color}` : ""}`} 
+                onLoad={() => setImgError(false)}
+                onError={() => setImgError(true)}
+              />
+            )}
             {imgs.length > 1 && (
               <div className="product-thumbs">
                 {imgs.map((img, i) => (
