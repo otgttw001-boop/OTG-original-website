@@ -220,7 +220,9 @@ const GLOBAL_CSS = `
   .nav-logo {
     font-family: 'Boogaloo', cursive; font-size: 1.8rem; letter-spacing: 0.06em;
     color: var(--white); cursor: pointer; position: absolute; left: 50%; transform: translateX(-50%);
+    display: flex; align-items: center; gap: 0.45rem; white-space: nowrap;
   }
+  .nav-logo-img { height: 28px; width: auto; display: block; object-fit: contain; }
   .nav-logo span { color: var(--green-bright); }
   .nav-right { display: flex; align-items: center; gap: 1.2rem; }
   .cart-btn {
@@ -446,10 +448,26 @@ const GLOBAL_CSS = `
   }
   .toast.show { transform: translateX(-50%) translateY(0); }
 
+  /* ── SOCIAL / INSTAGRAM PAGE ── */
+  .ig-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1rem; }
+  .ig-card {
+    position: relative; aspect-ratio: 1/1; overflow: hidden; background: var(--grey2);
+    border: 1px solid var(--grey3); cursor: pointer;
+  }
+  .ig-card img { width: 100%; height: 100%; object-fit: cover; transition: transform 0.4s ease; }
+  .ig-card:hover img { transform: scale(1.06); }
+  .ig-card-overlay {
+    position: absolute; inset: 0; background: rgba(10,10,10,0.62);
+    display: flex; flex-direction: column; align-items: center; justify-content: center;
+    gap: 0.4rem; padding: 1rem; text-align: center; opacity: 0; transition: opacity 0.25s;
+  }
+  .ig-card:hover .ig-card-overlay { opacity: 1; }
+
   /* ── FOOTER ── */
   .footer { background: var(--grey); border-top: 1px solid var(--grey3); padding: 4rem 2rem 2rem; }
   .footer-grid { display: grid; grid-template-columns: 2fr 1fr 1fr 1fr; gap: 3rem; max-width: 1400px; margin: 0 auto 3rem; }
-  .footer-brand { font-family: 'Boogaloo', cursive; font-size: 2.5rem; color: var(--white); margin-bottom: 0.8rem; }
+  .footer-brand { font-family: 'Boogaloo', cursive; font-size: 2.5rem; color: var(--white); margin-bottom: 0.8rem; display: flex; align-items: center; gap: 0.6rem; }
+  .footer-brand img { height: 34px; width: auto; display: block; object-fit: contain; }
   .footer-brand span { color: var(--green-bright); }
   .footer-tagline { font-family: 'Cormorant Garamond', serif; font-style: italic; color: var(--text-muted); font-size: 0.95rem; }
   .footer-col-title { font-family: 'Space Mono', monospace; font-size: 0.58rem; letter-spacing: 0.3em; color: var(--green-bright); text-transform: uppercase; margin-bottom: 1.2rem; }
@@ -498,6 +516,7 @@ const GLOBAL_CSS = `
     .collections-row { grid-template-columns: repeat(2, 1fr); }
     .form-row { grid-template-columns: 1fr; }
     .footer-grid { grid-template-columns: 1fr; gap: 2rem; }
+    .ig-grid { grid-template-columns: repeat(2, 1fr); gap: 0.7rem; }
     .footer-bottom { flex-direction: column; gap: 1rem; text-align: center; }
     .section { padding: 3rem 1rem; }
     .cart-drawer { width: 100%; }
@@ -546,7 +565,7 @@ function SizeGuideModal({ open, onClose, category }) {
 
 // ── NAV ───────────────────────────────────────────────────────────────────────
 function Nav({ page, setPage, cartCount, openCart, mobileOpen, setMobileOpen }) {
-  const pages = ["home","shop","about"];
+  const pages = ["home","shop","instagram","about"];
   return (
     <>
       <nav className="nav">
@@ -557,7 +576,10 @@ function Nav({ page, setPage, cartCount, openCart, mobileOpen, setMobileOpen }) 
             </button>
           ))}
         </div>
-        <div className="nav-logo" onClick={() => setPage("home")}>OT<span>G</span></div>
+        <div className="nav-logo" onClick={() => setPage("home")}>
+          <img src="/otg-logo-green.png" alt="OTG Logo" className="nav-logo-img" />
+          <div>OT<span>G</span></div>
+        </div>
         <div className="nav-right">
           <button className="cart-btn" onClick={openCart}>
             Bag {cartCount > 0 && `(${cartCount})`}
@@ -670,30 +692,35 @@ function ProductCard({ product, onClick }) {
 
 // ── HOME PAGE ─────────────────────────────────────────────────────────────────
 function HomePage({ setPage, setSelectedProduct }) {
-  const videoRef = useRef(null);
-  const [videoFailed, setVideoFailed] = useState(false);
+  const videoWrapRef = useRef(null);
 
   useEffect(() => {
-    const el = videoRef.current;
+    const wrap = videoWrapRef.current;
+    const el = wrap ? wrap.querySelector('video') : null;
     if (!el) return;
 
     el.defaultMuted = true;
     el.muted = true;
     el.playsInline = true;
-    el.setAttribute('muted', '');
-    el.setAttribute('playsinline', '');
-    el.setAttribute('webkit-playsinline', '');
 
     const tryPlay = () => {
-      if (videoRef.current) {
-        videoRef.current.muted = true;
-        videoRef.current.play().catch(() => {});
-      }
+      el.muted = true;
+      const p = el.play();
+      if (p && typeof p.catch === 'function') p.catch(() => {});
     };
 
     tryPlay();
+    el.addEventListener('loadeddata', tryPlay);
+    el.addEventListener('canplay', tryPlay);
     window.addEventListener('touchstart', tryPlay, { once: true, passive: true });
-    return () => window.removeEventListener('touchstart', tryPlay);
+    window.addEventListener('click', tryPlay, { once: true, passive: true });
+
+    return () => {
+      el.removeEventListener('loadeddata', tryPlay);
+      el.removeEventListener('canplay', tryPlay);
+      window.removeEventListener('touchstart', tryPlay);
+      window.removeEventListener('click', tryPlay);
+    };
   }, []);
 
   const featured = PRODUCTS.filter(p => p.price > 0).slice(0, 4);
@@ -702,31 +729,13 @@ function HomePage({ setPage, setSelectedProduct }) {
     <div>
       {/* HERO */}
       <section className="hero">
-        {videoFailed ? (
-          <div style={{position:'absolute',inset:0,background:'var(--black)',display:'flex',alignItems:'center',justifyContent:'center',zIndex:0,fontFamily:'"Boogaloo",cursive',fontSize:'3rem',color:'var(--green-bright)'}}>
-            OTG
-          </div>
-        ) : (
-          <video
-            ref={videoRef}
-            className="hero-video"
-            autoPlay
-            muted
-            loop
-            playsInline
-            preload="auto"
-            onCanPlay={() => {
-              if (videoRef.current) {
-                videoRef.current.muted = true;
-                videoRef.current.play().catch(() => {});
-              }
-            }}
-            onError={() => setVideoFailed(true)}
-          >
-            <source src="/hero.mp4" type="video/mp4" />
-            Your browser does not support the video tag.
-          </video>
-        )}
+        <div
+          ref={videoWrapRef}
+          style={{ position: "absolute", inset: 0, zIndex: 0 }}
+          dangerouslySetInnerHTML={{
+            __html: '<video class="hero-video" autoplay loop muted playsinline webkit-playsinline preload="auto" poster="/hero-poster.jpg"><source src="/hero.mp4" type="video/mp4" /></video>',
+          }}
+        />
         <div className="hero-overlay" />
         <div className="hero-content fade-up">
           <div className="hero-eyebrow">EST. MMXXV · LAGOS, NIGERIA</div>
@@ -1563,6 +1572,89 @@ function CreatorsPage({ setPage }) {
   );
 }
 
+// ── INSTAGRAM / SOCIAL PAGE ─────────────────────────────────────────────────
+function InstagramPage({ setPage }) {
+  const posts = [
+    { img: "/hero-poster.jpg", caption: "OTG Summer Drop · Lagos Editorial", tag: "@o.t.g_ttw" },
+    { img: "/products-ready/divine-graffiti-tanktop-black.jpg", caption: "OTG Divine Graffiti TankTop — Black", tag: "₦22,000" },
+    { img: "/products-ready/never-luck-always-tee-blue.jpg", caption: "OTG Heart Over Logic Tee — Sky Blue", tag: "₦25,000" },
+    { img: "/products-ready/divine-graffiti-tanktop-sky-blue.jpg", caption: "OTG Divine Graffiti TankTop — Sky Blue", tag: "DROP 01" },
+    { img: "/products-ready/never-luck-always-tee-purple.jpg", caption: "OTG Heart Over Logic Tee — Purple", tag: "DROP 01" },
+    { img: "/products-ready/divine-graffiti-tanktop-red.jpg", caption: "OTG Divine Graffiti TankTop — Red", tag: "LIMITED" },
+  ];
+
+  return (
+    <div style={{paddingTop:"64px",background:"var(--black)",minHeight:"100vh"}}>
+      <div style={{background:"linear-gradient(135deg, var(--green-dim) 0%, var(--black) 100%)",padding:"4.5rem 2rem",borderBottom:"1px solid var(--grey3)"}}>
+        <div style={{maxWidth:"1100px",margin:"0 auto",display:"flex",alignItems:"center",justifyContent:"space-between",gap:"2rem",flexWrap:"wrap"}}>
+          <div style={{display:"flex",alignItems:"center",gap:"1.5rem",flexWrap:"wrap"}}>
+            <div style={{width:"84px",height:"84px",borderRadius:"50%",border:"2px solid var(--green-bright)",background:"var(--grey)",display:"flex",alignItems:"center",justifyContent:"center",padding:"0.7rem"}}>
+              <img src="/otg-logo-green.png" alt="OTG" style={{width:"100%",height:"100%",objectFit:"contain"}} />
+            </div>
+            <div>
+              <div style={{fontFamily:"'Space Mono',monospace",fontSize:"0.58rem",letterSpacing:"0.35em",color:"var(--green-bright)",marginBottom:"0.4rem"}}>OFFICIAL INSTAGRAM</div>
+              <h1 style={{fontFamily:"'Boogaloo',cursive",fontSize:"clamp(2.2rem,5vw,3.4rem)",lineHeight:1,marginBottom:"0.4rem"}}>@o.t.g_ttw</h1>
+              <p style={{color:"var(--text-muted)",fontSize:"0.95rem"}}>Wear the Truth. Live the Culture. · Lagos, Nigeria 🇳🇬</p>
+            </div>
+          </div>
+          <div style={{display:"flex",gap:"0.8rem",flexWrap:"wrap"}}>
+            <a className="btn btn-green" href="https://instagram.com/o.t.g_ttw" target="_blank" rel="noopener noreferrer">
+              Follow on Instagram →
+            </a>
+            <button className="btn btn-outline" onClick={() => setPage("shop")}>
+              Shop the Drop
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <div className="section" style={{maxWidth:"1100px"}}>
+        <div style={{display:"flex",justifyContent:"space-between",alignItems:"flex-end",marginBottom:"2rem",flexWrap:"wrap",gap:"1rem"}}>
+          <div>
+            <div className="section-eyebrow">Lookbook & Feed</div>
+            <h2 className="section-title" style={{marginBottom:0}}>On The Gram</h2>
+          </div>
+          <a className="btn btn-outline" style={{fontSize:"0.58rem"}} href="https://instagram.com/o.t.g_ttw" target="_blank" rel="noopener noreferrer">
+            Open @o.t.g_ttw ↗
+          </a>
+        </div>
+
+        <div className="ig-grid">
+          {posts.map((post, idx) => (
+            <a
+              key={idx}
+              className="ig-card"
+              href="https://instagram.com/o.t.g_ttw"
+              target="_blank"
+              rel="noopener noreferrer"
+              style={{textDecoration:"none",color:"var(--white)"}}
+            >
+              <img src={post.img} alt={post.caption} />
+              <div className="ig-card-overlay">
+                <span style={{fontFamily:"'Space Mono',monospace",fontSize:"0.55rem",letterSpacing:"0.2em",color:"var(--green-bright)"}}>{post.tag}</span>
+                <span style={{fontSize:"0.9rem",fontWeight:700}}>{post.caption}</span>
+                <span style={{fontFamily:"'Space Mono',monospace",fontSize:"0.55rem",color:"rgba(255,255,255,0.75)"}}>View on Instagram ↗</span>
+              </div>
+            </a>
+          ))}
+        </div>
+
+        <div style={{marginTop:"3rem",padding:"2rem",background:"var(--grey)",border:"1px solid var(--grey3)",display:"flex",justifyContent:"space-between",alignItems:"center",flexWrap:"wrap",gap:"1.5rem"}}>
+          <div>
+            <div style={{fontFamily:"'Space Mono',monospace",fontSize:"0.58rem",letterSpacing:"0.25em",color:"var(--green-bright)",marginBottom:"0.4rem"}}>TAG US IN YOUR FIT</div>
+            <p style={{color:"var(--text-muted)",fontSize:"0.9rem"}}>Tag <strong style={{color:"var(--white)"}}>@o.t.g_ttw</strong> on Instagram to get featured on our page.</p>
+          </div>
+          <div style={{display:"flex",gap:"0.8rem",flexWrap:"wrap"}}>
+            <a className="btn btn-green" href="https://instagram.com/o.t.g_ttw" target="_blank" rel="noopener noreferrer">Instagram</a>
+            <a className="btn btn-outline" href="https://twitter.com/otg_ttw" target="_blank" rel="noopener noreferrer">Twitter / X</a>
+            <a className="btn btn-outline" href="https://wa.me/2348136437912" target="_blank" rel="noopener noreferrer">WhatsApp</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  );
+}
+
 // ── ABOUT PAGE ────────────────────────────────────────────────────────────────
 function AboutPage() {
   return (
@@ -1601,7 +1693,10 @@ function Footer({ setPage, onSizeGuide }) {
     <footer className="footer">
       <div className="footer-grid">
         <div>
-          <div className="footer-brand">OT<span>G</span></div>
+          <div className="footer-brand">
+            <img src="/otg-logo-green.png" alt="OTG Logo" />
+            <div>OT<span>G</span></div>
+          </div>
           <div className="footer-tagline">Wear the Truth. On To God.</div>
           <p style={{color:"var(--text-muted)",fontSize:"0.85rem",marginTop:"1rem",lineHeight:1.6}}>
             Premium streetwear from Lagos, Nigeria.<br/>Est. 2025.
@@ -1609,7 +1704,7 @@ function Footer({ setPage, onSizeGuide }) {
         </div>
         <div>
           <div className="footer-col-title">Shop</div>
-          {["home","shop","creators"].map(p => (
+          {["home","shop","instagram","creators"].map(p => (
             <span key={p} className="footer-link" onClick={() => setPage(p)}>
               {p === "creators" ? "Creators ✦" : p.charAt(0).toUpperCase()+p.slice(1)}
             </span>
@@ -1696,6 +1791,7 @@ function App() {
         {page === "shop" && <ShopPage setPage={setPage} setSelectedProduct={setSelectedProduct} />}
         {page === "product" && selectedProduct && <ProductPage product={selectedProduct} addToCart={(item) => { addToCart(item); showToast(`${item.name} added to bag ✦`); }} setPage={setPage} openSizeGuide={openSizeGuide} />}
         {page === "checkout" && <CheckoutPage cart={cart} clearCart={clearCart} setCart={setCart} setPage={setPage} setReturnOrder={setReturnOrder} />}
+        {page === "instagram" && <InstagramPage setPage={setPage} />}
         {page === "creators" && <CreatorsPage setPage={setPage} />}
         {page === "about" && <AboutPage />}
       </main>
