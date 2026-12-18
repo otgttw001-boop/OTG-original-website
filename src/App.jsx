@@ -125,7 +125,7 @@ export const PRODUCTS = [
       "/products-ready/never-luck-always-tee-pink.jpg",
       "/products-ready/never-luck-always-tee-purple.jpg",
     ],
-    description: "High Quality cotton tee featuring high-density Heart Over Logic graphic print.",
+    description: "High-quality combed cotton tee featuring the signature It's Never Luck, It's Always God graphic print.",
     sizes: ["S", "M", "L", "XL"],
     colors: ["Black", "White", "Sky Blue", "Green", "Yellow", "Red", "Pink", "Purple"]
   },
@@ -575,6 +575,154 @@ const GLOBAL_CSS = `
   .fade-up { animation: fadeUp 0.5s ease forwards; }
 `;
 
+// ── SUPPORT / POLICY MODAL ──────────────────────────────────────────────────
+function SupportModal({ tab, setTab, onClose }) {
+  if (!tab) return null;
+  const tabs = [
+    { key: "shipping", label: "Shipping" },
+    { key: "returns", label: "Returns" },
+    { key: "care", label: "Care" },
+    { key: "privacy", label: "Privacy & Terms" },
+  ];
+
+  return (
+    <div className="modal-overlay" onClick={onClose}>
+      <div
+        className="modal-box"
+        style={{ maxWidth: "660px", maxHeight: "84vh", overflowY: "auto" }}
+        onClick={e => e.stopPropagation()}
+      >
+        <div className="modal-header">
+          <span className="modal-title">
+            {tab === "shipping" && "Shipping & Delivery"}
+            {tab === "returns" && "Returns & Exchanges"}
+            {tab === "care" && "Garment Care"}
+            {tab === "privacy" && "Privacy & Terms"}
+          </span>
+          <button className="modal-close" onClick={onClose}>✕</button>
+        </div>
+
+        <div style={{ display: "flex", gap: "0.5rem", flexWrap: "wrap", marginBottom: "1.4rem" }}>
+          {tabs.map(t => (
+            <button
+              key={t.key}
+              className={`size-btn ${tab === t.key ? "selected" : ""}`}
+              style={{ padding: "0.45rem 0.9rem", fontSize: "0.62rem", minWidth: "auto", width: "auto", height: "auto" }}
+              onClick={() => setTab(t.key)}
+            >
+              {t.label}
+            </button>
+          ))}
+        </div>
+
+        {tab === "shipping" && (
+          <div style={{ fontSize: "0.86rem", color: "var(--text-muted)", lineHeight: 1.7 }}>
+            <div style={{ padding: "1rem", background: "rgba(26,107,58,0.08)", border: "1px solid rgba(26,107,58,0.25)", marginBottom: "1.2rem" }}>
+              <div style={{ fontFamily: "'Space Mono',monospace", fontSize: "0.58rem", color: "var(--green-bright)", letterSpacing: "0.18em", marginBottom: "0.4rem" }}>
+                DELIVERY TIMELINE
+              </div>
+              <p style={{ color: "var(--white)", marginBottom: "0.3rem" }}>
+                • <strong>Lagos Orders:</strong> 2–5 working days after order confirmation.
+              </p>
+              <p style={{ color: "var(--white)", marginBottom: "0.3rem" }}>
+                • <strong>Outside Lagos (Nationwide):</strong> 5–7 working days via dispatch partner.
+              </p>
+              <p style={{ color: "var(--text-muted)", fontSize: "0.8rem" }}>
+                Orders placed via Bachs or Cash on Delivery receive confirmation via email and WhatsApp dispatch updates.
+              </p>
+            </div>
+
+            <div style={{ fontFamily: "'Space Mono',monospace", fontSize: "0.58rem", color: "var(--green-bright)", letterSpacing: "0.18em", marginBottom: "0.6rem" }}>
+              DELIVERY RATES BY ZONE
+            </div>
+            <div style={{ maxHeight: "260px", overflowY: "auto", border: "1px solid var(--grey3)" }}>
+              <table style={{ width: "100%", borderCollapse: "collapse" }}>
+                <tbody>
+                  {DELIVERY_ZONES.map(z => (
+                    <tr key={z.name} style={{ borderBottom: "1px solid var(--grey3)" }}>
+                      <td style={{ padding: "0.55rem 0.75rem", color: "var(--white)" }}>{z.name}</td>
+                      <td style={{ padding: "0.55rem 0.75rem", textAlign: "right", fontFamily: "'Space Mono',monospace", color: "var(--green-bright)", whiteSpace: "nowrap" }}>
+                        {fmt(z.price)}
+                      </td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
+          </div>
+        )}
+
+        {tab === "returns" && (
+          <div style={{ fontSize: "0.88rem", color: "var(--text-muted)", lineHeight: 1.7 }}>
+            <div style={{ padding: "1rem", background: "rgba(26,107,58,0.08)", border: "1px solid rgba(26,107,58,0.25)", marginBottom: "1.2rem" }}>
+              <div style={{ fontFamily: "'Space Mono',monospace", fontSize: "0.58rem", color: "var(--green-bright)", letterSpacing: "0.18em", marginBottom: "0.4rem" }}>
+                7-DAY RETURN & EXCHANGE WINDOW
+              </div>
+              <p style={{ color: "var(--white)" }}>
+                You may request an exchange or return within <strong>7 days</strong> of receiving your order.
+              </p>
+            </div>
+            <p style={{ marginBottom: "0.9rem" }}>
+              <strong style={{ color: "var(--white)" }}>1. Eligibility:</strong> Garments must be unworn, unwashed, free of stains, deodorant, or scent, and returned in original packaging with tags intact.
+            </p>
+            <p style={{ marginBottom: "0.9rem" }}>
+              <strong style={{ color: "var(--white)" }}>2. Size Exchanges & Faulty Items:</strong> If you received a defective, damaged, or incorrect item, OTG covers replacement delivery at no extra cost. Size exchanges are subject to remaining drop stock (each piece is limited to 20 units).
+            </p>
+            <p style={{ marginBottom: "0.9rem" }}>
+              <strong style={{ color: "var(--white)" }}>3. Non-Returnable Items:</strong> Items damaged through wear, improper washing, or returned after the 7-day window cannot be accepted.
+            </p>
+            <p style={{ marginBottom: "1.2rem" }}>
+              <strong style={{ color: "var(--white)" }}>4. How to Initiate:</strong> Message us on WhatsApp (<strong style={{ color: "var(--white)" }}>+234 813 643 7912</strong>) or email <strong style={{ color: "var(--white)" }}>otgttw.001@gmail.com</strong> with your Order Reference and clear photos. Approved refunds or exchanges are processed within 3–5 working days after inspection.
+            </p>
+            <div style={{ display: "flex", gap: "0.8rem", flexWrap: "wrap" }}>
+              <a className="btn btn-green" style={{ fontSize: "0.58rem" }} href="https://wa.me/2348136437912?text=Hi+OTG%2C+I+would+like+to+request+a+return+or+exchange" target="_blank" rel="noopener noreferrer">
+                Request via WhatsApp →
+              </a>
+              <a className="btn btn-outline" style={{ fontSize: "0.58rem" }} href="mailto:otgttw.001@gmail.com?subject=OTG%20Return%20%2F%20Exchange%20Request">
+                Email Support
+              </a>
+            </div>
+          </div>
+        )}
+
+        {tab === "care" && (
+          <div style={{ fontSize: "0.88rem", color: "var(--text-muted)", lineHeight: 1.75 }}>
+            <p style={{ marginBottom: "0.9rem" }}>
+              <strong style={{ color: "var(--white)" }}>Wash Cold, Inside-Out:</strong> Machine wash gently in cold water with similar colours to protect cotton weight and pigment.
+            </p>
+            <p style={{ marginBottom: "0.9rem" }}>
+              <strong style={{ color: "var(--white)" }}>No Bleach or Harsh Detergents:</strong> Avoid bleach and strong stain removers that fade deep dyes and tonal graphics.
+            </p>
+            <p style={{ marginBottom: "0.9rem" }}>
+              <strong style={{ color: "var(--white)" }}>Air Dry Only:</strong> Hang or lay flat to dry in the shade — skip high-heat tumble drying to prevent shrinkage.
+            </p>
+            <p>
+              <strong style={{ color: "var(--white)" }}>Low Heat Ironing:</strong> Iron inside-out on low heat and never iron directly over screen-printed or embossed OTG graphics.
+            </p>
+          </div>
+        )}
+
+        {tab === "privacy" && (
+          <div style={{ fontSize: "0.88rem", color: "var(--text-muted)", lineHeight: 1.75 }}>
+            <p style={{ marginBottom: "0.9rem" }}>
+              <strong style={{ color: "var(--white)" }}>Order Information:</strong> Your name, email, phone number, and delivery address are collected strictly to confirm, fulfil, and deliver your order.
+            </p>
+            <p style={{ marginBottom: "0.9rem" }}>
+              <strong style={{ color: "var(--white)" }}>Payment Security:</strong> All online transactions are processed securely via <strong>Bachs</strong>. OTG never sees or stores your card details or banking PINs.
+            </p>
+            <p style={{ marginBottom: "0.9rem" }}>
+              <strong style={{ color: "var(--white)" }}>Limited Drop Terms:</strong> All pieces are priced in Nigerian Naira (₦) and sold on a first-come basis while stock lasts (20 pieces per style).
+            </p>
+            <p>
+              <strong style={{ color: "var(--white)" }}>Questions:</strong> Reach us anytime at <strong style={{ color: "var(--white)" }}>otgttw.001@gmail.com</strong> or <strong style={{ color: "var(--white)" }}>+234 813 643 7912</strong>.
+            </p>
+          </div>
+        )}
+      </div>
+    </div>
+  );
+}
+
 // ── SIZE GUIDE MODAL ──────────────────────────────────────────────────────────
 function SizeGuideModal({ open, onClose, category }) {
   if (!open) return null;
@@ -931,7 +1079,7 @@ function ShopPage({ setPage, setSelectedProduct }) {
 }
 
 // ── PRODUCT PAGE ──────────────────────────────────────────────────────────────
-function ProductPage({ product, addToCart, setPage, openSizeGuide }) {
+function ProductPage({ product, addToCart, setPage, openSizeGuide, openSupport }) {
   const [activeImg, setActiveImg] = useState(0);
   const [size, setSize] = useState("");
   const [color, setColor] = useState(product.colors?.[0] || "");
@@ -1085,11 +1233,23 @@ function ProductPage({ product, addToCart, setPage, openSizeGuide }) {
 
             {/* INFO */}
             <div style={{marginTop:"2rem",padding:"1.2rem",background:"var(--grey)",border:"1px solid var(--grey3)"}}>
-              <div style={{fontFamily:"'Space Mono',monospace",fontSize:"0.58rem",letterSpacing:"0.2em",color:"var(--green-bright)",marginBottom:"0.7rem"}}>DELIVERY & SHIPPING</div>
-              <p style={{fontSize:"0.85rem",color:"var(--text-muted)",lineHeight:1.6}}>
-                🚚 We deliver nationwide within 5–7 working days.<br/>
-                💳 All payments securely processed via Bachs.
+              <div style={{fontFamily:"'Space Mono',monospace",fontSize:"0.58rem",letterSpacing:"0.2em",color:"var(--green-bright)",marginBottom:"0.7rem"}}>DELIVERY & RETURNS</div>
+              <p style={{fontSize:"0.85rem",color:"var(--text-muted)",lineHeight:1.6,marginBottom:"0.8rem"}}>
+                🚚 Nationwide delivery within 5–7 working days (2–5 days in Lagos).<br/>
+                💳 All payments securely processed via Bachs.<br/>
+                ↩️ 7-day exchanges & returns on unworn items with tags intact.
               </p>
+              <div style={{display:"flex",gap:"1rem",flexWrap:"wrap"}}>
+                <button onClick={() => openSupport("shipping")} style={{background:"none",border:"none",color:"var(--green-bright)",fontFamily:"'Space Mono',monospace",fontSize:"0.56rem",letterSpacing:"0.1em",textDecoration:"underline",cursor:"pointer",padding:0}}>
+                  Delivery Rates
+                </button>
+                <button onClick={() => openSupport("returns")} style={{background:"none",border:"none",color:"var(--green-bright)",fontFamily:"'Space Mono',monospace",fontSize:"0.56rem",letterSpacing:"0.1em",textDecoration:"underline",cursor:"pointer",padding:0}}>
+                  Return Policy
+                </button>
+                <button onClick={() => openSupport("care")} style={{background:"none",border:"none",color:"var(--green-bright)",fontFamily:"'Space Mono',monospace",fontSize:"0.56rem",letterSpacing:"0.1em",textDecoration:"underline",cursor:"pointer",padding:0}}>
+                  Care Guide
+                </button>
+              </div>
             </div>
           </div>
         </div>
@@ -1626,11 +1786,11 @@ function CreatorsPage({ setPage }) {
 function InstagramPage({ setPage }) {
   const posts = [
     { img: "/hero-poster.jpg", caption: "OTG Summer Drop · Lagos Editorial", tag: "@o.t.g_ttw" },
-    { img: "/products-ready/divine-graffiti-tanktop-black.jpg", caption: "OTG Divine Graffiti TankTop — Black", tag: "₦22,000" },
-    { img: "/products-ready/never-luck-always-tee-blue.jpg", caption: "OTG Heart Over Logic Tee — Sky Blue", tag: "₦25,000" },
-    { img: "/products-ready/divine-graffiti-tanktop-sky-blue.jpg", caption: "OTG Divine Graffiti TankTop — Sky Blue", tag: "DROP 01" },
-    { img: "/products-ready/never-luck-always-tee-purple.jpg", caption: "OTG Heart Over Logic Tee — Purple", tag: "DROP 01" },
-    { img: "/products-ready/divine-graffiti-tanktop-red.jpg", caption: "OTG Divine Graffiti TankTop — Red", tag: "LIMITED" },
+    { img: "/products-ready/divine-graffiti-tanktop-black.jpg", caption: "OTG Divine Graffiti TankTop", tag: "₦22,000" },
+    { img: "/products-ready/never-luck-always-tee-blue.jpg", caption: "OTG Never Luck Always God Tee", tag: "₦25,000" },
+    { img: "/products-ready/otg-plain-tee-purple.jpg", caption: "OTG Plain Tee — 8 Colourways", tag: "₦15,000" },
+    { img: "/products-ready/otg-nocturne-black.jpg", caption: "OTG Nocturne — Black & White", tag: "₦20,000" },
+    { img: "/products-ready/divine-graffiti-tanktop-sky-blue.jpg", caption: "OTG Divine Graffiti TankTop — Sky Blue", tag: "LIMITED · 20 PCS" },
   ];
 
   return (
@@ -1738,7 +1898,7 @@ function AboutPage() {
 }
 
 // ── FOOTER ────────────────────────────────────────────────────────────────────
-function Footer({ setPage, onSizeGuide }) {
+function Footer({ setPage, onSizeGuide, onSupport }) {
   return (
     <footer className="footer">
       <div className="footer-grid">
@@ -1754,7 +1914,7 @@ function Footer({ setPage, onSizeGuide }) {
         </div>
         <div>
           <div className="footer-col-title">Shop</div>
-          {["home","shop","instagram","creators"].map(p => (
+          {["home","shop","instagram","about","creators"].map(p => (
             <span key={p} className="footer-link" onClick={() => setPage(p)}>
               {p === "creators" ? "Creators ✦" : p.charAt(0).toUpperCase()+p.slice(1)}
             </span>
@@ -1769,9 +1929,11 @@ function Footer({ setPage, onSizeGuide }) {
         </div>
         <div>
           <div className="footer-col-title">Support</div>
-          <span className="footer-link">Shipping Info</span>
-          <span className="footer-link">Returns</span>
-          <span className="footer-link" style={{cursor:"pointer"}} onClick={onSizeGuide}>Size Guide</span>
+          <span className="footer-link" onClick={() => onSupport("shipping")}>Shipping Info</span>
+          <span className="footer-link" onClick={() => onSupport("returns")}>Returns & Exchanges</span>
+          <span className="footer-link" onClick={() => onSupport("care")}>Garment Care</span>
+          <span className="footer-link" onClick={onSizeGuide}>Size Guide</span>
+          <span className="footer-link" onClick={() => onSupport("privacy")}>Privacy & Terms</span>
           <span className="footer-link" onClick={() => window.open("https://wa.me/2348136437912","_blank")}>Contact Us</span>
         </div>
       </div>
@@ -1794,6 +1956,7 @@ function App() {
   const [returnOrder, setReturnOrder] = useState(null);
   const [sizeGuideOpen, setSizeGuideOpen] = useState(false);
   const [sizeGuideCategory, setSizeGuideCategory] = useState("unisex");
+  const [supportTab, setSupportTab] = useState(null);
 
   const showToast = (msg) => { setToast(msg); setTimeout(() => setToast(""), 2800); };
   const openSizeGuide = (cat) => { setSizeGuideCategory(cat); setSizeGuideOpen(true); };
@@ -1839,16 +2002,17 @@ function App() {
       <main>
         {page === "home" && <HomePage setPage={setPage} setSelectedProduct={setSelectedProduct} />}
         {page === "shop" && <ShopPage setPage={setPage} setSelectedProduct={setSelectedProduct} />}
-        {page === "product" && selectedProduct && <ProductPage product={selectedProduct} addToCart={(item) => { addToCart(item); showToast(`${item.name} added to bag ✦`); }} setPage={setPage} openSizeGuide={openSizeGuide} />}
+        {page === "product" && selectedProduct && <ProductPage product={selectedProduct} addToCart={(item) => { addToCart(item); showToast(`${item.name} added to bag ✦`); }} setPage={setPage} openSizeGuide={openSizeGuide} openSupport={setSupportTab} />}
         {page === "checkout" && <CheckoutPage cart={cart} clearCart={clearCart} setCart={setCart} setPage={setPage} setReturnOrder={setReturnOrder} />}
         {page === "instagram" && <InstagramPage setPage={setPage} />}
         {page === "creators" && <CreatorsPage setPage={setPage} />}
         {page === "about" && <AboutPage />}
       </main>
 
-      {showFooter && <Footer setPage={setPage} onSizeGuide={() => openSizeGuide("unisex")} />}
+      {showFooter && <Footer setPage={setPage} onSizeGuide={() => openSizeGuide("unisex")} onSupport={setSupportTab} />}
 
       <SizeGuideModal open={sizeGuideOpen} onClose={() => setSizeGuideOpen(false)} category={sizeGuideCategory} />
+      <SupportModal tab={supportTab} setTab={setSupportTab} onClose={() => setSupportTab(null)} />
 
       <div className={`toast ${toast?"show":""}`}>{toast}</div>
     </>
