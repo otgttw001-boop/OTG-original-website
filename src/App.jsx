@@ -128,6 +128,46 @@ export const PRODUCTS = [
     description: "High Quality cotton tee featuring high-density Heart Over Logic graphic print.",
     sizes: ["S", "M", "L", "XL"],
     colors: ["Black", "White", "Sky Blue", "Green", "Yellow", "Red", "Pink", "Purple"]
+  },
+  {
+    id: "otg-plain-tee",
+    name: "OTG Plain Tee",
+    price: 15000,
+    category: "tees",
+    tag: "NEW",
+    image: "/products-ready/otg-plain-tee-black.jpg",
+    colorImages: {
+      "Black": "/products-ready/otg-plain-tee-black.jpg",
+      "White": "/products-ready/otg-plain-tee-white.jpg",
+      "Purple": "/products-ready/otg-plain-tee-purple.jpg",
+    },
+    images: [
+      "/products-ready/otg-plain-tee-black.jpg",
+      "/products-ready/otg-plain-tee-white.jpg",
+      "/products-ready/otg-plain-tee-purple.jpg",
+    ],
+    description: "Essential heavyweight combed cotton tee in 8 signature OTG colourways.",
+    sizes: ["S", "M", "L", "XL"],
+    colors: ["Black", "White", "Sky Blue", "Green", "Yellow", "Red", "Pink", "Purple"]
+  },
+  {
+    id: "otg-nocturne",
+    name: "OTG Nocturne",
+    price: 20000,
+    category: "tees",
+    tag: "NEW",
+    image: "/products-ready/otg-nocturne-black.jpg",
+    colorImages: {
+      "Black": "/products-ready/otg-nocturne-black.jpg",
+      "White": "/products-ready/otg-nocturne-white.jpg",
+    },
+    images: [
+      "/products-ready/otg-nocturne-black.jpg",
+      "/products-ready/otg-nocturne-white.jpg",
+    ],
+    description: "Heavyweight combed cotton tee featuring the signature OTG Nocturne edition.",
+    sizes: ["S", "M", "L", "XL"],
+    colors: ["Black", "White"]
   }
 ];
 
