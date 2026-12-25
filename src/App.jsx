@@ -73,22 +73,31 @@ export const PRODUCTS = [
     price: 33528,
     category: "jerseys",
     tag: "DROP 01",
-    image: "/products-ready/otg-liberty-jersey-black-green.jpg",
+    image: "/products-ready/otg-liberty-jersey-black-green-front.jpg",
+    backImage: "/products-ready/otg-liberty-jersey-black-green-back.jpg",
     colorImages: {
-      "Black / Green": "/products-ready/otg-liberty-jersey-black-green.jpg",
-      "Pink / White": "/products-ready/otg-liberty-jersey-pink.jpg",
-      "Red / Grey": "/products-ready/otg-liberty-jersey-red.jpg",
-      "Purple / Orange": "/products-ready/otg-liberty-jersey-purple.jpg",
-      "Gold / Green": "/products-ready/otg-liberty-jersey-gold.jpg",
-      "Navy / Sand": "/products-ready/otg-liberty-jersey-navy.jpg",
+      "Black / Green": "/products-ready/otg-liberty-jersey-black-green-front.jpg",
+      "Pink / White": "/products-ready/otg-liberty-jersey-pink-front.jpg",
+      "Red / Grey": "/products-ready/otg-liberty-jersey-red-front.jpg",
+      "Purple / Orange": "/products-ready/otg-liberty-jersey-purple-front.jpg",
+      "Gold / Green": "/products-ready/otg-liberty-jersey-gold-front.jpg",
+      "Navy / Sand": "/products-ready/otg-liberty-jersey-navy-front.jpg",
+    },
+    backImages: {
+      "Black / Green": "/products-ready/otg-liberty-jersey-black-green-back.jpg",
+      "Pink / White": "/products-ready/otg-liberty-jersey-pink-back.jpg",
+      "Red / Grey": "/products-ready/otg-liberty-jersey-red-back.jpg",
+      "Purple / Orange": "/products-ready/otg-liberty-jersey-purple-back.jpg",
+      "Gold / Green": "/products-ready/otg-liberty-jersey-gold-back.jpg",
+      "Navy / Sand": "/products-ready/otg-liberty-jersey-navy-back.jpg",
     },
     images: [
-      "/products-ready/otg-liberty-jersey-black-green.jpg",
-      "/products-ready/otg-liberty-jersey-pink.jpg",
-      "/products-ready/otg-liberty-jersey-red.jpg",
-      "/products-ready/otg-liberty-jersey-purple.jpg",
-      "/products-ready/otg-liberty-jersey-gold.jpg",
-      "/products-ready/otg-liberty-jersey-navy.jpg",
+      "/products-ready/otg-liberty-jersey-black-green-front.jpg",
+      "/products-ready/otg-liberty-jersey-pink-front.jpg",
+      "/products-ready/otg-liberty-jersey-red-front.jpg",
+      "/products-ready/otg-liberty-jersey-purple-front.jpg",
+      "/products-ready/otg-liberty-jersey-gold-front.jpg",
+      "/products-ready/otg-liberty-jersey-navy-front.jpg",
     ],
     description: "Heavyweight engineered mesh football jersey featuring the OTG Liberty front artwork, crest, contrast collar & piping, and 001 OnToGod back print.",
     sizes: ["S", "M", "L", "XL"],
@@ -100,14 +109,19 @@ export const PRODUCTS = [
     price: 20000,
     category: "tees",
     tag: "NEW",
-    image: "/products-ready/otg-nocturne-black.jpg",
+    image: "/products-ready/otg-nocturne-black-front.jpg",
+    backImage: "/products-ready/otg-nocturne-black-back.jpg",
     colorImages: {
-      "Black": "/products-ready/otg-nocturne-black.jpg",
-      "White": "/products-ready/otg-nocturne-white.jpg",
+      "Black": "/products-ready/otg-nocturne-black-front.jpg",
+      "White": "/products-ready/otg-nocturne-white-front.jpg",
+    },
+    backImages: {
+      "Black": "/products-ready/otg-nocturne-black-back.jpg",
+      "White": "/products-ready/otg-nocturne-white-back.jpg",
     },
     images: [
-      "/products-ready/otg-nocturne-black.jpg",
-      "/products-ready/otg-nocturne-white.jpg",
+      "/products-ready/otg-nocturne-black-front.jpg",
+      "/products-ready/otg-nocturne-white-front.jpg",
     ],
     description: "Heavyweight combed cotton tee featuring the signature OTG Nocturne chest emblem and OnToGod back graphic.",
     sizes: ["S", "M", "L", "XL"],
@@ -119,26 +133,37 @@ export const PRODUCTS = [
     price: 15000,
     category: "tees",
     tag: "ESSENTIAL",
-    image: "/products-ready/otg-plain-tee-black.jpg",
+    image: "/products-ready/otg-plain-tee-black-front.jpg",
+    backImage: "/products-ready/otg-plain-tee-black-back.jpg",
     colorImages: {
-      "Black": "/products-ready/otg-plain-tee-black.jpg",
-      "White": "/products-ready/otg-plain-tee-white.jpg",
-      "Sky Blue": "/products-ready/otg-plain-tee-sky-blue.jpg",
-      "Green": "/products-ready/otg-plain-tee-green.jpg",
-      "Yellow": "/products-ready/otg-plain-tee-yellow.jpg",
-      "Red": "/products-ready/otg-plain-tee-red.jpg",
-      "Pink": "/products-ready/otg-plain-tee-pink.jpg",
-      "Purple": "/products-ready/otg-plain-tee-purple.jpg",
+      "Black": "/products-ready/otg-plain-tee-black-front.jpg",
+      "White": "/products-ready/otg-plain-tee-white-front.jpg",
+      "Sky Blue": "/products-ready/otg-plain-tee-sky-blue-front.jpg",
+      "Green": "/products-ready/otg-plain-tee-green-front.jpg",
+      "Yellow": "/products-ready/otg-plain-tee-yellow-front.jpg",
+      "Red": "/products-ready/otg-plain-tee-red-front.jpg",
+      "Pink": "/products-ready/otg-plain-tee-pink-front.jpg",
+      "Purple": "/products-ready/otg-plain-tee-purple-front.jpg",
+    },
+    backImages: {
+      "Black": "/products-ready/otg-plain-tee-black-back.jpg",
+      "White": "/products-ready/otg-plain-tee-white-back.jpg",
+      "Sky Blue": "/products-ready/otg-plain-tee-sky-blue-back.jpg",
+      "Green": "/products-ready/otg-plain-tee-green-back.jpg",
+      "Yellow": "/products-ready/otg-plain-tee-yellow-back.jpg",
+      "Red": "/products-ready/otg-plain-tee-red-back.jpg",
+      "Pink": "/products-ready/otg-plain-tee-pink-back.jpg",
+      "Purple": "/products-ready/otg-plain-tee-purple-back.jpg",
     },
     images: [
-      "/products-ready/otg-plain-tee-black.jpg",
-      "/products-ready/otg-plain-tee-white.jpg",
-      "/products-ready/otg-plain-tee-sky-blue.jpg",
-      "/products-ready/otg-plain-tee-green.jpg",
-      "/products-ready/otg-plain-tee-yellow.jpg",
-      "/products-ready/otg-plain-tee-red.jpg",
-      "/products-ready/otg-plain-tee-pink.jpg",
-      "/products-ready/otg-plain-tee-purple.jpg",
+      "/products-ready/otg-plain-tee-black-front.jpg",
+      "/products-ready/otg-plain-tee-white-front.jpg",
+      "/products-ready/otg-plain-tee-sky-blue-front.jpg",
+      "/products-ready/otg-plain-tee-green-front.jpg",
+      "/products-ready/otg-plain-tee-yellow-front.jpg",
+      "/products-ready/otg-plain-tee-red-front.jpg",
+      "/products-ready/otg-plain-tee-pink-front.jpg",
+      "/products-ready/otg-plain-tee-purple-front.jpg",
     ],
     description: "Essential heavyweight combed cotton tee with tonal O.T.G collar detail across 8 signature colourways.",
     sizes: ["S", "M", "L", "XL"],
@@ -348,19 +373,29 @@ const GLOBAL_CSS = `
   .wardrobe-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.5rem; }
   .snug-card { background: var(--pure-white); cursor: pointer; display: flex; flex-direction: column; }
   .snug-img-box {
-    position: relative; aspect-ratio: 1/1; background: #f6f6f6; overflow: hidden;
+    position: relative; aspect-ratio: 1/1; background: #f5f5f5; overflow: hidden;
     display: flex; align-items: center; justify-content: center; border: 1px solid #ececec;
   }
-  .snug-img-box img { width: 100%; height: 100%; object-fit: cover; transition: transform 0.35s ease; }
-  .snug-card:hover .snug-img-box img { transform: scale(1.03); }
+  .snug-img-box img, .rail-media img, .dark-card-img img { width: 100%; height: 100%; object-fit: cover; display: block; }
+  .flip-img-front { position: relative; z-index: 1; transition: opacity 0.28s ease, transform 0.35s ease; }
+  .flip-img-back {
+    position: absolute; inset: 0; z-index: 2; opacity: 0;
+    transition: opacity 0.28s ease, transform 0.35s ease; pointer-events: none;
+  }
+  .snug-card:hover .flip-img-back,
+  .rail-item:hover .flip-img-back,
+  .dark-card:hover .flip-img-back { opacity: 1; transform: scale(1.03); }
+  .snug-card:hover .flip-img-front,
+  .rail-item:hover .flip-img-front,
+  .dark-card:hover .flip-img-front { opacity: 0; transform: scale(1.03); }
   .snug-badge {
-    position: absolute; top: 0.7rem; right: 0.7rem; background: var(--crimson); color: var(--pure-white);
+    position: absolute; top: 0.7rem; right: 0.7rem; z-index: 4; background: var(--crimson); color: var(--pure-white);
     font-family: 'Space Mono', monospace; font-size: 0.52rem; font-weight: 700; letter-spacing: 0.16em;
     padding: 0.28rem 0.55rem; text-transform: uppercase;
   }
   .snug-badge-acid { left: 0.7rem; right: auto; background: var(--acid); color: var(--black); border: 1px solid var(--black); }
   .snug-quick-btn {
-    position: absolute; bottom: 0.75rem; right: 0.75rem; width: 38px; height: 38px; border-radius: 50%;
+    position: absolute; bottom: 0.75rem; right: 0.75rem; z-index: 4; width: 38px; height: 38px; border-radius: 50%;
     background: var(--crimson); color: var(--pure-white); border: none; font-size: 1rem; cursor: pointer;
     display: flex; align-items: center; justify-content: center; opacity: 0; transform: translateY(6px); transition: all 0.2s;
   }
@@ -385,7 +420,7 @@ const GLOBAL_CSS = `
     flex: 0 0 240px; cursor: pointer; border: 1px solid #eaeaea; background: #f8f8f8; transition: border-color 0.2s;
   }
   .rail-item:hover { border-color: var(--black); }
-  .rail-item img { width: 100%; aspect-ratio: 1/1; object-fit: cover; display: block; }
+  .rail-media { position: relative; aspect-ratio: 1/1; overflow: hidden; background: #f5f5f5; }
   .rail-item-meta { padding: 0.7rem; background: var(--pure-white); }
   .rail-item-title { font-family: 'Space Mono', monospace; font-size: 0.62rem; font-weight: 700; color: var(--black); text-transform: uppercase; }
   .rail-item-sub { font-family: 'Space Mono', monospace; font-size: 0.56rem; color: #666; margin-top: 0.2rem; }
@@ -428,8 +463,7 @@ const GLOBAL_CSS = `
   .dark-card { cursor: pointer; background: var(--black); border: 1px solid #1e1e1e; transition: border-color 0.2s; }
   .dark-card:hover { border-color: var(--acid); }
   .dark-card-img { position: relative; aspect-ratio: 1/1; background: #101010; overflow: hidden; }
-  .dark-card-img img { width: 100%; height: 100%; object-fit: cover; transition: transform 0.35s ease; }
-  .dark-card:hover .dark-card-img img { transform: scale(1.04); }
+  .dark-card-img img { width: 100%; height: 100%; object-fit: cover; display: block; }
   .dark-card-info { padding: 1rem; }
   .dark-card-name { font-family: 'Syne', sans-serif; font-weight: 700; font-size: 0.95rem; color: var(--acid); text-transform: uppercase; margin-bottom: 0.3rem; }
   .dark-card-price { font-family: 'Space Mono', monospace; font-size: 0.78rem; color: var(--pure-white); }
@@ -905,15 +939,24 @@ function CartDrawer({ cart, open, onClose, removeFromCart, setPage }) {
   );
 }
 
-// ── SNUG-STYLE PRODUCT CARD (White Flat-Lay + Mini Swatches) ────────────────
+// ── SNUG-STYLE PRODUCT CARD (White Flat-Lay + Hover Back Reveal + Swatches) ───
+function getBackSrc(product, color, fallbackFront) {
+  return (
+    product.backImages?.[color] ||
+    (fallbackFront ? fallbackFront.replace("-front.jpg", "-back.jpg") : product.backImage || fallbackFront)
+  );
+}
+
 function SnugProductCard({ product, onOpen }) {
   const [previewColor, setPreviewColor] = useState(product.colors?.[0] || "");
-  const activeImg = product.colorImages?.[previewColor] || product.image;
+  const frontImg = product.colorImages?.[previewColor] || product.image;
+  const backImg = getBackSrc(product, previewColor, frontImg);
 
   return (
     <div className="snug-card" onClick={() => onOpen(product, previewColor)}>
       <div className="snug-img-box">
-        <img src={activeImg} alt={`${product.name} - ${previewColor}`} />
+        <img className="flip-img-front" src={frontImg} alt={`${product.name} - ${previewColor} front`} />
+        {backImg && <img className="flip-img-back" src={backImg} alt={`${product.name} - ${previewColor} back`} />}
         {product.tag && <span className="snug-badge snug-badge-acid">{product.tag}</span>}
         <span className="snug-badge">20 PCS</span>
         <button
@@ -994,18 +1037,21 @@ function HomePage({ setPage, openProduct }) {
       product: liberty,
       color,
       img,
+      backImg: getBackSrc(liberty, color, img),
       title: `Liberty Jersey (${color})`,
     })),
     ...Object.entries(nocturne.colorImages || {}).map(([color, img]) => ({
       product: nocturne,
       color,
       img,
+      backImg: getBackSrc(nocturne, color, img),
       title: `OTG Nocturne (${color})`,
     })),
     ...Object.entries(plainTee.colorImages || {}).slice(0, 4).map(([color, img]) => ({
       product: plainTee,
       color,
       img,
+      backImg: getBackSrc(plainTee, color, img),
       title: `OTG Plain Tee (${color})`,
     })),
   ];
@@ -1070,7 +1116,10 @@ function HomePage({ setPage, openProduct }) {
         <div className="rail-scroll">
           {railPieces.map((item, idx) => (
             <div key={idx} className="rail-item" onClick={() => openProduct(item.product, item.color)}>
-              <img src={item.img} alt={item.title} />
+              <div className="rail-media">
+                <img className="flip-img-front" src={item.img} alt={`${item.title} front`} />
+                {item.backImg && <img className="flip-img-back" src={item.backImg} alt={`${item.title} back`} />}
+              </div>
               <div className="rail-item-meta">
                 <div className="rail-item-title">{item.title}</div>
                 <div className="rail-item-sub">{fmt(item.product.price)}</div>
@@ -1151,6 +1200,48 @@ function HomePage({ setPage, openProduct }) {
   );
 }
 
+// ── SHOP PAGE CARD (StreetSouk E-Store with Hover Front/Back + Swatches) ──────
+function ShopDarkCard({ product, onOpen }) {
+  const [previewColor, setPreviewColor] = useState(product.colors?.[0] || "");
+  const frontImg = product.colorImages?.[previewColor] || product.image;
+  const backImg = getBackSrc(product, previewColor, frontImg);
+
+  return (
+    <div className="dark-card" onClick={() => onOpen(product, previewColor)}>
+      <div className="dark-card-img">
+        <img className="flip-img-front" src={frontImg} alt={`${product.name} - ${previewColor} front`} />
+        {backImg && <img className="flip-img-back" src={backImg} alt={`${product.name} - ${previewColor} back`} />}
+        {product.tag && <span className="snug-badge snug-badge-acid">{product.tag}</span>}
+      </div>
+      <div className="dark-card-info">
+        <div className="dark-card-name">{product.name}</div>
+        <div style={{display:"flex",justifyContent:"space-between",alignItems:"center",gap:"0.5rem"}}>
+          <span className="dark-card-price">{fmt(product.price)}</span>
+          <span style={{fontFamily:"'Space Mono',monospace",fontSize:"0.55rem",color:"var(--text-muted)"}}>
+            {previewColor || `${product.colors?.length} COLORS`}
+          </span>
+        </div>
+        {product.colorImages && (
+          <div className="snug-swatches" onClick={e => e.stopPropagation()}>
+            {Object.entries(product.colorImages).map(([cName, cImg]) => (
+              <button
+                key={cName}
+                type="button"
+                title={cName}
+                className={`snug-swatch ${previewColor === cName ? "active" : ""}`}
+                style={{borderColor: previewColor === cName ? "var(--acid)" : "#333"}}
+                onClick={() => setPreviewColor(cName)}
+              >
+                <img src={cImg} alt={cName} />
+              </button>
+            ))}
+          </div>
+        )}
+      </div>
+    </div>
+  );
+}
+
 // ── SHOP PAGE (StreetSouk E-Store) ────────────────────────────────────────────
 function ShopPage({ setPage, openProduct }) {
   const [filter, setFilter] = useState("all");
@@ -1199,21 +1290,7 @@ function ShopPage({ setPage, openProduct }) {
         ) : (
           <div className="dark-product-grid">
             {filtered.map(p => (
-              <div key={p.id} className="dark-card" onClick={() => openProduct(p)}>
-                <div className="dark-card-img">
-                  <img src={p.image} alt={p.name} />
-                  {p.tag && <span className="snug-badge snug-badge-acid">{p.tag}</span>}
-                </div>
-                <div className="dark-card-info">
-                  <div className="dark-card-name">{p.name}</div>
-                  <div style={{display:"flex",justifyContent:"space-between",alignItems:"center",gap:"0.5rem"}}>
-                    <span className="dark-card-price">{fmt(p.price)}</span>
-                    <span style={{fontFamily:"'Space Mono',monospace",fontSize:"0.55rem",color:"var(--text-muted)"}}>
-                      {p.colors?.length} {p.colors?.length === 1 ? "COLOR" : "COLORS"}
-                    </span>
-                  </div>
-                </div>
-              </div>
+              <ShopDarkCard key={p.id} product={p} onOpen={openProduct} />
             ))}
           </div>
         )}
@@ -1228,6 +1305,7 @@ function ProductPage({ product, initialColor, addToCart, setPage, openSizeGuide,
   const [activeImg, setActiveImg] = useState(0);
   const [size, setSize] = useState("");
   const [color, setColor] = useState(defaultColor);
+  const [viewSide, setViewSide] = useState("front");
   const [qty, setQty] = useState(1);
   const [stock, setStock] = useState(null);
   const [imgError, setImgError] = useState(false);
@@ -1236,7 +1314,9 @@ function ProductPage({ product, initialColor, addToCart, setPage, openSizeGuide,
   const sizeStock = (s) => stock ? (stock[s] ?? DEFAULT_SIZE_STOCK) : DEFAULT_SIZE_STOCK;
   const totalProductStock = product.sizes.reduce((sum, s) => sum + sizeStock(s), 0);
   const maxQty = size ? Math.max(1, sizeStock(size)) : DEFAULT_SIZE_STOCK;
-  const activeSrc = product.colorImages?.[color] || imgs[activeImg] || product.image;
+  const frontSrc = product.colorImages?.[color] || imgs[activeImg] || product.image;
+  const backSrc = getBackSrc(product, color, frontSrc);
+  const activeSrc = viewSide === "back" && backSrc ? backSrc : frontSrc;
 
   useEffect(() => {
     const startColor = initialColor && product.colors?.includes(initialColor) ? initialColor : (product.colors?.[0] || "");
@@ -1245,10 +1325,11 @@ function ProductPage({ product, initialColor, addToCart, setPage, openSizeGuide,
     setActiveImg(startIdx);
     setSize("");
     setColor(startColor);
+    setViewSide("front");
     setQty(1);
     setImgError(false);
     fetchStock(product.id).then(s => setStock(s));
-    const toPreload = [...new Set([product.image, ...(product.images || []), ...Object.values(product.colorImages || {})])];
+    const toPreload = [...new Set([product.image, product.backImage, ...(product.images || []), ...Object.values(product.colorImages || {}), ...Object.values(product.backImages || {})])];
     toPreload.forEach((src) => {
       if (src) {
         const preloader = new window.Image();
@@ -1263,6 +1344,7 @@ function ProductPage({ product, initialColor, addToCart, setPage, openSizeGuide,
 
   const handleColorSelect = (c) => {
     setColor(c);
+    setViewSide("front");
     const mappedImg = product.colorImages?.[c];
     if (mappedImg) {
       const idx = imgs.indexOf(mappedImg);
@@ -1272,6 +1354,7 @@ function ProductPage({ product, initialColor, addToCart, setPage, openSizeGuide,
 
   const handleThumbSelect = (img, i) => {
     setActiveImg(i);
+    setViewSide("front");
     if (product.colorImages) {
       const matched = Object.entries(product.colorImages).find(([, url]) => url === img);
       if (matched) setColor(matched[0]);
@@ -1279,7 +1362,7 @@ function ProductPage({ product, initialColor, addToCart, setPage, openSizeGuide,
   };
 
   return (
-    <div style={{paddingTop:"64px",background:"var(--black)",minHeight:"100vh"}}>
+    <div style={{paddingTop:"86px",background:"var(--black)",minHeight:"100vh"}}>
       <div style={{maxWidth:"1400px",margin:"0 auto",padding:"2rem"}}>
         <button className="btn btn-outline" style={{marginBottom:"2rem",fontSize:"0.58rem",padding:"0.5rem 1rem"}} onClick={() => setPage("shop")}>
           ← Back to Shop
@@ -1295,16 +1378,23 @@ function ProductPage({ product, initialColor, addToCart, setPage, openSizeGuide,
               <img 
                 className="product-main-img" 
                 src={activeSrc} 
-                alt={`${product.name}${color ? ` - ${color}` : ""}`} 
+                alt={`${product.name}${color ? ` - ${color}` : ""} ${viewSide}`} 
                 onLoad={() => setImgError(false)}
                 onError={() => setImgError(true)}
               />
             )}
-            {imgs.length > 1 && (
+            <div style={{display:"flex",gap:"0.5rem",marginBottom:"0.8rem"}}>
+              <button type="button" className={`size-btn ${viewSide==="front"?"selected":""}`} style={{flex:1}} onClick={() => setViewSide("front")}>FRONT</button>
+              <button type="button" className={`size-btn ${viewSide==="back"?"selected":""}`} style={{flex:1}} onClick={() => setViewSide("back")}>BACK</button>
+            </div>
+            {imgs.length > 0 && (
               <div className="product-thumbs">
                 {imgs.map((img, i) => (
-                  <img key={i} className={`product-thumb ${activeSrc===img?"active":""}`} src={img} alt="" onClick={() => handleThumbSelect(img, i)} onError={e => e.target.style.opacity="0.2"} />
+                  <img key={i} className={`product-thumb ${frontSrc===img && viewSide==="front"?"active":""}`} src={img} alt="" onClick={() => handleThumbSelect(img, i)} onError={e => e.target.style.opacity="0.2"} />
                 ))}
+                {backSrc && (
+                  <img className={`product-thumb ${viewSide==="back"?"active":""}`} src={backSrc} alt={`${product.name} back`} onClick={() => setViewSide("back")} onError={e => e.target.style.opacity="0.2"} />
+                )}
               </div>
             )}
           </div>
