@@ -68,73 +68,57 @@ async function submitRedemptionRequest(email, code, amount, productNote) {
 // ── PRODUCTS ──────────────────────────────────────────────────────────────────
 export const PRODUCTS = [
   {
-    id: "divine-graffiti-tanktop",
-    name: "OTG Divine Graffiti TankTop",
-    price: 22000,
-    category: "tops",
-    tag: "NEW",
-    image: "/products-ready/divine-graffiti-tanktop-black.jpg",
+    id: "otg-liberty-jersey",
+    name: "OTG Liberty Jersey",
+    price: 33528,
+    category: "jerseys",
+    tag: "DROP 01",
+    image: "/products-ready/otg-liberty-jersey-black-green.jpg",
     colorImages: {
-      "Black": "/products-ready/divine-graffiti-tanktop-black.jpg",
-      "White": "/products-ready/divine-graffiti-tanktop-white.jpg",
-      "Sky Blue": "/products-ready/divine-graffiti-tanktop-sky-blue.jpg",
-      "Green": "/products-ready/divine-graffiti-tanktop-green.jpg",
-      "Yellow": "/products-ready/divine-graffiti-tanktop-yellow.jpg",
-      "Red": "/products-ready/divine-graffiti-tanktop-red.jpg",
-      "Pink": "/products-ready/divine-graffiti-tanktop-pink.jpg",
-      "Purple": "/products-ready/divine-graffiti-tanktop-purple.jpg",
+      "Black / Green": "/products-ready/otg-liberty-jersey-black-green.jpg",
+      "Pink / White": "/products-ready/otg-liberty-jersey-pink.jpg",
+      "Red / Grey": "/products-ready/otg-liberty-jersey-red.jpg",
+      "Purple / Orange": "/products-ready/otg-liberty-jersey-purple.jpg",
+      "Gold / Green": "/products-ready/otg-liberty-jersey-gold.jpg",
+      "Navy / Sand": "/products-ready/otg-liberty-jersey-navy.jpg",
     },
     images: [
-      "/products-ready/divine-graffiti-tanktop-black.jpg",
-      "/products-ready/divine-graffiti-tanktop-white.jpg",
-      "/products-ready/divine-graffiti-tanktop-sky-blue.jpg",
-      "/products-ready/divine-graffiti-tanktop-green.jpg",
-      "/products-ready/divine-graffiti-tanktop-yellow.jpg",
-      "/products-ready/divine-graffiti-tanktop-red.jpg",
-      "/products-ready/divine-graffiti-tanktop-pink.jpg",
-      "/products-ready/divine-graffiti-tanktop-purple.jpg",
+      "/products-ready/otg-liberty-jersey-black-green.jpg",
+      "/products-ready/otg-liberty-jersey-pink.jpg",
+      "/products-ready/otg-liberty-jersey-red.jpg",
+      "/products-ready/otg-liberty-jersey-purple.jpg",
+      "/products-ready/otg-liberty-jersey-gold.jpg",
+      "/products-ready/otg-liberty-jersey-navy.jpg",
     ],
-    description: "Raw-edge cotton tank top featuring front Divine Graffiti screen print.",
+    description: "Heavyweight engineered mesh football jersey featuring the OTG Liberty front artwork, crest, contrast collar & piping, and 001 OnToGod back print.",
     sizes: ["S", "M", "L", "XL"],
-    colors: ["Black", "White", "Sky Blue", "Green", "Yellow", "Red", "Pink", "Purple"]
+    colors: ["Black / Green", "Pink / White", "Red / Grey", "Purple / Orange", "Gold / Green", "Navy / Sand"]
   },
   {
-    id: "never-luck-always-god-tee",
-    name: "OTG Never Luck Always God Tee",
-    price: 25000,
+    id: "otg-nocturne",
+    name: "OTG Nocturne",
+    price: 20000,
     category: "tees",
     tag: "NEW",
-    image: "/products-ready/never-luck-always-tee-blue.jpg",
+    image: "/products-ready/otg-nocturne-black.jpg",
     colorImages: {
-      "Black": "/products-ready/never-luck-always-tee-black.jpg",
-      "White": "/products-ready/never-luck-always-tee-white.jpg",
-      "Sky Blue": "/products-ready/never-luck-always-tee-blue.jpg",
-      "Green": "/products-ready/never-luck-always-tee-green.jpg",
-      "Yellow": "/products-ready/never-luck-always-tee-yellow.jpg",
-      "Red": "/products-ready/never-luck-always-tee-red.jpg",
-      "Pink": "/products-ready/never-luck-always-tee-pink.jpg",
-      "Purple": "/products-ready/never-luck-always-tee-purple.jpg",
+      "Black": "/products-ready/otg-nocturne-black.jpg",
+      "White": "/products-ready/otg-nocturne-white.jpg",
     },
     images: [
-      "/products-ready/never-luck-always-tee-black.jpg",
-      "/products-ready/never-luck-always-tee-white.jpg",
-      "/products-ready/never-luck-always-tee-blue.jpg",
-      "/products-ready/never-luck-always-tee-green.jpg",
-      "/products-ready/never-luck-always-tee-yellow.jpg",
-      "/products-ready/never-luck-always-tee-red.jpg",
-      "/products-ready/never-luck-always-tee-pink.jpg",
-      "/products-ready/never-luck-always-tee-purple.jpg",
+      "/products-ready/otg-nocturne-black.jpg",
+      "/products-ready/otg-nocturne-white.jpg",
     ],
-    description: "High-quality combed cotton tee featuring the signature It's Never Luck, It's Always God graphic print.",
+    description: "Heavyweight combed cotton tee featuring the signature OTG Nocturne chest emblem and OnToGod back graphic.",
     sizes: ["S", "M", "L", "XL"],
-    colors: ["Black", "White", "Sky Blue", "Green", "Yellow", "Red", "Pink", "Purple"]
+    colors: ["Black", "White"]
   },
   {
     id: "otg-plain-tee",
     name: "OTG Plain Tee",
     price: 15000,
     category: "tees",
-    tag: "NEW",
+    tag: "ESSENTIAL",
     image: "/products-ready/otg-plain-tee-black.jpg",
     colorImages: {
       "Black": "/products-ready/otg-plain-tee-black.jpg",
@@ -156,28 +140,9 @@ export const PRODUCTS = [
       "/products-ready/otg-plain-tee-pink.jpg",
       "/products-ready/otg-plain-tee-purple.jpg",
     ],
-    description: "Essential heavyweight combed cotton tee in 8 signature OTG colourways.",
+    description: "Essential heavyweight combed cotton tee with tonal O.T.G collar detail across 8 signature colourways.",
     sizes: ["S", "M", "L", "XL"],
     colors: ["Black", "White", "Sky Blue", "Green", "Yellow", "Red", "Pink", "Purple"]
-  },
-  {
-    id: "otg-nocturne",
-    name: "OTG Nocturne",
-    price: 20000,
-    category: "tees",
-    tag: "NEW",
-    image: "/products-ready/otg-nocturne-black.jpg",
-    colorImages: {
-      "Black": "/products-ready/otg-nocturne-black.jpg",
-      "White": "/products-ready/otg-nocturne-white.jpg",
-    },
-    images: [
-      "/products-ready/otg-nocturne-black.jpg",
-      "/products-ready/otg-nocturne-white.jpg",
-    ],
-    description: "Heavyweight combed cotton tee featuring the signature OTG Nocturne edition.",
-    sizes: ["S", "M", "L", "XL"],
-    colors: ["Black", "White"]
   }
 ];
 
@@ -230,269 +195,332 @@ const SIZE_CHART = {
 
 // ── GLOBAL CSS ────────────────────────────────────────────────────────────────
 const GLOBAL_CSS = `
-  @import url('https://fonts.googleapis.com/css2?family=Boogaloo&family=Nunito:wght@400;600;700;900&family=Space+Mono:wght@400;700&display=swap');
-  @import url('https://fonts.googleapis.com/css2?family=Titan+One&family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400&display=swap');
+  @import url('https://fonts.googleapis.com/css2?family=Syne:wght@700;800&family=Boogaloo&family=Nunito:wght@400;600;700;900&family=Space+Mono:wght@400;700&display=swap');
+  @import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400&display=swap');
 
   *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
 
   :root {
-    --black: #0a0a0a;
+    --black: #000000;
     --green: #1a6b3a;
     --green-bright: #25a25a;
-    --green-dim: #0e3d20;
+    --acid: #5eff15;
+    --crimson: #f70000;
+    --green-dim: #0c2c18;
     --white: #f5f5f5;
-    --grey: #141414;
-    --grey2: #1e1e1e;
-    --grey3: #2a2a2a;
+    --pure-white: #ffffff;
+    --grey: #0c0c0c;
+    --grey2: #161616;
+    --grey3: #262626;
     --gold: #c8a84b;
-    --text-muted: #888;
+    --text-muted: #888888;
   }
 
   html { scroll-behavior: smooth; }
   body { background: var(--black); color: var(--white); font-family: 'Nunito', sans-serif; overflow-x: hidden; }
 
-  /* ── NAV ── */
-  .nav {
-    position: fixed; top: 0; left: 0; right: 0; z-index: 1000;
+  /* ── TOP UTILITY + NAV (StreetSouk × SnugWrld) ── */
+  .site-header { position: fixed; top: 0; left: 0; right: 0; z-index: 1000; background: var(--black); border-bottom: 1px solid var(--grey3); }
+  .utility-bar {
     display: flex; align-items: center; justify-content: space-between;
-    padding: 0 2rem; height: 64px;
-    background: rgba(10,10,10,0.85); backdrop-filter: blur(12px);
-    border-bottom: 1px solid rgba(26,107,58,0.2);
-    transition: background 0.3s;
+    padding: 0 2rem; height: 28px; background: #050505; border-bottom: 1px solid #181818;
+    font-family: 'Space Mono', monospace; font-size: 0.54rem; letter-spacing: 0.18em; text-transform: uppercase;
+    color: var(--text-muted);
   }
-  .nav-links { display: flex; gap: 2rem; align-items: center; }
+  .utility-loc { color: var(--acid); display: inline-flex; align-items: center; gap: 0.4rem; cursor: pointer; }
+  .nav {
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 0 2rem; height: 58px; background: var(--black); position: relative;
+  }
+  .nav-links { display: flex; gap: 1.5rem; align-items: center; }
   .nav-link {
-    font-family: 'Space Mono', monospace; font-size: 0.62rem; letter-spacing: 0.18em;
-    text-transform: uppercase; color: var(--text-muted); cursor: pointer;
-    transition: color 0.2s; background: none; border: none; padding: 0;
+    font-family: 'Space Mono', monospace; font-size: 0.6rem; letter-spacing: 0.16em;
+    text-transform: uppercase; color: var(--acid); cursor: pointer;
+    transition: color 0.2s, opacity 0.2s; background: none; border: none; padding: 0; opacity: 0.82;
   }
-  .nav-link:hover, .nav-link.active { color: var(--white); }
+  .nav-link:hover, .nav-link.active { color: var(--pure-white); opacity: 1; }
   .nav-logo {
-    font-family: 'Boogaloo', cursive; font-size: 1.8rem; letter-spacing: 0.06em;
-    color: var(--white); cursor: pointer; position: absolute; left: 50%; transform: translateX(-50%);
+    font-family: 'Syne', sans-serif; font-weight: 800; font-size: 1.45rem; letter-spacing: 0.08em;
+    color: var(--pure-white); cursor: pointer; position: absolute; left: 50%; transform: translateX(-50%);
     display: flex; align-items: center; gap: 0.45rem; white-space: nowrap;
   }
   .nav-logo-img { height: 28px; width: auto; display: block; object-fit: contain; }
-  .nav-logo span { color: var(--green-bright); }
-  .nav-right { display: flex; align-items: center; gap: 1.2rem; }
+  .nav-logo span { color: var(--acid); }
+  .nav-right { display: flex; align-items: center; gap: 1rem; }
+  .nav-currency {
+    font-family: 'Space Mono', monospace; font-size: 0.58rem; letter-spacing: 0.12em;
+    color: var(--pure-white); border: 1px solid #333; padding: 0.35rem 0.65rem;
+  }
   .cart-btn {
-    font-family: 'Space Mono', monospace; font-size: 0.62rem; letter-spacing: 0.18em;
-    background: none; border: 1px solid var(--green); color: var(--green-bright);
-    padding: 0.45rem 1.1rem; cursor: pointer; transition: all 0.2s; text-transform: uppercase;
+    font-family: 'Space Mono', monospace; font-size: 0.6rem; letter-spacing: 0.16em;
+    background: var(--acid); border: 1px solid var(--acid); color: var(--black); font-weight: 700;
+    padding: 0.45rem 1.05rem; cursor: pointer; transition: all 0.2s; text-transform: uppercase;
   }
-  .cart-btn:hover { background: var(--green); color: var(--white); }
+  .cart-btn:hover { background: var(--pure-white); border-color: var(--pure-white); }
   .hamburger { display: none; flex-direction: column; gap: 5px; cursor: pointer; background: none; border: none; padding: 0.3rem; }
-  .hamburger span { display: block; width: 22px; height: 2px; background: var(--white); transition: all 0.3s; }
+  .hamburger span { display: block; width: 22px; height: 2px; background: var(--acid); transition: all 0.3s; }
 
-  /* ── HERO ── */
+  /* ── HERO (StreetSouk Editorial Lockup) ── */
   .hero {
-    position: relative; height: 100vh; display: flex; align-items: center; justify-content: center;
-    overflow: hidden; text-align: center;
+    position: relative; height: calc(100vh - 86px); min-height: 580px; margin-top: 86px;
+    display: flex; align-items: flex-end; justify-content: flex-start;
+    overflow: hidden; background: var(--black);
   }
-  .hero-video {
-    position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; z-index: 0;
-  }
+  .hero-video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; z-index: 0; }
   .hero-overlay {
-    position: absolute; inset: 0; background: linear-gradient(135deg, rgba(10,10,10,0.82) 0%, rgba(10,50,25,0.65) 50%, rgba(10,10,10,0.85) 100%); z-index: 1;
+    position: absolute; inset: 0; z-index: 1;
+    background: linear-gradient(to top, rgba(0,0,0,0.92) 0%, rgba(0,0,0,0.45) 45%, rgba(0,0,0,0.35) 100%);
   }
-  .hero-content { position: relative; z-index: 2; padding: 1rem; }
+  .hero-content { position: relative; z-index: 2; padding: 3.5rem 2.5rem; max-width: 820px; text-align: left; }
   .hero-eyebrow {
-    font-family: 'Space Mono', monospace; font-size: 0.6rem; letter-spacing: 0.5em;
-    color: var(--green-bright); text-transform: uppercase; margin-bottom: 1.2rem;
-    display: flex; align-items: center; justify-content: center; gap: 1rem;
+    font-family: 'Space Mono', monospace; font-size: 0.62rem; letter-spacing: 0.32em;
+    color: var(--pure-white); text-transform: uppercase; margin-bottom: 1rem;
   }
-  .hero-eyebrow::before, .hero-eyebrow::after { content: ''; display: block; width: 40px; height: 1px; background: var(--green-bright); opacity: 0.5; }
   .hero-title {
-    font-family: 'Boogaloo', cursive; font-size: clamp(4rem, 14vw, 10rem);
-    line-height: 0.9; letter-spacing: 0.02em; margin-bottom: 1.5rem;
-    text-shadow: 0 4px 40px rgba(0,0,0,0.6);
+    font-family: 'Syne', sans-serif; font-weight: 800; font-size: clamp(3.4rem, 10vw, 7.5rem);
+    line-height: 0.88; letter-spacing: -0.02em; margin-bottom: 1.1rem; color: var(--acid);
+    text-transform: uppercase;
   }
-  .hero-title .green { color: var(--green-bright); }
   .hero-sub {
-    font-family: 'Cormorant Garamond', serif; font-style: italic; font-size: clamp(1rem, 2.5vw, 1.4rem);
-    color: rgba(245,245,245,0.75); margin-bottom: 2.5rem; letter-spacing: 0.04em;
+    font-family: 'Nunito', sans-serif; font-size: clamp(0.95rem, 1.8vw, 1.15rem);
+    color: rgba(255,255,255,0.86); margin-bottom: 2rem; max-width: 520px; line-height: 1.5;
   }
-  .hero-btns { display: flex; gap: 1rem; justify-content: center; flex-wrap: wrap; }
+  .hero-btns { display: flex; gap: 0.9rem; justify-content: flex-start; flex-wrap: wrap; }
+  .hero-vert {
+    position: absolute; right: 1.4rem; bottom: 3rem; z-index: 2;
+    writing-mode: vertical-rl; transform: rotate(180deg);
+    font-family: 'Space Mono', monospace; font-size: 0.56rem; letter-spacing: 0.32em;
+    color: rgba(255,255,255,0.72); text-transform: uppercase;
+  }
+
+  /* ── MARQUEE TICKER (SnugWrld) ── */
+  .marquee-bar {
+    background: var(--acid); color: var(--black); overflow: hidden; white-space: nowrap;
+    border-top: 1px solid var(--black); border-bottom: 1px solid var(--black); padding: 0.65rem 0;
+  }
+  .marquee-track {
+    display: inline-flex; gap: 2.5rem; animation: otg-marquee 26s linear infinite;
+    font-family: 'Space Mono', monospace; font-size: 0.68rem; font-weight: 700; letter-spacing: 0.22em; text-transform: uppercase;
+  }
+  @keyframes otg-marquee { 0% { transform: translateX(0); } 100% { transform: translateX(-50%); } }
 
   /* ── BUTTONS ── */
   .btn {
-    font-family: 'Space Mono', monospace; font-size: 0.62rem; letter-spacing: 0.2em;
-    text-transform: uppercase; padding: 0.9rem 2rem; cursor: pointer; border: none;
-    transition: all 0.25s; display: inline-flex; align-items: center; gap: 0.5rem;
+    font-family: 'Space Mono', monospace; font-size: 0.62rem; letter-spacing: 0.18em; font-weight: 700;
+    text-transform: uppercase; padding: 0.95rem 1.8rem; cursor: pointer; border: 1px solid transparent;
+    transition: all 0.2s; display: inline-flex; align-items: center; gap: 0.5rem; text-decoration: none;
   }
-  .btn-green { background: var(--green); color: var(--white); }
-  .btn-green:hover { background: var(--green-bright); }
-  .btn-outline { background: transparent; color: var(--white); border: 1px solid rgba(255,255,255,0.4); }
-  .btn-outline:hover { border-color: var(--white); background: rgba(255,255,255,0.05); }
-  .btn-gold { background: var(--gold); color: var(--black); }
-  .btn-gold:hover { background: #e0bc6a; }
+  .btn-acid { background: var(--acid); color: var(--black); border-color: var(--acid); }
+  .btn-acid:hover { background: var(--pure-white); border-color: var(--pure-white); }
+  .btn-green { background: var(--green); color: var(--pure-white); border-color: var(--green); }
+  .btn-green:hover { background: var(--green-bright); border-color: var(--green-bright); }
+  .btn-outline { background: transparent; color: var(--pure-white); border: 1px solid rgba(255,255,255,0.55); }
+  .btn-outline:hover { border-color: var(--pure-white); background: rgba(255,255,255,0.08); }
+  .btn-pill-dark {
+    background: transparent; color: var(--black); border: 1px solid var(--black); border-radius: 9999px;
+    padding: 0.85rem 2.2rem; font-family: 'Space Mono', monospace; font-size: 0.62rem; letter-spacing: 0.18em;
+    font-weight: 700; text-transform: uppercase; cursor: pointer; transition: all 0.2s;
+  }
+  .btn-pill-dark:hover { background: var(--black); color: var(--pure-white); }
 
   /* ── SECTIONS ── */
-  .section { padding: 5rem 2rem; max-width: 1400px; margin: 0 auto; }
+  .section { padding: 4.5rem 2rem; max-width: 1400px; margin: 0 auto; }
   .section-eyebrow {
-    font-family: 'Space Mono', monospace; font-size: 0.58rem; letter-spacing: 0.4em;
-    color: var(--green-bright); text-transform: uppercase; margin-bottom: 0.8rem;
+    font-family: 'Space Mono', monospace; font-size: 0.58rem; letter-spacing: 0.35em;
+    color: var(--acid); text-transform: uppercase; margin-bottom: 0.7rem;
   }
   .section-title {
-    font-family: 'Boogaloo', cursive; font-size: clamp(2.5rem, 6vw, 4.5rem);
-    line-height: 1; letter-spacing: 0.02em; margin-bottom: 1rem;
+    font-family: 'Syne', sans-serif; font-weight: 800; font-size: clamp(2rem, 5vw, 3.6rem);
+    line-height: 0.95; letter-spacing: -0.02em; margin-bottom: 1rem; text-transform: uppercase;
   }
-  .section-divider { width: 60px; height: 3px; background: var(--green); margin-bottom: 2.5rem; }
+  .section-divider { width: 56px; height: 3px; background: var(--acid); margin-bottom: 2.2rem; }
 
-  /* ── COLLECTIONS ROW (homepage) ── */
-  .collections-row { display: grid; grid-template-columns: repeat(4, 1fr); gap: 1px; background: var(--grey3); }
-  .collection-card {
-    position: relative; aspect-ratio: 3/4; overflow: hidden; cursor: pointer; background: var(--grey);
+  /* ── WHITE GALLERY SECTION (SnugWrld Wardrobe) ── */
+  .wardrobe-band { background: var(--pure-white); color: var(--black); padding: 4.5rem 2rem; }
+  .wardrobe-inner { max-width: 1400px; margin: 0 auto; }
+  .wardrobe-header { display: flex; justify-content: space-between; align-items: flex-end; gap: 1rem; margin-bottom: 2rem; flex-wrap: wrap; }
+  .wardrobe-eyebrow { font-family: 'Space Mono', monospace; font-size: 0.58rem; letter-spacing: 0.3em; color: #555; text-transform: uppercase; margin-bottom: 0.45rem; }
+  .wardrobe-title { font-family: 'Syne', sans-serif; font-weight: 800; font-size: clamp(1.8rem, 4vw, 3rem); text-transform: uppercase; color: var(--black); line-height: 1; }
+  .wardrobe-link {
+    font-family: 'Space Mono', monospace; font-size: 0.62rem; letter-spacing: 0.2em; text-transform: uppercase;
+    color: var(--black); background: none; border: none; border-bottom: 1px solid var(--black); padding-bottom: 0.2rem; cursor: pointer;
   }
-  .collection-card img { width: 100%; height: 100%; object-fit: cover; transition: transform 0.5s ease; }
-  .collection-card:hover img { transform: scale(1.06); }
-  .collection-card-overlay {
-    position: absolute; inset: 0; background: linear-gradient(to top, rgba(10,10,10,0.9) 0%, transparent 50%);
-    display: flex; flex-direction: column; justify-content: flex-end; padding: 1.5rem;
+  .wardrobe-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.5rem; }
+  .snug-card { background: var(--pure-white); cursor: pointer; display: flex; flex-direction: column; }
+  .snug-img-box {
+    position: relative; aspect-ratio: 1/1; background: #f6f6f6; overflow: hidden;
+    display: flex; align-items: center; justify-content: center; border: 1px solid #ececec;
   }
-  .collection-card-name {
-    font-family: 'Boogaloo', cursive; font-size: 1.6rem; letter-spacing: 0.04em; margin-bottom: 0.3rem;
+  .snug-img-box img { width: 100%; height: 100%; object-fit: cover; transition: transform 0.35s ease; }
+  .snug-card:hover .snug-img-box img { transform: scale(1.03); }
+  .snug-badge {
+    position: absolute; top: 0.7rem; right: 0.7rem; background: var(--crimson); color: var(--pure-white);
+    font-family: 'Space Mono', monospace; font-size: 0.52rem; font-weight: 700; letter-spacing: 0.16em;
+    padding: 0.28rem 0.55rem; text-transform: uppercase;
   }
-  .collection-card-count { font-family: 'Space Mono', monospace; font-size: 0.55rem; color: var(--green-bright); letter-spacing: 0.2em; }
+  .snug-badge-acid { left: 0.7rem; right: auto; background: var(--acid); color: var(--black); border: 1px solid var(--black); }
+  .snug-quick-btn {
+    position: absolute; bottom: 0.75rem; right: 0.75rem; width: 38px; height: 38px; border-radius: 50%;
+    background: var(--crimson); color: var(--pure-white); border: none; font-size: 1rem; cursor: pointer;
+    display: flex; align-items: center; justify-content: center; opacity: 0; transform: translateY(6px); transition: all 0.2s;
+  }
+  .snug-card:hover .snug-quick-btn { opacity: 1; transform: translateY(0); }
+  .snug-info { padding: 0.85rem 0.15rem 0.4rem; }
+  .snug-name { font-family: 'Syne', sans-serif; font-weight: 700; font-size: 0.92rem; text-transform: uppercase; color: var(--black); margin-bottom: 0.25rem; }
+  .snug-price { font-family: 'Space Mono', monospace; font-size: 0.78rem; color: #111; font-weight: 700; margin-bottom: 0.25rem; }
+  .snug-stock { font-family: 'Space Mono', monospace; font-size: 0.56rem; color: #15803d; letter-spacing: 0.08em; text-transform: uppercase; }
+  .snug-swatches { display: flex; gap: 0.35rem; flex-wrap: wrap; margin-top: 0.55rem; }
+  .snug-swatch {
+    width: 28px; height: 28px; border: 1px solid #d4d4d4; padding: 0; background: #fff; cursor: pointer; overflow: hidden;
+  }
+  .snug-swatch.active { border: 2px solid var(--black); }
+  .snug-swatch img { width: 100%; height: 100%; object-fit: cover; display: block; }
 
-  /* ── SHOP LAYOUT ── */
-  .shop-layout { display: grid; grid-template-columns: 240px 1fr; gap: 2rem; align-items: start; }
-  .shop-sidebar {
-    position: sticky; top: 80px; background: var(--grey); border: 1px solid var(--grey3); padding: 1.5rem;
+  /* ── SELECT A PIECE RAIL (SnugWrld) ── */
+  .rail-band { background: var(--pure-white); border-top: 1px solid #e5e5e5; padding: 2.5rem 0 4rem; }
+  .rail-scroll {
+    display: flex; gap: 1rem; overflow-x: auto; padding: 0 2rem 1rem; scrollbar-width: thin;
   }
-  .sidebar-heading {
-    font-family: 'Space Mono', monospace; font-size: 0.58rem; letter-spacing: 0.3em;
-    color: var(--green-bright); text-transform: uppercase; margin-bottom: 1.2rem; padding-bottom: 0.8rem;
-    border-bottom: 1px solid var(--grey3);
+  .rail-item {
+    flex: 0 0 240px; cursor: pointer; border: 1px solid #eaeaea; background: #f8f8f8; transition: border-color 0.2s;
   }
-  .sidebar-filter {
-    display: block; width: 100%; text-align: left; background: none; border: none;
-    font-family: 'Nunito', sans-serif; font-size: 0.9rem; font-weight: 600;
-    color: var(--text-muted); padding: 0.6rem 0.8rem; cursor: pointer; transition: all 0.2s;
-    border-left: 2px solid transparent;
-  }
-  .sidebar-filter:hover { color: var(--white); }
-  .sidebar-filter.active { color: var(--green-bright); border-left-color: var(--green-bright); background: rgba(26,107,58,0.08); }
-  .search-input {
-    width: 100%; background: var(--grey2); border: 1px solid var(--grey3); border-bottom: 2px solid var(--green);
-    color: var(--white); padding: 0.7rem 1rem; font-family: 'Nunito', sans-serif; font-size: 0.9rem;
-    outline: none; margin-bottom: 1.5rem;
-  }
-  .search-input::placeholder { color: var(--text-muted); }
+  .rail-item:hover { border-color: var(--black); }
+  .rail-item img { width: 100%; aspect-ratio: 1/1; object-fit: cover; display: block; }
+  .rail-item-meta { padding: 0.7rem; background: var(--pure-white); }
+  .rail-item-title { font-family: 'Space Mono', monospace; font-size: 0.62rem; font-weight: 700; color: var(--black); text-transform: uppercase; }
+  .rail-item-sub { font-family: 'Space Mono', monospace; font-size: 0.56rem; color: #666; margin-top: 0.2rem; }
+  .rail-cta-wrap { text-align: center; margin-top: 2rem; }
+  .rail-label { font-family: 'Space Mono', monospace; font-size: 0.58rem; letter-spacing: 0.35em; color: #777; text-transform: uppercase; margin-bottom: 1rem; }
 
-  /* ── PRODUCT GRID ── */
-  .product-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.5rem; }
-  .product-card { background: var(--grey); border: 1px solid var(--grey3); overflow: hidden; transition: border-color 0.2s; }
-  .product-card:hover { border-color: var(--green); }
-  .product-img-wrap { position: relative; aspect-ratio: 3/4; overflow: hidden; background: var(--grey2); }
-  .product-img-wrap img { width: 100%; height: 100%; object-fit: cover; transition: transform 0.4s ease; }
-  .product-card:hover .product-img-wrap img { transform: scale(1.04); }
-  .product-overlay {
-    position: absolute; inset: 0; background: rgba(10,10,10,0.5); display: flex;
-    align-items: center; justify-content: center; opacity: 0; transition: opacity 0.3s;
+  /* ── THE SHOOT LOOKBOOK (StreetSouk) ── */
+  .shoot-band { background: var(--black); padding: 4.5rem 2rem; max-width: 1400px; margin: 0 auto; }
+  .shoot-grid { display: grid; grid-template-columns: 1.25fr 1fr; gap: 1rem; }
+  .shoot-frame { border: 1px solid var(--acid); overflow: hidden; position: relative; background: #0a0a0a; cursor: pointer; }
+  .shoot-frame img { width: 100%; height: 100%; object-fit: cover; display: block; transition: transform 0.45s ease; }
+  .shoot-frame:hover img { transform: scale(1.03); }
+  .shoot-caption {
+    position: absolute; bottom: 0; left: 0; right: 0; padding: 1.2rem;
+    background: linear-gradient(to top, rgba(0,0,0,0.9), transparent);
+    display: flex; justify-content: space-between; align-items: flex-end; gap: 1rem;
   }
-  .product-card:hover .product-overlay { opacity: 1; }
-  .product-tag {
-    position: absolute; top: 0.8rem; left: 0.8rem; background: var(--green);
-    color: var(--white); font-family: 'Space Mono', monospace; font-size: 0.5rem;
-    letter-spacing: 0.2em; padding: 0.25rem 0.6rem; text-transform: uppercase;
+  .shoot-stack { display: grid; grid-template-rows: 1fr 1fr; gap: 1rem; }
+
+  /* ── SHOP PAGE (StreetSouk /shop) ── */
+  .shop-hero { padding: 7.5rem 2rem 2.5rem; background: var(--black); border-bottom: 1px solid var(--grey3); }
+  .shop-filter-bar {
+    background: var(--acid); color: var(--black); padding: 0 2rem;
+    display: flex; align-items: center; justify-content: space-between; gap: 1rem; flex-wrap: wrap;
+    border-top: 1px solid var(--black); border-bottom: 1px solid var(--black);
   }
-  .product-tag.gold { background: var(--gold); color: var(--black); }
-  .product-info { padding: 1rem; }
-  .product-name { font-family: 'Nunito', sans-serif; font-weight: 700; font-size: 0.95rem; margin-bottom: 0.3rem; }
-  .product-price { font-family: 'Space Mono', monospace; font-size: 0.75rem; color: var(--green-bright); }
+  .shop-tabs { display: flex; gap: 1.5rem; flex-wrap: wrap; }
+  .shop-tab {
+    background: none; border: none; border-bottom: 3px solid transparent; padding: 0.9rem 0.2rem;
+    font-family: 'Space Mono', monospace; font-size: 0.65rem; font-weight: 700; letter-spacing: 0.16em;
+    text-transform: uppercase; color: var(--black); cursor: pointer; opacity: 0.7;
+  }
+  .shop-tab.active, .shop-tab:hover { opacity: 1; border-bottom-color: var(--black); }
+  .shop-search-dark {
+    background: rgba(0,0,0,0.08); border: 1px solid var(--black); color: var(--black);
+    padding: 0.45rem 0.9rem; font-family: 'Space Mono', monospace; font-size: 0.65rem; outline: none; min-width: 220px;
+  }
+  .shop-search-dark::placeholder { color: rgba(0,0,0,0.65); }
+  .dark-product-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.5rem; }
+  .dark-card { cursor: pointer; background: var(--black); border: 1px solid #1e1e1e; transition: border-color 0.2s; }
+  .dark-card:hover { border-color: var(--acid); }
+  .dark-card-img { position: relative; aspect-ratio: 1/1; background: #101010; overflow: hidden; }
+  .dark-card-img img { width: 100%; height: 100%; object-fit: cover; transition: transform 0.35s ease; }
+  .dark-card:hover .dark-card-img img { transform: scale(1.04); }
+  .dark-card-info { padding: 1rem; }
+  .dark-card-name { font-family: 'Syne', sans-serif; font-weight: 700; font-size: 0.95rem; color: var(--acid); text-transform: uppercase; margin-bottom: 0.3rem; }
+  .dark-card-price { font-family: 'Space Mono', monospace; font-size: 0.78rem; color: var(--pure-white); }
 
   /* ── PRODUCT PAGE ── */
-  .product-page { display: grid; grid-template-columns: 1fr 1fr; gap: 3rem; padding-top: 5rem; }
-  .product-images { position: sticky; top: 80px; }
-  .product-main-img { width: 100%; aspect-ratio: 1/1; object-fit: contain; background: var(--grey); margin-bottom: 0.8rem; transition: opacity 0.15s ease; }
+  .product-page { display: grid; grid-template-columns: 1fr 1fr; gap: 3rem; padding-top: 4rem; }
+  .product-images { position: sticky; top: 104px; }
+  .product-main-img { width: 100%; aspect-ratio: 1/1; object-fit: contain; background: #f6f6f6; margin-bottom: 0.8rem; border: 1px solid var(--grey3); transition: opacity 0.15s ease; }
   .product-thumbs { display: flex; gap: 0.6rem; flex-wrap: wrap; }
-  .product-thumb { width: 70px; height: 90px; object-fit: cover; cursor: pointer; border: 2px solid transparent; transition: border-color 0.2s; opacity: 0.7; }
-  .product-thumb.active, .product-thumb:hover { border-color: var(--green-bright); opacity: 1; }
-  .product-detail-name { font-family: 'Boogaloo', cursive; font-size: 2.5rem; line-height: 1.1; margin-bottom: 0.5rem; }
-  .product-detail-price { font-family: 'Space Mono', monospace; font-size: 1.1rem; color: var(--green-bright); margin-bottom: 1.5rem; }
+  .product-thumb { width: 70px; height: 70px; object-fit: cover; cursor: pointer; border: 2px solid transparent; transition: border-color 0.2s; opacity: 0.7; background: #f6f6f6; }
+  .product-thumb.active, .product-thumb:hover { border-color: var(--acid); opacity: 1; }
+  .product-detail-name { font-family: 'Syne', sans-serif; font-weight: 800; font-size: clamp(1.9rem, 3.5vw, 2.7rem); line-height: 1; margin-bottom: 0.6rem; text-transform: uppercase; }
+  .product-detail-price { font-family: 'Space Mono', monospace; font-size: 1.15rem; color: var(--acid); margin-bottom: 1.5rem; font-weight: 700; }
   .size-grid { display: grid; grid-template-columns: repeat(5, 1fr); gap: 0.5rem; margin-bottom: 1.5rem; }
   .size-btn {
-    padding: 0.6rem; text-align: center; border: 1px solid var(--grey3); background: var(--grey);
+    padding: 0.65rem; text-align: center; border: 1px solid var(--grey3); background: var(--grey);
     color: var(--text-muted); font-family: 'Space Mono', monospace; font-size: 0.65rem;
     cursor: pointer; transition: all 0.2s; letter-spacing: 0.1em;
   }
-  .size-btn:hover { border-color: var(--green-bright); color: var(--white); }
-  .size-btn.selected { background: var(--green); border-color: var(--green); color: var(--white); }
+  .size-btn:hover { border-color: var(--acid); color: var(--pure-white); }
+  .size-btn.selected { background: var(--acid); border-color: var(--acid); color: var(--black); font-weight: 700; }
   .size-btn.disabled { opacity: 0.3; cursor: not-allowed; }
   .qty-control { display: flex; align-items: center; gap: 1rem; margin-bottom: 1.5rem; }
-  .qty-btn { width: 36px; height: 36px; background: var(--grey2); border: 1px solid var(--grey3); color: var(--white); font-size: 1.1rem; cursor: pointer; display: flex; align-items: center; justify-content: center; transition: all 0.2s; }
-  .qty-btn:hover { border-color: var(--green); }
+  .qty-btn { width: 36px; height: 36px; background: var(--grey2); border: 1px solid var(--grey3); color: var(--pure-white); font-size: 1.1rem; cursor: pointer; display: flex; align-items: center; justify-content: center; transition: all 0.2s; }
+  .qty-btn:hover { border-color: var(--acid); }
   .qty-num { font-family: 'Space Mono', monospace; font-size: 1rem; min-width: 2rem; text-align: center; }
 
   /* ── CART DRAWER ── */
-  .cart-overlay { position: fixed; inset: 0; background: rgba(0,0,0,0.7); z-index: 1500; }
+  .cart-overlay { position: fixed; inset: 0; background: rgba(0,0,0,0.75); z-index: 1500; }
   .cart-drawer {
     position: fixed; top: 0; right: 0; bottom: 0; width: 420px; max-width: 100vw;
-    background: var(--grey); z-index: 1600; display: flex; flex-direction: column;
+    background: var(--black); z-index: 1600; display: flex; flex-direction: column;
     transform: translateX(100%); transition: transform 0.35s cubic-bezier(0.4,0,0.2,1);
-    border-left: 1px solid var(--grey3);
+    border-left: 1px solid var(--acid);
   }
   .cart-drawer.open { transform: translateX(0); }
-  .cart-drawer-header {
-    display: flex; justify-content: space-between; align-items: center;
-    padding: 1.5rem; border-bottom: 1px solid var(--grey3);
-  }
-  .cart-drawer-title { font-family: 'Boogaloo', cursive; font-size: 1.5rem; letter-spacing: 0.04em; }
-  .cart-close { background: none; border: none; color: var(--white); font-size: 1.3rem; cursor: pointer; }
+  .cart-drawer-header { display: flex; justify-content: space-between; align-items: center; padding: 1.5rem; border-bottom: 1px solid var(--grey3); }
+  .cart-drawer-title { font-family: 'Syne', sans-serif; font-weight: 800; font-size: 1.3rem; text-transform: uppercase; color: var(--acid); }
+  .cart-close { background: none; border: none; color: var(--pure-white); font-size: 1.3rem; cursor: pointer; }
   .cart-items { flex: 1; overflow-y: auto; padding: 1rem; display: flex; flex-direction: column; gap: 1rem; }
-  .cart-item { display: grid; grid-template-columns: 70px 1fr auto; gap: 0.8rem; padding: 0.8rem; background: var(--grey2); border: 1px solid var(--grey3); }
-  .cart-item img { width: 70px; height: 90px; object-fit: cover; }
-  .cart-item-name { font-weight: 700; font-size: 0.9rem; margin-bottom: 0.2rem; }
+  .cart-item { display: grid; grid-template-columns: 72px 1fr auto; gap: 0.8rem; padding: 0.8rem; background: var(--grey2); border: 1px solid var(--grey3); }
+  .cart-item img { width: 72px; height: 72px; object-fit: cover; background: #f6f6f6; }
+  .cart-item-name { font-weight: 700; font-size: 0.88rem; margin-bottom: 0.2rem; }
   .cart-item-meta { font-family: 'Space Mono', monospace; font-size: 0.6rem; color: var(--text-muted); }
-  .cart-item-price { font-family: 'Space Mono', monospace; font-size: 0.8rem; color: var(--green-bright); align-self: center; }
   .cart-remove { background: none; border: none; color: var(--text-muted); cursor: pointer; font-size: 1rem; transition: color 0.2s; }
-  .cart-remove:hover { color: #e55; }
+  .cart-remove:hover { color: var(--crimson); }
   .cart-footer { padding: 1.5rem; border-top: 1px solid var(--grey3); }
   .cart-total-row { display: flex; justify-content: space-between; align-items: center; margin-bottom: 1.2rem; }
   .cart-total-label { font-family: 'Space Mono', monospace; font-size: 0.65rem; letter-spacing: 0.15em; color: var(--text-muted); }
-  .cart-total-value { font-family: 'Space Mono', monospace; font-size: 1rem; color: var(--green-bright); }
+  .cart-total-value { font-family: 'Space Mono', monospace; font-size: 1rem; color: var(--acid); font-weight: 700; }
 
   /* ── CHECKOUT ── */
-  .checkout-page { padding: 6rem 2rem 3rem; max-width: 1100px; margin: 0 auto; }
+  .checkout-page { padding: 7rem 2rem 3rem; max-width: 1100px; margin: 0 auto; }
   .checkout-grid { display: grid; grid-template-columns: 1fr 380px; gap: 2.5rem; }
   .checkout-card { background: var(--grey); border: 1px solid var(--grey3); padding: 1.8rem; margin-bottom: 1.5rem; }
-  .checkout-card-title { font-family: 'Boogaloo', cursive; font-size: 1.3rem; letter-spacing: 0.04em; margin-bottom: 1.5rem; padding-bottom: 0.8rem; border-bottom: 1px solid var(--grey3); }
+  .checkout-card-title { font-family: 'Syne', sans-serif; font-weight: 800; font-size: 1.15rem; text-transform: uppercase; letter-spacing: 0.04em; margin-bottom: 1.5rem; padding-bottom: 0.8rem; border-bottom: 1px solid var(--grey3); }
   .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
   .form-group { display: flex; flex-direction: column; gap: 0.4rem; margin-bottom: 1rem; }
   .form-label { font-family: 'Space Mono', monospace; font-size: 0.58rem; letter-spacing: 0.2em; color: var(--text-muted); text-transform: uppercase; }
   .form-input {
     background: var(--grey2); border: 1px solid var(--grey3); border-bottom: 2px solid var(--green);
-    color: var(--white); padding: 0.75rem 1rem; font-family: 'Nunito', sans-serif; font-size: 0.95rem;
+    color: var(--pure-white); padding: 0.75rem 1rem; font-family: 'Nunito', sans-serif; font-size: 0.95rem;
     outline: none; transition: border-color 0.2s; width: 100%;
   }
-  .form-input:focus { border-bottom-color: var(--green-bright); }
-  .form-select { background: var(--grey2); border: 1px solid var(--grey3); border-bottom: 2px solid var(--green); color: var(--white); padding: 0.75rem 1rem; font-family: 'Nunito', sans-serif; font-size: 0.95rem; outline: none; width: 100%; cursor: pointer; }
+  .form-input:focus { border-bottom-color: var(--acid); }
+  .form-select { background: var(--grey2); border: 1px solid var(--grey3); border-bottom: 2px solid var(--green); color: var(--pure-white); padding: 0.75rem 1rem; font-family: 'Nunito', sans-serif; font-size: 0.95rem; outline: none; width: 100%; cursor: pointer; }
   .pay-option { display: flex; align-items: center; gap: 1rem; padding: 1rem; border: 1px solid var(--grey3); cursor: pointer; transition: border-color 0.2s; margin-bottom: 0.8rem; }
-  .pay-option.selected { border-color: var(--green-bright); background: rgba(26,107,58,0.08); }
+  .pay-option.selected { border-color: var(--acid); background: rgba(94,255,21,0.06); }
   .pay-option-radio { width: 18px; height: 18px; border-radius: 50%; border: 2px solid var(--grey3); flex-shrink: 0; transition: all 0.2s; }
-  .pay-option.selected .pay-option-radio { border-color: var(--green-bright); background: var(--green-bright); }
+  .pay-option.selected .pay-option-radio { border-color: var(--acid); background: var(--acid); }
   .order-summary-item { display: flex; justify-content: space-between; padding: 0.7rem 0; border-bottom: 1px solid var(--grey3); font-size: 0.9rem; }
   .order-summary-total { display: flex; justify-content: space-between; padding: 1rem 0 0; font-weight: 700; font-family: 'Space Mono', monospace; }
   .stepper { display: flex; gap: 0; margin-bottom: 2.5rem; }
   .step { flex: 1; text-align: center; padding: 0.8rem; font-family: 'Space Mono', monospace; font-size: 0.6rem; letter-spacing: 0.15em; text-transform: uppercase; border-bottom: 2px solid var(--grey3); color: var(--text-muted); }
-  .step.active { border-bottom-color: var(--green-bright); color: var(--green-bright); }
-  .step.done { border-bottom-color: var(--green); color: var(--green-bright); }
+  .step.active { border-bottom-color: var(--acid); color: var(--acid); }
+  .step.done { border-bottom-color: var(--green); color: var(--acid); }
   .referral-input-row { display: flex; gap: 0.5rem; }
   .referral-status { font-family: 'Space Mono', monospace; font-size: 0.6rem; margin-top: 0.5rem; }
 
   /* ── CREATORS PAGE ── */
-  .creators-page { min-height: 100vh; background: var(--black); padding-top: 5rem; }
+  .creators-page { min-height: 100vh; background: var(--black); padding-top: 6rem; }
   .creators-login { max-width: 460px; margin: 0 auto; padding: 4rem 2rem; }
   .creators-dashboard { padding: 2rem; max-width: 900px; margin: 0 auto; }
-  .stat-card { background: var(--grey); border: 1px solid var(--grey3); border-top: 3px solid var(--green); padding: 1.5rem; text-align: center; }
-  .stat-value { font-family: 'Boogaloo', cursive; font-size: 2.2rem; color: var(--green-bright); }
+  .stat-card { background: var(--grey); border: 1px solid var(--grey3); border-top: 3px solid var(--acid); padding: 1.5rem; text-align: center; }
+  .stat-value { font-family: 'Syne', sans-serif; font-weight: 800; font-size: 2rem; color: var(--acid); }
   .stat-label { font-family: 'Space Mono', monospace; font-size: 0.58rem; letter-spacing: 0.2em; color: var(--text-muted); margin-top: 0.3rem; }
 
   /* ── TOAST ── */
   .toast {
     position: fixed; bottom: 2rem; left: 50%; transform: translateX(-50%) translateY(100px);
-    background: var(--green); color: var(--white); padding: 0.8rem 1.8rem;
+    background: var(--acid); color: var(--black); font-weight: 700; padding: 0.85rem 1.8rem;
     font-family: 'Space Mono', monospace; font-size: 0.65rem; letter-spacing: 0.15em;
     z-index: 9999; transition: transform 0.3s; white-space: nowrap;
   }
@@ -500,70 +528,86 @@ const GLOBAL_CSS = `
 
   /* ── SOCIAL / INSTAGRAM PAGE ── */
   .ig-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1rem; }
-  .ig-card {
-    position: relative; aspect-ratio: 1/1; overflow: hidden; background: var(--grey2);
-    border: 1px solid var(--grey3); cursor: pointer;
-  }
+  .ig-card { position: relative; aspect-ratio: 1/1; overflow: hidden; background: var(--grey2); border: 1px solid var(--acid); cursor: pointer; }
   .ig-card img { width: 100%; height: 100%; object-fit: cover; transition: transform 0.4s ease; }
   .ig-card:hover img { transform: scale(1.06); }
   .ig-card-overlay {
-    position: absolute; inset: 0; background: rgba(10,10,10,0.62);
+    position: absolute; inset: 0; background: rgba(0,0,0,0.72);
     display: flex; flex-direction: column; align-items: center; justify-content: center;
     gap: 0.4rem; padding: 1rem; text-align: center; opacity: 0; transition: opacity 0.25s;
   }
   .ig-card:hover .ig-card-overlay { opacity: 1; }
 
-  /* ── FOOTER ── */
-  .footer { background: var(--grey); border-top: 1px solid var(--grey3); padding: 4rem 2rem 2rem; }
-  .footer-grid { display: grid; grid-template-columns: 2fr 1fr 1fr 1fr; gap: 3rem; max-width: 1400px; margin: 0 auto 3rem; }
-  .footer-brand { font-family: 'Boogaloo', cursive; font-size: 2.5rem; color: var(--white); margin-bottom: 0.8rem; display: flex; align-items: center; gap: 0.6rem; }
+  /* ── NEWSLETTER & FOOTER (StreetSouk × SnugWrld) ── */
+  .newsletter-band { background: var(--black); border-top: 1px solid var(--grey3); padding: 3.5rem 2rem; }
+  .newsletter-inner { max-width: 1400px; margin: 0 auto; display: flex; justify-content: space-between; align-items: flex-end; gap: 2rem; flex-wrap: wrap; }
+  .newsletter-form { display: flex; align-items: stretch; gap: 0; max-width: 460px; width: 100%; }
+  .newsletter-input {
+    flex: 1; background: transparent; border: none; border-bottom: 1px solid #555; color: var(--pure-white);
+    padding: 0.85rem 0.6rem; font-family: 'Space Mono', monospace; font-size: 0.7rem; outline: none;
+  }
+  .newsletter-input:focus { border-bottom-color: var(--acid); }
+  .mega-wordmark {
+    border-top: 1px solid #181818; border-bottom: 1px solid #181818; padding: 1.5rem 2rem;
+    text-align: center; overflow: hidden; background: var(--black);
+  }
+  .mega-wordmark-text {
+    font-family: 'Syne', sans-serif; font-weight: 800; font-size: clamp(2.8rem, 11vw, 8.5rem);
+    line-height: 0.9; letter-spacing: -0.03em; color: var(--acid); text-transform: uppercase;
+    display: inline-flex; align-items: center; gap: 1rem;
+  }
+  .footer { background: var(--black); padding: 3.5rem 2rem 2rem; }
+  .footer-grid { display: grid; grid-template-columns: 2fr 1fr 1fr 1fr; gap: 3rem; max-width: 1400px; margin: 0 auto 2.5rem; }
+  .footer-brand { font-family: 'Syne', sans-serif; font-weight: 800; font-size: 2rem; color: var(--pure-white); margin-bottom: 0.8rem; display: flex; align-items: center; gap: 0.6rem; }
   .footer-brand img { height: 34px; width: auto; display: block; object-fit: contain; }
-  .footer-brand span { color: var(--green-bright); }
+  .footer-brand span { color: var(--acid); }
   .footer-tagline { font-family: 'Cormorant Garamond', serif; font-style: italic; color: var(--text-muted); font-size: 0.95rem; }
-  .footer-col-title { font-family: 'Space Mono', monospace; font-size: 0.58rem; letter-spacing: 0.3em; color: var(--green-bright); text-transform: uppercase; margin-bottom: 1.2rem; }
-  .footer-link { display: block; color: var(--text-muted); font-size: 0.88rem; margin-bottom: 0.7rem; cursor: pointer; transition: color 0.2s; text-decoration: none; }
-  .footer-link:hover { color: var(--white); }
-  .footer-bottom { display: flex; justify-content: space-between; align-items: center; max-width: 1400px; margin: 0 auto; padding-top: 2rem; border-top: 1px solid var(--grey3); font-family: 'Space Mono', monospace; font-size: 0.55rem; color: var(--text-muted); }
+  .footer-col-title { font-family: 'Space Mono', monospace; font-size: 0.58rem; letter-spacing: 0.3em; color: var(--acid); text-transform: uppercase; margin-bottom: 1.2rem; }
+  .footer-link { display: block; color: var(--text-muted); font-size: 0.86rem; margin-bottom: 0.7rem; cursor: pointer; transition: color 0.2s; text-decoration: none; }
+  .footer-link:hover { color: var(--pure-white); }
+  .footer-trust { max-width: 1400px; margin: 0 auto 1.5rem; padding: 0.9rem 1.2rem; background: var(--pure-white); color: var(--black); display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 0.8rem; font-family: 'Space Mono', monospace; font-size: 0.58rem; font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase; }
+  .footer-bottom { display: flex; justify-content: space-between; align-items: center; max-width: 1400px; margin: 0 auto; padding-top: 1.5rem; border-top: 1px solid #1b1b1b; font-family: 'Space Mono', monospace; font-size: 0.55rem; color: var(--text-muted); }
 
-  /* ── EMPTY STATE ── */
+  /* ── EMPTY STATE & MODAL ── */
   .empty-state { text-align: center; padding: 5rem 2rem; color: var(--text-muted); }
   .empty-state-icon { font-size: 3rem; margin-bottom: 1rem; }
   .empty-state-text { font-family: 'Cormorant Garamond', serif; font-style: italic; font-size: 1.2rem; }
-
-  /* ── MODAL ── */
-  .modal-overlay { position: fixed; inset: 0; background: rgba(0,0,0,0.88); z-index: 3000; display: flex; align-items: center; justify-content: center; padding: 1rem; }
-  .modal-box { background: var(--grey); border: 1px solid var(--grey3); width: 100%; max-width: 460px; padding: 2rem; }
+  .modal-overlay { position: fixed; inset: 0; background: rgba(0,0,0,0.9); z-index: 3000; display: flex; align-items: center; justify-content: center; padding: 1rem; }
+  .modal-box { background: var(--grey); border: 1px solid var(--acid); width: 100%; max-width: 460px; padding: 2rem; }
   .modal-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 1.5rem; }
-  .modal-title { font-family: 'Boogaloo', cursive; font-size: 1.5rem; color: var(--green-bright); }
-  .modal-close { background: none; border: none; color: var(--white); font-size: 1.3rem; cursor: pointer; }
+  .modal-title { font-family: 'Syne', sans-serif; font-weight: 800; font-size: 1.35rem; color: var(--acid); text-transform: uppercase; }
+  .modal-close { background: none; border: none; color: var(--pure-white); font-size: 1.3rem; cursor: pointer; }
 
   /* ── MOBILE ── */
   .mobile-menu {
-    position: fixed; top: 64px; left: 0; right: 0; background: var(--grey);
-    border-bottom: 1px solid var(--grey3); z-index: 900; padding: 1.5rem;
+    position: fixed; top: 86px; left: 0; right: 0; background: var(--black);
+    border-bottom: 2px solid var(--acid); z-index: 900; padding: 1.5rem;
     display: flex; flex-direction: column; gap: 1rem;
-    transform: translateY(-100%); opacity: 0; transition: all 0.3s; pointer-events: none;
+    transform: translateY(-120%); opacity: 0; transition: all 0.3s; pointer-events: none;
   }
   .mobile-menu.open { transform: translateY(0); opacity: 1; pointer-events: all; }
 
   @media (max-width: 1024px) {
-    .product-grid { grid-template-columns: repeat(2, 1fr); }
-    .collections-row { grid-template-columns: repeat(2, 1fr); }
-    .shop-layout { grid-template-columns: 1fr; }
-    .shop-sidebar { position: static; }
+    .wardrobe-grid, .dark-product-grid { grid-template-columns: repeat(2, 1fr); }
+    .shoot-grid { grid-template-columns: 1fr; }
     .footer-grid { grid-template-columns: 1fr 1fr; gap: 2rem; }
     .checkout-grid { grid-template-columns: 1fr; }
     .product-page { grid-template-columns: 1fr; }
     .product-images { position: static; }
   }
   @media (max-width: 768px) {
-    .nav-links { display: none; }
+    .utility-bar { padding: 0 1rem; font-size: 0.48rem; }
+    .utility-bar-hide { display: none; }
+    .nav { padding: 0 1rem; }
+    .nav-links, .nav-currency { display: none; }
     .hamburger { display: flex; }
     .nav-logo { position: static; transform: none; }
-    .nav { justify-content: space-between; }
-    .hero-btns { flex-direction: column; align-items: center; }
-    .product-grid { grid-template-columns: repeat(2, 1fr); gap: 0.8rem; }
-    .collections-row { grid-template-columns: repeat(2, 1fr); }
+    .hero { height: 78vh; min-height: 480px; }
+    .hero-content { padding: 2rem 1.2rem; }
+    .hero-vert { display: none; }
+    .hero-btns { flex-direction: column; align-items: stretch; }
+    .wardrobe-band, .shoot-band { padding: 3rem 1rem; }
+    .wardrobe-grid, .dark-product-grid { grid-template-columns: repeat(2, 1fr); gap: 0.8rem; }
     .form-row { grid-template-columns: 1fr; }
     .footer-grid { grid-template-columns: 1fr; gap: 2rem; }
     .ig-grid { grid-template-columns: repeat(2, 1fr); gap: 0.7rem; }
@@ -762,39 +806,54 @@ function SizeGuideModal({ open, onClose, category }) {
 }
 
 // ── NAV ───────────────────────────────────────────────────────────────────────
-function Nav({ page, setPage, cartCount, openCart, mobileOpen, setMobileOpen }) {
-  const pages = ["home","shop","instagram","about"];
+function Nav({ page, setPage, cartCount, openCart, mobileOpen, setMobileOpen, onSupport }) {
+  const pages = [
+    { key: "home", label: "OTG" },
+    { key: "shop", label: "Wardrobe" },
+    { key: "instagram", label: "Lookbook" },
+    { key: "about", label: "About" },
+    { key: "creators", label: "Creators" },
+  ];
   return (
     <>
-      <nav className="nav">
-        <div className="nav-links">
-          {pages.map(p => (
-            <button key={p} className={`nav-link ${page===p?"active":""}`} onClick={() => { setPage(p); setMobileOpen(false); }}>
-              {p.charAt(0).toUpperCase()+p.slice(1)}
+      <header className="site-header">
+        <div className="utility-bar">
+          <span className="utility-bar-hide">NATIONWIDE DELIVERY 5–7 WORKING DAYS · SECURE BACHS CHECKOUT</span>
+          <span className="utility-loc" onClick={() => onSupport("shipping")}>
+            📍 SHOPPING FROM LAGOS, NG ⌄
+          </span>
+        </div>
+        <nav className="nav">
+          <div className="nav-links">
+            {pages.map(p => (
+              <button key={p.key} className={`nav-link ${page===p.key?"active":""}`} onClick={() => { setPage(p.key); setMobileOpen(false); }}>
+                {p.label}
+              </button>
+            ))}
+          </div>
+          <div className="nav-logo" onClick={() => setPage("home")}>
+            <img src="/otg-logo-green.png" alt="OTG Logo" className="nav-logo-img" />
+            <div>OT<span>G</span></div>
+          </div>
+          <div className="nav-right">
+            <span className="nav-currency">NGN ₦</span>
+            <button className="cart-btn" onClick={openCart}>
+              Bag {cartCount > 0 ? `(${cartCount})` : ""}
             </button>
-          ))}
-        </div>
-        <div className="nav-logo" onClick={() => setPage("home")}>
-          <img src="/otg-logo-green.png" alt="OTG Logo" className="nav-logo-img" />
-          <div>OT<span>G</span></div>
-        </div>
-        <div className="nav-right">
-          <button className="cart-btn" onClick={openCart}>
-            Bag {cartCount > 0 && `(${cartCount})`}
-          </button>
-          <button className="hamburger" onClick={() => setMobileOpen(!mobileOpen)}>
-            <span /><span /><span />
-          </button>
-        </div>
-      </nav>
+            <button className="hamburger" onClick={() => setMobileOpen(!mobileOpen)} aria-label="Toggle Menu">
+              <span /><span /><span />
+            </button>
+          </div>
+        </nav>
+      </header>
       <div className={`mobile-menu ${mobileOpen?"open":""}`}>
-        {[...pages,"creators"].map(p => (
-          <button key={p} className={`nav-link ${page===p?"active":""}`} style={{fontSize:"0.9rem",letterSpacing:"0.1em"}} onClick={() => { setPage(p); setMobileOpen(false); }}>
-            {p === "creators" ? "Creators ✦" : p.charAt(0).toUpperCase()+p.slice(1)}
+        {pages.map(p => (
+          <button key={p.key} className={`nav-link ${page===p.key?"active":""}`} style={{fontSize:"0.85rem",letterSpacing:"0.14em",textAlign:"left",padding:"0.4rem 0"}} onClick={() => { setPage(p.key); setMobileOpen(false); }}>
+            {p.label}
           </button>
         ))}
-        <button className="btn btn-green" style={{width:"100%",justifyContent:"center"}} onClick={() => { openCart(); setMobileOpen(false); }}>
-          View Bag {cartCount > 0 && `(${cartCount})`}
+        <button className="btn btn-acid" style={{width:"100%",justifyContent:"center"}} onClick={() => { openCart(); setMobileOpen(false); }}>
+          View Bag {cartCount > 0 ? `(${cartCount})` : ""}
         </button>
       </div>
     </>
@@ -846,50 +905,55 @@ function CartDrawer({ cart, open, onClose, removeFromCart, setPage }) {
   );
 }
 
-// ── PRODUCT CARD ──────────────────────────────────────────────────────────────
-function ProductCard({ product, onClick }) {
-  const isComingSoon = product.price === 0;
+// ── SNUG-STYLE PRODUCT CARD (White Flat-Lay + Mini Swatches) ────────────────
+function SnugProductCard({ product, onOpen }) {
+  const [previewColor, setPreviewColor] = useState(product.colors?.[0] || "");
+  const activeImg = product.colorImages?.[previewColor] || product.image;
+
   return (
-    <div className="product-card" onClick={() => !isComingSoon && onClick()} style={{cursor: isComingSoon ? "default" : "pointer"}}>
-      <div className="product-img-wrap">
-        <img 
-          src={product.image} 
-          alt={product.name} 
-          onError={(e) => {
-            e.target.style.display = 'none';
-            const parent = e.target.parentNode;
-            const placeholder = document.createElement('div');
-            placeholder.style.cssText = 'width:100%;height:100%;display:flex;align-items:center;justify-content:center;background:#1a1a1a;color:#888;font-size:0.8rem;padding:0.5rem;text-align:center;';
-            placeholder.textContent = product.name;
-            parent.appendChild(placeholder);
+    <div className="snug-card" onClick={() => onOpen(product, previewColor)}>
+      <div className="snug-img-box">
+        <img src={activeImg} alt={`${product.name} - ${previewColor}`} />
+        {product.tag && <span className="snug-badge snug-badge-acid">{product.tag}</span>}
+        <span className="snug-badge">20 PCS</span>
+        <button
+          type="button"
+          className="snug-quick-btn"
+          title="Select Size & Buy"
+          onClick={(e) => {
+            e.stopPropagation();
+            onOpen(product, previewColor);
           }}
-        />
-        {isComingSoon ? (
-          <span className="product-tag gold">Coming Soon</span>
-        ) : product.tag ? (
-          <span className="product-tag">{product.tag}</span>
-        ) : null}
-        {!isComingSoon && (
-          <div className="product-overlay">
-            <button className="btn btn-green" style={{fontSize:"0.58rem"}}>View Details</button>
+        >
+          +
+        </button>
+      </div>
+      <div className="snug-info">
+        <div className="snug-name">{product.name}</div>
+        <div className="snug-price">{fmt(product.price)}.00</div>
+        <div className="snug-stock">In stock · {previewColor}</div>
+        {product.colorImages && (
+          <div className="snug-swatches" onClick={e => e.stopPropagation()}>
+            {Object.entries(product.colorImages).map(([cName, cImg]) => (
+              <button
+                key={cName}
+                type="button"
+                title={cName}
+                className={`snug-swatch ${previewColor === cName ? "active" : ""}`}
+                onClick={() => setPreviewColor(cName)}
+              >
+                <img src={cImg} alt={cName} />
+              </button>
+            ))}
           </div>
         )}
-      </div>
-      <div className="product-info">
-        <div className="product-name">{product.name}</div>
-        <div className="product-price">
-          {isComingSoon
-            ? <span style={{color:"var(--gold)",fontSize:"0.62rem",letterSpacing:"0.15em"}}>COMING SOON</span>
-            : fmt(product.price)
-          }
-        </div>
       </div>
     </div>
   );
 }
 
-// ── HOME PAGE ─────────────────────────────────────────────────────────────────
-function HomePage({ setPage, setSelectedProduct }) {
+// ── HOME PAGE (StreetSouk × SnugWrld Rebuild — 100% OTG Pieces) ───────────────
+function HomePage({ setPage, openProduct }) {
   const videoWrapRef = useRef(null);
 
   useEffect(() => {
@@ -921,11 +985,36 @@ function HomePage({ setPage, setSelectedProduct }) {
     };
   }, []);
 
-  const featured = PRODUCTS.filter(p => p.price > 0).slice(0, 4);
+  const liberty = PRODUCTS.find(p => p.id === "otg-liberty-jersey") || PRODUCTS[0];
+  const nocturne = PRODUCTS.find(p => p.id === "otg-nocturne") || PRODUCTS[0];
+  const plainTee = PRODUCTS.find(p => p.id === "otg-plain-tee") || PRODUCTS[0];
+
+  const railPieces = [
+    ...Object.entries(liberty.colorImages || {}).map(([color, img]) => ({
+      product: liberty,
+      color,
+      img,
+      title: `Liberty Jersey (${color})`,
+    })),
+    ...Object.entries(nocturne.colorImages || {}).map(([color, img]) => ({
+      product: nocturne,
+      color,
+      img,
+      title: `OTG Nocturne (${color})`,
+    })),
+    ...Object.entries(plainTee.colorImages || {}).slice(0, 4).map(([color, img]) => ({
+      product: plainTee,
+      color,
+      img,
+      title: `OTG Plain Tee (${color})`,
+    })),
+  ];
+
+  const tickerText = "ON TO GOD · DROP 01 · LIBERTY JERSEY ₦33,528 · OTG NOCTURNE ₦20,000 · OTG PLAIN TEE ₦15,000 · LAGOS TO THE WORLD · ";
 
   return (
     <div>
-      {/* HERO */}
+      {/* STREETSOUK HERO */}
       <section className="hero">
         <div
           ref={videoWrapRef}
@@ -936,57 +1025,125 @@ function HomePage({ setPage, setSelectedProduct }) {
         />
         <div className="hero-overlay" />
         <div className="hero-content fade-up">
-          <div className="hero-eyebrow">EST. MMXXV · LAGOS, NIGERIA</div>
-          <h1 className="hero-title">
-            ON TO<br/><span className="green">GOD</span>
-          </h1>
-          <p className="hero-sub">Wear the Truth. Live the Culture.</p>
+          <div className="hero-eyebrow">CULTURE / COMMERCE / COMMUNITY · LAGOS, NG</div>
+          <h1 className="hero-title">ON TO<br/>GOD</h1>
+          <p className="hero-sub">
+            Lagos luxury streetwear built on purpose. Limited 20-piece drops featuring the new Liberty Jersey, Nocturne, and OTG Essentials.
+          </p>
           <div className="hero-btns">
-            <button className="btn btn-green" onClick={() => setPage("shop")}>Shop Now →</button>
-            <button className="btn btn-outline" onClick={() => setPage("about")}>Our Story</button>
+            <button className="btn btn-acid" onClick={() => setPage("shop")}>Enter The Store →</button>
+            <button className="btn btn-outline" onClick={() => openProduct(liberty, "Black / Green")}>Shop Liberty Jersey</button>
+          </div>
+        </div>
+        <div className="hero-vert">DISCOVER WHAT MOVES THE CULTURE</div>
+      </section>
+
+      {/* SNUGWRLD MARQUEE TICKER */}
+      <div className="marquee-bar">
+        <div className="marquee-track">
+          <span>{tickerText}</span>
+          <span>{tickerText}</span>
+          <span>{tickerText}</span>
+        </div>
+      </div>
+
+      {/* SNUGWRLD WHITE WARDROBE GRID */}
+      <section className="wardrobe-band">
+        <div className="wardrobe-inner">
+          <div className="wardrobe-header">
+            <div>
+              <div className="wardrobe-eyebrow">Fresh From On To God · Drop 01</div>
+              <h2 className="wardrobe-title">General Wardrobe</h2>
+            </div>
+            <button className="wardrobe-link" onClick={() => setPage("shop")}>Shop All →</button>
+          </div>
+          <div className="wardrobe-grid">
+            {PRODUCTS.map(p => (
+              <SnugProductCard key={p.id} product={p} onOpen={openProduct} />
+            ))}
           </div>
         </div>
       </section>
 
-      {/* DELIVERY BANNER */}
-      <div style={{background:"var(--grey2)",padding:"0.6rem 0",textAlign:"center",borderBottom:"1px solid var(--grey3)"}}>
-        <span style={{fontFamily:"'Space Mono',monospace",fontSize:"0.55rem",letterSpacing:"0.4em",color:"var(--green-bright)"}}>
-          NATIONWIDE DELIVERY WITHIN 5–7 WORKING DAYS · SECURE BACHS CHECKOUT
-        </span>
-      </div>
-
-      {/* FEATURED */}
-      <div className="section">
-        <div className="section-eyebrow">Available Now</div>
-        <h2 className="section-title">Featured Pieces</h2>
-        <div className="section-divider" />
-        <div className="product-grid" style={{gridTemplateColumns:"repeat(4,1fr)"}}>
-          {featured.map(p => (
-            <ProductCard key={p.id} product={p} onClick={() => { setSelectedProduct(p); setPage("product"); }} />
+      {/* SNUGWRLD "SELECT A PIECE" HORIZONTAL CLOTHES RAIL */}
+      <section className="rail-band">
+        <div className="rail-scroll">
+          {railPieces.map((item, idx) => (
+            <div key={idx} className="rail-item" onClick={() => openProduct(item.product, item.color)}>
+              <img src={item.img} alt={item.title} />
+              <div className="rail-item-meta">
+                <div className="rail-item-title">{item.title}</div>
+                <div className="rail-item-sub">{fmt(item.product.price)}</div>
+              </div>
+            </div>
           ))}
         </div>
-        <div style={{textAlign:"center",marginTop:"2.5rem"}}>
-          <button className="btn btn-outline" onClick={() => setPage("shop")}>View All Products →</button>
+        <div className="rail-cta-wrap">
+          <div className="rail-label">SELECT A PIECE</div>
+          <button className="btn-pill-dark" onClick={() => setPage("shop")}>See All Products</button>
         </div>
-      </div>
+      </section>
 
-      {/* MANIFESTO BAND */}
-      <div style={{background:"var(--green)",padding:"3rem 2rem",textAlign:"center"}}>
-        <div style={{fontFamily:"'Space Mono',monospace",fontSize:"0.6rem",letterSpacing:"0.5em",color:"rgba(255,255,255,0.6)",marginBottom:"1rem"}}>OTG MANIFESTO</div>
-        <p style={{fontFamily:"'Cormorant Garamond',serif",fontStyle:"italic",fontSize:"clamp(1.3rem,3vw,2rem)",color:"var(--white)",maxWidth:"700px",margin:"0 auto",lineHeight:1.5}}>
-          "We don't follow trends. We build culture from Lagos to the world — On To God."
+      {/* STREETSOUK "THE SHOOT" LOOKBOOK (OTG OWN PIECES ONLY) */}
+      <section className="shoot-band">
+        <div className="wardrobe-header" style={{marginBottom:"2rem"}}>
+          <div>
+            <div className="section-eyebrow">Behind The Drop · Lagos</div>
+            <h2 className="section-title" style={{color:"var(--acid)",marginBottom:0}}>The Shoot</h2>
+          </div>
+          <button className="btn btn-outline" style={{fontSize:"0.58rem"}} onClick={() => setPage("instagram")}>Open @o.t.g_ttw ↗</button>
+        </div>
+
+        <div className="shoot-grid">
+          <div className="shoot-frame" style={{minHeight:"460px"}} onClick={() => openProduct(liberty, "Black / Green")}>
+            <img src="/hero-poster.jpg" alt="OTG Lagos Editorial Shoot" />
+            <div className="shoot-caption">
+              <div>
+                <div style={{fontFamily:"'Space Mono',monospace",fontSize:"0.55rem",color:"var(--acid)",letterSpacing:"0.22em"}}>LAGOS EDITORIAL · DROP 01</div>
+                <div style={{fontFamily:"'Syne',sans-serif",fontWeight:800,fontSize:"1.4rem",color:"var(--pure-white)"}}>OTG LIBERTY JERSEY</div>
+              </div>
+              <span className="btn btn-acid" style={{padding:"0.6rem 1.1rem",fontSize:"0.55rem"}}>Shop Now →</span>
+            </div>
+          </div>
+          <div className="shoot-stack">
+            <div className="shoot-frame" onClick={() => openProduct(liberty, "Pink / White")}>
+              <img src="/products-ready/otg-liberty-jersey-pink.jpg" alt="OTG Liberty Jersey Pink" />
+              <div className="shoot-caption">
+                <div>
+                  <div style={{fontFamily:"'Space Mono',monospace",fontSize:"0.52rem",color:"var(--acid)",letterSpacing:"0.2em"}}>6 COLOURWAYS · ₦33,528</div>
+                  <div style={{fontFamily:"'Syne',sans-serif",fontWeight:800,fontSize:"1.1rem",color:"var(--pure-white)"}}>LIBERTY JERSEY — PINK / WHITE</div>
+                </div>
+              </div>
+            </div>
+            <div className="shoot-frame" onClick={() => openProduct(nocturne, "Black")}>
+              <img src="/products-ready/otg-nocturne-black.jpg" alt="OTG Nocturne Black" />
+              <div className="shoot-caption">
+                <div>
+                  <div style={{fontFamily:"'Space Mono',monospace",fontSize:"0.52rem",color:"var(--acid)",letterSpacing:"0.2em"}}>BLACK & WHITE · ₦20,000</div>
+                  <div style={{fontFamily:"'Syne',sans-serif",fontWeight:800,fontSize:"1.1rem",color:"var(--pure-white)"}}>OTG NOCTURNE TEE</div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* MANIFESTO + CREATORS */}
+      <div style={{background:"var(--acid)",color:"var(--black)",padding:"3.2rem 2rem",textAlign:"center"}}>
+        <div style={{fontFamily:"'Space Mono',monospace",fontSize:"0.6rem",letterSpacing:"0.4em",fontWeight:700,marginBottom:"0.8rem"}}>OTG MANIFESTO · IT&apos;S US</div>
+        <p style={{fontFamily:"'Syne',sans-serif",fontWeight:800,fontSize:"clamp(1.3rem,3vw,2.2rem)",maxWidth:"820px",margin:"0 auto",lineHeight:1.25,textTransform:"uppercase"}}>
+          &ldquo;We don&apos;t follow trends. We build culture from Lagos to the world — On To God.&rdquo;
         </p>
       </div>
 
-      {/* REFERRAL CTA */}
       <div className="section" style={{textAlign:"center"}}>
         <div className="section-eyebrow">Creators Program</div>
         <h2 className="section-title">Earn With OTG</h2>
         <div className="section-divider" style={{margin:"0 auto 2rem"}} />
-        <p style={{color:"var(--text-muted)",fontSize:"1rem",maxWidth:"500px",margin:"0 auto 2rem",lineHeight:1.7}}>
-          Share your code. Your people get 5% off, you earn 7% commission on every order. No cap.
+        <p style={{color:"var(--text-muted)",fontSize:"1rem",maxWidth:"520px",margin:"0 auto 2rem",lineHeight:1.7}}>
+          Share your creator code. Your people get 5% off, you earn 7% commission on every verified order.
         </p>
-        <button className="btn btn-green" onClick={() => window.open("https://wa.me/2348136437912?text=Hi+OTG%2C+I+want+to+become+a+creator","_blank")}>
+        <button className="btn btn-acid" onClick={() => window.open("https://wa.me/2348136437912?text=Hi+OTG%2C+I+want+to+become+a+creator","_blank")}>
           Become a Creator →
         </button>
       </div>
@@ -994,95 +1151,83 @@ function HomePage({ setPage, setSelectedProduct }) {
   );
 }
 
-// ── SHOP PAGE ─────────────────────────────────────────────────────────────────
-function ShopPage({ setPage, setSelectedProduct }) {
+// ── SHOP PAGE (StreetSouk E-Store) ────────────────────────────────────────────
+function ShopPage({ setPage, openProduct }) {
   const [filter, setFilter] = useState("all");
   const [search, setSearch] = useState("");
   const cats = [
-    { key: "all", label: "All Products" },
-    { key: "tops", label: "Tops" },
+    { key: "all", label: "All Drops" },
+    { key: "jerseys", label: "Jerseys" },
     { key: "tees", label: "Tees" },
   ];
   const filtered = PRODUCTS
     .filter(p => filter === "all" || p.category === filter)
     .filter(p => p.name.toLowerCase().includes(search.toLowerCase()));
-  const available = filtered.filter(p => p.price > 0);
-  const comingSoon = filtered.filter(p => p.price === 0);
 
   return (
-    <div style={{paddingTop:"64px",minHeight:"100vh",background:"var(--black)"}}>
-      <div style={{padding:"2.5rem 2rem 1rem",borderBottom:"1px solid var(--grey3)",background:"var(--grey)"}}>
-        <div className="section-eyebrow">ontogod.xyz</div>
-        <h1 className="section-title">The Shop</h1>
-      </div>
-      <div style={{maxWidth:"1400px",margin:"0 auto",padding:"2rem"}}>
-        <div className="shop-layout">
-          {/* SIDEBAR */}
-          <aside className="shop-sidebar">
-            <div className="sidebar-heading">Search</div>
-            <input className="search-input" placeholder="Search products..." value={search} onChange={e => setSearch(e.target.value)} />
-            <div className="sidebar-heading">Categories</div>
-            {cats.map(c => (
-              <button key={c.key} className={`sidebar-filter ${filter===c.key?"active":""}`} onClick={() => setFilter(c.key)}>
-                {c.label}
-                <span style={{float:"right",fontSize:"0.7rem",color:"var(--text-muted)"}}>
-                  {c.key === "all" ? PRODUCTS.length : PRODUCTS.filter(p=>p.category===c.key).length}
-                </span>
-              </button>
-            ))}
-            <div style={{marginTop:"2rem",padding:"1rem",background:"rgba(26,107,58,0.08)",border:"1px solid rgba(26,107,58,0.2)"}}>
-              <div style={{fontFamily:"'Space Mono',monospace",fontSize:"0.58rem",color:"var(--green-bright)",letterSpacing:"0.2em",marginBottom:"0.5rem"}}>HAVE A CODE?</div>
-              <p style={{fontSize:"0.8rem",color:"var(--text-muted)",lineHeight:1.5}}>Enter your referral code at checkout for 5% off your order.</p>
-            </div>
-          </aside>
-
-          {/* PRODUCTS */}
-          <div>
-            {filtered.length === 0 ? (
-              <div className="empty-state">
-                <div className="empty-state-icon">🔍</div>
-                <p className="empty-state-text">No products found</p>
-              </div>
-            ) : (
-              <>
-                {available.length > 0 && (
-                  <>
-                    {comingSoon.length > 0 && (
-                      <div style={{fontFamily:"'Space Mono',monospace",fontSize:"0.58rem",letterSpacing:"0.3em",color:"var(--green-bright)",marginBottom:"1rem"}}>
-                        AVAILABLE NOW — {available.length} PIECES
-                      </div>
-                    )}
-                    <div className="product-grid" style={{marginBottom: comingSoon.length > 0 ? "3rem" : 0}}>
-                      {available.map(p => (
-                        <ProductCard key={p.id} product={p} onClick={() => { setSelectedProduct(p); setPage("product"); }} />
-                      ))}
-                    </div>
-                  </>
-                )}
-                {comingSoon.length > 0 && (
-                  <>
-                    <div style={{fontFamily:"'Space Mono',monospace",fontSize:"0.58rem",letterSpacing:"0.3em",color:"var(--gold)",marginBottom:"1rem",paddingTop:"1rem",borderTop:"1px solid var(--grey3)"}}>
-                      COMING SOON — {comingSoon.length} DROPS
-                    </div>
-                    <div className="product-grid">
-                      {comingSoon.map(p => <ProductCard key={p.id} product={p} onClick={() => {}} />)}
-                    </div>
-                  </>
-                )}
-              </>
-            )}
-          </div>
+    <div style={{minHeight:"100vh",background:"var(--black)"}}>
+      <div className="shop-hero">
+        <div style={{maxWidth:"1400px",margin:"0 auto"}}>
+          <div className="section-eyebrow">ON TO GOD · OFFICIAL E-STORE</div>
+          <h1 className="section-title" style={{color:"var(--acid)",marginBottom:"0.4rem"}}>OTG Wardrobe</h1>
+          <p style={{color:"var(--text-muted)",fontSize:"0.92rem"}}>Only OTG pieces. Limited 20 units per style · Lagos &amp; Nationwide Delivery.</p>
         </div>
+      </div>
+
+      <div className="shop-filter-bar">
+        <div className="shop-tabs">
+          {cats.map(c => (
+            <button key={c.key} className={`shop-tab ${filter===c.key?"active":""}`} onClick={() => setFilter(c.key)}>
+              {c.label} ({c.key === "all" ? PRODUCTS.length : PRODUCTS.filter(p=>p.category===c.key).length})
+            </button>
+          ))}
+        </div>
+        <input
+          className="shop-search-dark"
+          placeholder="SEARCH OTG..."
+          value={search}
+          onChange={e => setSearch(e.target.value)}
+        />
+      </div>
+
+      <div style={{maxWidth:"1400px",margin:"0 auto",padding:"2.5rem 2rem 5rem"}}>
+        {filtered.length === 0 ? (
+          <div className="empty-state">
+            <div className="empty-state-icon">🔍</div>
+            <p className="empty-state-text">No products found</p>
+          </div>
+        ) : (
+          <div className="dark-product-grid">
+            {filtered.map(p => (
+              <div key={p.id} className="dark-card" onClick={() => openProduct(p)}>
+                <div className="dark-card-img">
+                  <img src={p.image} alt={p.name} />
+                  {p.tag && <span className="snug-badge snug-badge-acid">{p.tag}</span>}
+                </div>
+                <div className="dark-card-info">
+                  <div className="dark-card-name">{p.name}</div>
+                  <div style={{display:"flex",justifyContent:"space-between",alignItems:"center",gap:"0.5rem"}}>
+                    <span className="dark-card-price">{fmt(p.price)}</span>
+                    <span style={{fontFamily:"'Space Mono',monospace",fontSize:"0.55rem",color:"var(--text-muted)"}}>
+                      {p.colors?.length} {p.colors?.length === 1 ? "COLOR" : "COLORS"}
+                    </span>
+                  </div>
+                </div>
+              </div>
+            ))}
+          </div>
+        )}
       </div>
     </div>
   );
 }
 
 // ── PRODUCT PAGE ──────────────────────────────────────────────────────────────
-function ProductPage({ product, addToCart, setPage, openSizeGuide, openSupport }) {
+function ProductPage({ product, initialColor, addToCart, setPage, openSizeGuide, openSupport }) {
+  const defaultColor = initialColor && product.colors?.includes(initialColor) ? initialColor : (product.colors?.[0] || "");
   const [activeImg, setActiveImg] = useState(0);
   const [size, setSize] = useState("");
-  const [color, setColor] = useState(product.colors?.[0] || "");
+  const [color, setColor] = useState(defaultColor);
   const [qty, setQty] = useState(1);
   const [stock, setStock] = useState(null);
   const [imgError, setImgError] = useState(false);
@@ -1094,7 +1239,14 @@ function ProductPage({ product, addToCart, setPage, openSizeGuide, openSupport }
   const activeSrc = product.colorImages?.[color] || imgs[activeImg] || product.image;
 
   useEffect(() => {
-    setActiveImg(0); setSize(""); setColor(product.colors?.[0] || ""); setQty(1); setImgError(false);
+    const startColor = initialColor && product.colors?.includes(initialColor) ? initialColor : (product.colors?.[0] || "");
+    const mapped = product.colorImages?.[startColor];
+    const startIdx = mapped ? Math.max(0, imgs.indexOf(mapped)) : 0;
+    setActiveImg(startIdx);
+    setSize("");
+    setColor(startColor);
+    setQty(1);
+    setImgError(false);
     fetchStock(product.id).then(s => setStock(s));
     const toPreload = [...new Set([product.image, ...(product.images || []), ...Object.values(product.colorImages || {})])];
     toPreload.forEach((src) => {
@@ -1103,7 +1255,7 @@ function ProductPage({ product, addToCart, setPage, openSizeGuide, openSupport }
         preloader.src = src;
       }
     });
-  }, [product.id]);
+  }, [product.id, initialColor]);
 
   useEffect(() => {
     setImgError(false);
@@ -1786,15 +1938,15 @@ function CreatorsPage({ setPage }) {
 function InstagramPage({ setPage }) {
   const posts = [
     { img: "/hero-poster.jpg", caption: "OTG Summer Drop · Lagos Editorial", tag: "@o.t.g_ttw" },
-    { img: "/products-ready/divine-graffiti-tanktop-black.jpg", caption: "OTG Divine Graffiti TankTop", tag: "₦22,000" },
-    { img: "/products-ready/never-luck-always-tee-blue.jpg", caption: "OTG Never Luck Always God Tee", tag: "₦25,000" },
-    { img: "/products-ready/otg-plain-tee-purple.jpg", caption: "OTG Plain Tee — 8 Colourways", tag: "₦15,000" },
+    { img: "/products-ready/otg-liberty-jersey-black-green.jpg", caption: "OTG Liberty Jersey — Black / Green", tag: "₦33,528" },
+    { img: "/products-ready/otg-liberty-jersey-pink.jpg", caption: "OTG Liberty Jersey — Pink / White", tag: "DROP 01" },
+    { img: "/products-ready/otg-liberty-jersey-purple.jpg", caption: "OTG Liberty Jersey — Purple / Orange", tag: "LIMITED · 20 PCS" },
     { img: "/products-ready/otg-nocturne-black.jpg", caption: "OTG Nocturne — Black & White", tag: "₦20,000" },
-    { img: "/products-ready/divine-graffiti-tanktop-sky-blue.jpg", caption: "OTG Divine Graffiti TankTop — Sky Blue", tag: "LIMITED · 20 PCS" },
+    { img: "/products-ready/otg-plain-tee-purple.jpg", caption: "OTG Plain Tee — 8 Colourways", tag: "₦15,000" },
   ];
 
   return (
-    <div style={{paddingTop:"64px",background:"var(--black)",minHeight:"100vh"}}>
+    <div style={{paddingTop:"86px",background:"var(--black)",minHeight:"100vh"}}>
       <div style={{background:"linear-gradient(135deg, var(--green-dim) 0%, var(--black) 100%)",padding:"4.5rem 2rem",borderBottom:"1px solid var(--grey3)"}}>
         <div style={{maxWidth:"1100px",margin:"0 auto",display:"flex",alignItems:"center",justifyContent:"space-between",gap:"2rem",flexWrap:"wrap"}}>
           <div style={{display:"flex",alignItems:"center",gap:"1.5rem",flexWrap:"wrap"}}>
@@ -1897,51 +2049,96 @@ function AboutPage() {
   );
 }
 
-// ── FOOTER ────────────────────────────────────────────────────────────────────
-function Footer({ setPage, onSizeGuide, onSupport }) {
+// ── FOOTER (StreetSouk × SnugWrld) ────────────────────────────────────────────
+function Footer({ setPage, onSizeGuide, onSupport, onNewsletter }) {
+  const [email, setEmail] = useState("");
+  const submitNewsletter = (e) => {
+    e.preventDefault();
+    if (!email.trim() || !email.includes("@")) return;
+    onNewsletter(email.trim());
+    setEmail("");
+  };
+
   return (
-    <footer className="footer">
-      <div className="footer-grid">
-        <div>
-          <div className="footer-brand">
-            <img src="/otg-logo-green.png" alt="OTG Logo" />
-            <div>OT<span>G</span></div>
+    <>
+      <div className="newsletter-band">
+        <div className="newsletter-inner">
+          <div>
+            <div className="section-eyebrow" style={{marginBottom:"0.4rem"}}>NEWSLETTER</div>
+            <div style={{fontFamily:"'Syne',sans-serif",fontWeight:800,fontSize:"clamp(1.4rem,3vw,2.2rem)",textTransform:"uppercase",marginBottom:"0.4rem"}}>
+              Stay In The OTG Loop.
+            </div>
+            <p style={{color:"var(--text-muted)",fontSize:"0.88rem"}}>Early access to 20-piece drops, Lagos pop-ups &amp; creator codes.</p>
           </div>
-          <div className="footer-tagline">Wear the Truth. On To God.</div>
-          <p style={{color:"var(--text-muted)",fontSize:"0.85rem",marginTop:"1rem",lineHeight:1.6}}>
-            Premium streetwear from Lagos, Nigeria.<br/>Est. 2025.
-          </p>
-        </div>
-        <div>
-          <div className="footer-col-title">Shop</div>
-          {["home","shop","instagram","about","creators"].map(p => (
-            <span key={p} className="footer-link" onClick={() => setPage(p)}>
-              {p === "creators" ? "Creators ✦" : p.charAt(0).toUpperCase()+p.slice(1)}
-            </span>
-          ))}
-        </div>
-        <div>
-          <div className="footer-col-title">Connect</div>
-          <a className="footer-link" href="https://instagram.com/o.t.g_ttw" target="_blank" rel="noopener noreferrer">Instagram</a>
-          <a className="footer-link" href="https://twitter.com/otg_ttw" target="_blank" rel="noopener noreferrer">Twitter / X</a>
-          <a className="footer-link" href="https://wa.me/2348136437912" target="_blank" rel="noopener noreferrer">WhatsApp</a>
-          <a className="footer-link" href="mailto:otgttw.001@gmail.com" target="_blank" rel="noopener noreferrer">Email</a>
-        </div>
-        <div>
-          <div className="footer-col-title">Support</div>
-          <span className="footer-link" onClick={() => onSupport("shipping")}>Shipping Info</span>
-          <span className="footer-link" onClick={() => onSupport("returns")}>Returns & Exchanges</span>
-          <span className="footer-link" onClick={() => onSupport("care")}>Garment Care</span>
-          <span className="footer-link" onClick={onSizeGuide}>Size Guide</span>
-          <span className="footer-link" onClick={() => onSupport("privacy")}>Privacy & Terms</span>
-          <span className="footer-link" onClick={() => window.open("https://wa.me/2348136437912","_blank")}>Contact Us</span>
+          <form className="newsletter-form" onSubmit={submitNewsletter}>
+            <input
+              className="newsletter-input"
+              type="email"
+              placeholder="EMAIL ADDRESS"
+              value={email}
+              onChange={e => setEmail(e.target.value)}
+            />
+            <button type="submit" className="btn btn-acid" style={{padding:"0.85rem 1.4rem"}}>Join In</button>
+          </form>
         </div>
       </div>
-      <div className="footer-bottom">
-        <span>© 2025–2026 OTG – On To God. All rights reserved.</span>
-        <span>Lagos, Nigeria 🇳🇬</span>
+
+      <div className="mega-wordmark">
+        <div className="mega-wordmark-text">
+          <img src="/otg-logo-green.png" alt="OTG" style={{height:"0.8em",width:"auto"}} />
+          <span>ON TO GOD</span>
+        </div>
       </div>
-    </footer>
+
+      <footer className="footer">
+        <div className="footer-grid">
+          <div>
+            <div className="footer-brand">
+              <img src="/otg-logo-green.png" alt="OTG Logo" />
+              <div>OT<span>G</span></div>
+            </div>
+            <div className="footer-tagline">Wear the Truth. On To God.</div>
+            <p style={{color:"var(--text-muted)",fontSize:"0.85rem",marginTop:"1rem",lineHeight:1.6}}>
+              Lagos, Nigeria 🇳🇬 · Nationwide &amp; Lagos Dispatch<br/>Est. 2025.
+            </p>
+          </div>
+          <div>
+            <div className="footer-col-title">Shop</div>
+            {["home","shop","instagram","about","creators"].map(p => (
+              <span key={p} className="footer-link" onClick={() => setPage(p)}>
+                {p === "creators" ? "Creators ✦" : p.charAt(0).toUpperCase()+p.slice(1)}
+              </span>
+            ))}
+          </div>
+          <div>
+            <div className="footer-col-title">Connect</div>
+            <a className="footer-link" href="https://instagram.com/o.t.g_ttw" target="_blank" rel="noopener noreferrer">Instagram</a>
+            <a className="footer-link" href="https://twitter.com/otg_ttw" target="_blank" rel="noopener noreferrer">Twitter / X</a>
+            <a className="footer-link" href="https://wa.me/2348136437912" target="_blank" rel="noopener noreferrer">WhatsApp</a>
+            <a className="footer-link" href="mailto:otgttw.001@gmail.com" target="_blank" rel="noopener noreferrer">Email</a>
+          </div>
+          <div>
+            <div className="footer-col-title">Support</div>
+            <span className="footer-link" onClick={() => onSupport("shipping")}>Shipping Info</span>
+            <span className="footer-link" onClick={() => onSupport("returns")}>Returns & Exchanges</span>
+            <span className="footer-link" onClick={() => onSupport("care")}>Garment Care</span>
+            <span className="footer-link" onClick={onSizeGuide}>Size Guide</span>
+            <span className="footer-link" onClick={() => onSupport("privacy")}>Privacy & Terms</span>
+            <span className="footer-link" onClick={() => window.open("https://wa.me/2348136437912","_blank")}>Contact Us</span>
+          </div>
+        </div>
+
+        <div className="footer-trust">
+          <span>SECURE CHECKOUT VIA BACHS</span>
+          <span>VISA · MASTERCARD · BANK TRANSFER · CASH ON DELIVERY · LAGOS EXPRESS</span>
+        </div>
+
+        <div className="footer-bottom">
+          <span>© 2025–2026 OTG – ON TO GOD. ALL RIGHTS RESERVED.</span>
+          <span>LAGOS, NIGERIA 🇳🇬</span>
+        </div>
+      </footer>
+    </>
   );
 }
 
@@ -1949,7 +2146,16 @@ function Footer({ setPage, onSizeGuide, onSupport }) {
 function App() {
   const [page, setPage] = useState("home");
   const [selectedProduct, setSelectedProduct] = useState(null);
-  const [cart, setCart] = useState([]);
+  const [selectedColor, setSelectedColor] = useState("");
+  const [cart, setCart] = useState(() => {
+    if (typeof window === "undefined") return [];
+    try {
+      const saved = localStorage.getItem("otg_cart");
+      return saved ? JSON.parse(saved) : [];
+    } catch {
+      return [];
+    }
+  });
   const [cartOpen, setCartOpen] = useState(false);
   const [mobileOpen, setMobileOpen] = useState(false);
   const [toast, setToast] = useState("");
@@ -1958,8 +2164,17 @@ function App() {
   const [sizeGuideCategory, setSizeGuideCategory] = useState("unisex");
   const [supportTab, setSupportTab] = useState(null);
 
+  useEffect(() => {
+    try { localStorage.setItem("otg_cart", JSON.stringify(cart)); } catch {}
+  }, [cart]);
+
   const showToast = (msg) => { setToast(msg); setTimeout(() => setToast(""), 2800); };
   const openSizeGuide = (cat) => { setSizeGuideCategory(cat); setSizeGuideOpen(true); };
+  const openProduct = (product, color = "") => {
+    setSelectedProduct(product);
+    setSelectedColor(color || "");
+    setPage("product");
+  };
 
   const addToCart = (item) => {
     setCart(prev => {
@@ -1995,21 +2210,21 @@ function App() {
     <>
       <style>{GLOBAL_CSS}</style>
 
-      <Nav page={page} setPage={(p) => { setPage(p); setMobileOpen(false); }} cartCount={cartCount} openCart={() => setCartOpen(true)} mobileOpen={mobileOpen} setMobileOpen={setMobileOpen} />
+      <Nav page={page} setPage={(p) => { setPage(p); setMobileOpen(false); }} cartCount={cartCount} openCart={() => setCartOpen(true)} mobileOpen={mobileOpen} setMobileOpen={setMobileOpen} onSupport={setSupportTab} />
 
       <CartDrawer cart={cart} open={cartOpen} onClose={() => setCartOpen(false)} removeFromCart={removeFromCart} setPage={setPage} />
 
       <main>
-        {page === "home" && <HomePage setPage={setPage} setSelectedProduct={setSelectedProduct} />}
-        {page === "shop" && <ShopPage setPage={setPage} setSelectedProduct={setSelectedProduct} />}
-        {page === "product" && selectedProduct && <ProductPage product={selectedProduct} addToCart={(item) => { addToCart(item); showToast(`${item.name} added to bag ✦`); }} setPage={setPage} openSizeGuide={openSizeGuide} openSupport={setSupportTab} />}
+        {page === "home" && <HomePage setPage={setPage} openProduct={openProduct} />}
+        {page === "shop" && <ShopPage setPage={setPage} openProduct={openProduct} />}
+        {page === "product" && selectedProduct && <ProductPage product={selectedProduct} initialColor={selectedColor} addToCart={addToCart} setPage={setPage} openSizeGuide={openSizeGuide} openSupport={setSupportTab} />}
         {page === "checkout" && <CheckoutPage cart={cart} clearCart={clearCart} setCart={setCart} setPage={setPage} setReturnOrder={setReturnOrder} />}
         {page === "instagram" && <InstagramPage setPage={setPage} />}
         {page === "creators" && <CreatorsPage setPage={setPage} />}
         {page === "about" && <AboutPage />}
       </main>
 
-      {showFooter && <Footer setPage={setPage} onSizeGuide={() => openSizeGuide("unisex")} onSupport={setSupportTab} />}
+      {showFooter && <Footer setPage={setPage} onSizeGuide={() => openSizeGuide("unisex")} onSupport={setSupportTab} onNewsletter={() => showToast("You're on the OTG drop list ✦")} />}
 
       <SizeGuideModal open={sizeGuideOpen} onClose={() => setSizeGuideOpen(false)} category={sizeGuideCategory} />
       <SupportModal tab={supportTab} setTab={setSupportTab} onClose={() => setSupportTab(null)} />
