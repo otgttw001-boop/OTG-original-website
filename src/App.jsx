@@ -440,6 +440,50 @@ const GLOBAL_CSS = `
   }
   .shoot-stack { display: grid; grid-template-rows: 1fr 1fr; gap: 1rem; }
 
+  /* ── CAMPAIGN FILM SECTIONS (9:16 Drop Films) ── */
+  .film-band-dark { background: #050505; color: var(--pure-white); padding: 4.8rem 2rem; border-top: 1px solid #1a1a1a; border-bottom: 1px solid #1a1a1a; }
+  .film-band-white { background: var(--pure-white); color: var(--black); padding: 4.8rem 2rem; border-top: 1px solid #e5e5e5; }
+  .film-inner { max-width: 1340px; margin: 0 auto; display: grid; grid-template-columns: minmax(280px, 410px) 1fr; gap: 3.2rem; align-items: center; }
+  .film-inner.reversed { grid-template-columns: 1fr minmax(280px, 410px); }
+  .film-stage {
+    position: relative; aspect-ratio: 9/16; width: 100%; max-width: 410px; margin: 0 auto;
+    overflow: hidden; background: #080808;
+  }
+  .film-band-dark .film-stage { border: 1px solid var(--acid); box-shadow: 0 24px 60px rgba(94,255,21,0.12); }
+  .film-band-white .film-stage { border: 2px solid var(--black); box-shadow: 0 24px 60px rgba(0,0,0,0.14); }
+  .film-video { width: 100%; height: 100%; object-fit: cover; display: block; cursor: pointer; }
+  .film-tag {
+    position: absolute; top: 0.9rem; left: 0.9rem; z-index: 3;
+    background: var(--acid); color: var(--black); border: 1px solid var(--black);
+    font-family: 'Space Mono', monospace; font-size: 0.54rem; font-weight: 700;
+    letter-spacing: 0.16em; padding: 0.3rem 0.6rem; text-transform: uppercase; pointer-events: none;
+  }
+  .film-audio-btn {
+    position: absolute; bottom: 0.9rem; right: 0.9rem; z-index: 3;
+    background: rgba(0,0,0,0.82); color: var(--acid); border: 1px solid var(--acid);
+    font-family: 'Space Mono', monospace; font-size: 0.55rem; font-weight: 700;
+    letter-spacing: 0.14em; padding: 0.45rem 0.85rem; text-transform: uppercase; cursor: pointer;
+    transition: all 0.2s;
+  }
+  .film-audio-btn:hover { background: var(--acid); color: var(--black); }
+  .film-spec-list { display: flex; gap: 0.7rem; flex-wrap: wrap; margin: 1.5rem 0 1.8rem; }
+  .film-spec-chip {
+    font-family: 'Space Mono', monospace; font-size: 0.58rem; letter-spacing: 0.12em;
+    padding: 0.42rem 0.8rem; text-transform: uppercase;
+  }
+  .film-band-dark .film-spec-chip { border: 1px solid #2a2a2a; color: var(--pure-white); background: #101010; }
+  .film-band-white .film-spec-chip { border: 1px solid var(--black); color: var(--black); background: #f4f4f2; }
+  .film-piece-row { display: flex; gap: 0.75rem; flex-wrap: wrap; margin-bottom: 2rem; }
+  .film-piece-card {
+    display: flex; align-items: center; gap: 0.75rem; padding: 0.55rem 0.85rem 0.55rem 0.55rem;
+    cursor: pointer; transition: all 0.2s;
+  }
+  .film-band-dark .film-piece-card { border: 1px solid #262626; background: #111; color: var(--pure-white); }
+  .film-band-dark .film-piece-card:hover { border-color: var(--acid); }
+  .film-band-white .film-piece-card { border: 1px solid #d8d8d8; background: #fafafa; color: var(--black); }
+  .film-band-white .film-piece-card:hover { border-color: var(--black); }
+  .film-piece-card img { width: 48px; height: 48px; object-fit: cover; display: block; background: #f5f5f5; }
+
   /* ── SHOP PAGE (StreetSouk /shop) ── */
   .shop-hero { padding: 7.5rem 2rem 2.5rem; background: var(--black); border-bottom: 1px solid var(--grey3); }
   .shop-filter-bar {
@@ -624,6 +668,8 @@ const GLOBAL_CSS = `
   @media (max-width: 1024px) {
     .wardrobe-grid, .dark-product-grid { grid-template-columns: repeat(2, 1fr); }
     .shoot-grid { grid-template-columns: 1fr; }
+    .film-inner, .film-inner.reversed { grid-template-columns: 1fr; gap: 2rem; }
+    .film-inner.reversed .film-stage { order: -1; }
     .footer-grid { grid-template-columns: 1fr 1fr; gap: 2rem; }
     .checkout-grid { grid-template-columns: 1fr; }
     .product-page { grid-template-columns: 1fr; }
@@ -995,6 +1041,142 @@ function SnugProductCard({ product, onOpen }) {
   );
 }
 
+// ── CAMPAIGN VIDEO SHOWCASE SECTION ─────────────────────────────────────────
+function CampaignFilmSection({ theme, reversed, tag, eyebrow, title, description, videoSrc, posterSrc, specs, pieces, primaryLabel, onPrimary, openProduct }) {
+  const videoRef = useRef(null);
+  const [muted, setMuted] = useState(true);
+
+  useEffect(() => {
+    const el = videoRef.current;
+    if (!el) return;
+    el.defaultMuted = true;
+    el.muted = true;
+    el.playsInline = true;
+    const tryPlay = () => {
+      const p = el.play();
+      if (p && typeof p.catch === "function") p.catch(() => {});
+    };
+    tryPlay();
+  }, [videoSrc]);
+
+  const toggleSound = () => {
+    const el = videoRef.current;
+    if (!el) return;
+    const nextMuted = !muted;
+    el.muted = nextMuted;
+    if (!nextMuted && el.paused) {
+      el.play().catch(() => {});
+    }
+    setMuted(nextMuted);
+  };
+
+  const togglePlay = () => {
+    const el = videoRef.current;
+    if (!el) return;
+    if (el.paused) el.play().catch(() => {});
+    else el.pause();
+  };
+
+  const isLight = theme === "white";
+  const videoNode = (
+    <div className="film-stage">
+      <video
+        ref={videoRef}
+        className="film-video"
+        src={videoSrc}
+        poster={posterSrc}
+        autoPlay
+        loop
+        muted={muted}
+        playsInline
+        preload="metadata"
+        onClick={togglePlay}
+      />
+      <span className="film-tag">{tag}</span>
+      <button type="button" className="film-audio-btn" onClick={toggleSound}>
+        {muted ? "Unmute Audio" : "Mute Audio"}
+      </button>
+    </div>
+  );
+
+  const copyNode = (
+    <div>
+      <div className={isLight ? "wardrobe-eyebrow" : "section-eyebrow"}>{eyebrow}</div>
+      <h2
+        className="section-title"
+        style={{ color: isLight ? "var(--black)" : "var(--acid)", marginBottom: "1rem" }}
+      >
+        {title}
+      </h2>
+      <p
+        style={{
+          color: isLight ? "#444" : "var(--text-muted)",
+          fontSize: "1rem",
+          lineHeight: 1.7,
+          maxWidth: "560px",
+        }}
+      >
+        {description}
+      </p>
+      <div className="film-spec-list">
+        {specs.map((s) => (
+          <span key={s} className="film-spec-chip">{s}</span>
+        ))}
+      </div>
+      <div className="film-piece-row">
+        {pieces.map((item, idx) => (
+          <div
+            key={idx}
+            className="film-piece-card"
+            onClick={() => openProduct(item.product, item.color)}
+          >
+            <img src={item.img} alt={item.label} />
+            <div>
+              <div style={{ fontFamily: "'Syne',sans-serif", fontWeight: 700, fontSize: "0.78rem", textTransform: "uppercase" }}>
+                {item.label}
+              </div>
+              <div style={{ fontFamily: "'Space Mono',monospace", fontSize: "0.62rem", color: isLight ? "#555" : "var(--acid)" }}>
+                {item.sub}
+              </div>
+            </div>
+          </div>
+        ))}
+      </div>
+      <div style={{ display: "flex", gap: "0.85rem", flexWrap: "wrap" }}>
+        <button className={isLight ? "btn-pill-dark" : "btn btn-acid"} onClick={onPrimary}>
+          {primaryLabel}
+        </button>
+        <button
+          type="button"
+          className={isLight ? "btn-pill-dark" : "btn btn-outline"}
+          style={isLight ? { background: "var(--acid)", borderColor: "var(--black)" } : {}}
+          onClick={toggleSound}
+        >
+          {muted ? "Play With Sound" : "Sound Playing"}
+        </button>
+      </div>
+    </div>
+  );
+
+  return (
+    <section className={isLight ? "film-band-white" : "film-band-dark"}>
+      <div className={`film-inner ${reversed ? "reversed" : ""}`}>
+        {reversed ? (
+          <>
+            {copyNode}
+            {videoNode}
+          </>
+        ) : (
+          <>
+            {videoNode}
+            {copyNode}
+          </>
+        )}
+      </div>
+    </section>
+  );
+}
+
 // ── HOME PAGE (StreetSouk × SnugWrld Rebuild — 100% OTG Pieces) ───────────────
 function HomePage({ setPage, openProduct }) {
   const videoWrapRef = useRef(null);
@@ -1133,6 +1315,27 @@ function HomePage({ setPage, openProduct }) {
         </div>
       </section>
 
+      {/* CAMPAIGN FILM 01: OTG LIBERTY JERSEY */}
+      <CampaignFilmSection
+        theme="dark"
+        reversed={false}
+        tag="FILM 01 · 18S"
+        eyebrow="CAMPAIGN FILM 01 // LIBERTY DROP"
+        title="OTG Liberty Jersey"
+        description="Heavyweight engineered mesh football jersey featuring the Statue of Liberty artwork, contrast piping, collar detail, and 001 OnToGod back print across 6 signature colourways."
+        videoSrc="/videos/liberty-promo.mp4"
+        posterSrc="/videos/liberty-poster.jpg"
+        specs={["NGN 33,528", "6 COLOURWAYS", "20 PIECES ONLY", "S · M · L · XL"]}
+        pieces={[
+          { product: liberty, color: "Black / Green", img: liberty.colorImages["Black / Green"], label: "Black / Green", sub: fmt(liberty.price) },
+          { product: liberty, color: "Pink / White", img: liberty.colorImages["Pink / White"], label: "Pink / White", sub: fmt(liberty.price) },
+          { product: liberty, color: "Purple / Orange", img: liberty.colorImages["Purple / Orange"], label: "Purple / Orange", sub: fmt(liberty.price) },
+        ]}
+        primaryLabel="Shop Liberty Jersey →"
+        onPrimary={() => openProduct(liberty, "Black / Green")}
+        openProduct={openProduct}
+      />
+
       {/* STREETSOUK "THE SHOOT" LOOKBOOK (OTG OWN PIECES ONLY) */}
       <section className="shoot-band">
         <div className="wardrobe-header" style={{marginBottom:"2rem"}}>
@@ -1176,6 +1379,26 @@ function HomePage({ setPage, openProduct }) {
           </div>
         </div>
       </section>
+
+      {/* CAMPAIGN FILM 02: PARCEL UNBOXING — NOCTURNE & PLAIN TEE */}
+      <CampaignFilmSection
+        theme="white"
+        reversed={true}
+        tag="FILM 02 · UNBOXING"
+        eyebrow="CAMPAIGN FILM 02 // PARCEL DISPATCH"
+        title="Hey!!! I Just Arrived"
+        description="From the luxury OTG carrier bag and sealed dispatch pouch to the heavyweight 280gsm OTG Nocturne (₦20,000) and OTG Plain Tee (₦15,000) built for Lagos to the world."
+        videoSrc="/videos/unboxing-promo.mp4"
+        posterSrc="/videos/unboxing-poster.jpg"
+        specs={["NOCTURNE NGN 20,000", "PLAIN TEE NGN 15,000", "8 COLOURWAYS", "OTG PACKAGING"]}
+        pieces={[
+          { product: nocturne, color: "Black", img: nocturne.colorImages["Black"], label: "OTG Nocturne", sub: fmt(nocturne.price) },
+          { product: plainTee, color: "Purple", img: plainTee.colorImages["Purple"], label: "OTG Plain Tee", sub: fmt(plainTee.price) },
+        ]}
+        primaryLabel="Explore Full Wardrobe →"
+        onPrimary={() => setPage("shop")}
+        openProduct={openProduct}
+      />
 
       {/* MANIFESTO + CREATORS */}
       <div style={{background:"var(--acid)",color:"var(--black)",padding:"3.2rem 2rem",textAlign:"center"}}>
