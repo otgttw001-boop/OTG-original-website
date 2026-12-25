@@ -1140,7 +1140,7 @@ function HomePage({ setPage, openProduct }) {
             <div className="section-eyebrow">Behind The Drop · Lagos</div>
             <h2 className="section-title" style={{color:"var(--acid)",marginBottom:0}}>The Shoot</h2>
           </div>
-          <button className="btn btn-outline" style={{fontSize:"0.58rem"}} onClick={() => setPage("instagram")}>Open @o.t.g_ttw ↗</button>
+          <button className="btn btn-outline" style={{fontSize:"0.58rem"}} onClick={() => setPage("instagram")}>Open @ontogod.xyz ↗</button>
         </div>
 
         <div className="shoot-grid">
@@ -2027,7 +2027,7 @@ function CreatorsPage({ setPage }) {
 // ── INSTAGRAM / SOCIAL PAGE ─────────────────────────────────────────────────
 function InstagramPage({ setPage }) {
   const posts = [
-    { img: "/hero-poster.jpg", caption: "OTG Summer Drop · Lagos Editorial", tag: "@o.t.g_ttw" },
+    { img: "/hero-poster.jpg", caption: "OTG Summer Drop · Lagos Editorial", tag: "@ontogod.xyz" },
     { img: "/products-ready/otg-liberty-jersey-black-green.jpg", caption: "OTG Liberty Jersey — Black / Green", tag: "₦33,528" },
     { img: "/products-ready/otg-liberty-jersey-pink.jpg", caption: "OTG Liberty Jersey — Pink / White", tag: "DROP 01" },
     { img: "/products-ready/otg-liberty-jersey-purple.jpg", caption: "OTG Liberty Jersey — Purple / Orange", tag: "LIMITED · 20 PCS" },
@@ -2045,12 +2045,12 @@ function InstagramPage({ setPage }) {
             </div>
             <div>
               <div style={{fontFamily:"'Space Mono',monospace",fontSize:"0.58rem",letterSpacing:"0.35em",color:"var(--green-bright)",marginBottom:"0.4rem"}}>OFFICIAL INSTAGRAM</div>
-              <h1 style={{fontFamily:"'Boogaloo',cursive",fontSize:"clamp(2.2rem,5vw,3.4rem)",lineHeight:1,marginBottom:"0.4rem"}}>@o.t.g_ttw</h1>
+              <h1 style={{fontFamily:"'Boogaloo',cursive",fontSize:"clamp(2.2rem,5vw,3.4rem)",lineHeight:1,marginBottom:"0.4rem"}}>@ontogod.xyz</h1>
               <p style={{color:"var(--text-muted)",fontSize:"0.95rem"}}>Wear the Truth. Live the Culture. · Lagos, Nigeria 🇳🇬</p>
             </div>
           </div>
           <div style={{display:"flex",gap:"0.8rem",flexWrap:"wrap"}}>
-            <a className="btn btn-green" href="https://instagram.com/o.t.g_ttw" target="_blank" rel="noopener noreferrer">
+            <a className="btn btn-green" href="https://instagram.com/ontogod.xyz" target="_blank" rel="noopener noreferrer">
               Follow on Instagram →
             </a>
             <button className="btn btn-outline" onClick={() => setPage("shop")}>
@@ -2066,8 +2066,8 @@ function InstagramPage({ setPage }) {
             <div className="section-eyebrow">Lookbook & Feed</div>
             <h2 className="section-title" style={{marginBottom:0}}>On The Gram</h2>
           </div>
-          <a className="btn btn-outline" style={{fontSize:"0.58rem"}} href="https://instagram.com/o.t.g_ttw" target="_blank" rel="noopener noreferrer">
-            Open @o.t.g_ttw ↗
+          <a className="btn btn-outline" style={{fontSize:"0.58rem"}} href="https://instagram.com/ontogod.xyz" target="_blank" rel="noopener noreferrer">
+            Open @ontogod.xyz ↗
           </a>
         </div>
 
@@ -2076,7 +2076,7 @@ function InstagramPage({ setPage }) {
             <a
               key={idx}
               className="ig-card"
-              href="https://instagram.com/o.t.g_ttw"
+              href="https://instagram.com/ontogod.xyz"
               target="_blank"
               rel="noopener noreferrer"
               style={{textDecoration:"none",color:"var(--white)"}}
@@ -2094,11 +2094,11 @@ function InstagramPage({ setPage }) {
         <div style={{marginTop:"3rem",padding:"2rem",background:"var(--grey)",border:"1px solid var(--grey3)",display:"flex",justifyContent:"space-between",alignItems:"center",flexWrap:"wrap",gap:"1.5rem"}}>
           <div>
             <div style={{fontFamily:"'Space Mono',monospace",fontSize:"0.58rem",letterSpacing:"0.25em",color:"var(--green-bright)",marginBottom:"0.4rem"}}>TAG US IN YOUR FIT</div>
-            <p style={{color:"var(--text-muted)",fontSize:"0.9rem"}}>Tag <strong style={{color:"var(--white)"}}>@o.t.g_ttw</strong> on Instagram to get featured on our page.</p>
+            <p style={{color:"var(--text-muted)",fontSize:"0.9rem"}}>Tag <strong style={{color:"var(--white)"}}>@ontogod.xyz</strong> on Instagram to get featured on our page.</p>
           </div>
           <div style={{display:"flex",gap:"0.8rem",flexWrap:"wrap"}}>
-            <a className="btn btn-green" href="https://instagram.com/o.t.g_ttw" target="_blank" rel="noopener noreferrer">Instagram</a>
-            <a className="btn btn-outline" href="https://twitter.com/otg_ttw" target="_blank" rel="noopener noreferrer">Twitter / X</a>
+            <a className="btn btn-green" href="https://instagram.com/ontogod.xyz" target="_blank" rel="noopener noreferrer">Instagram</a>
+            <a className="btn btn-outline" href="https://twitter.com/ontogod.xyz" target="_blank" rel="noopener noreferrer">Twitter / X</a>
             <a className="btn btn-outline" href="https://wa.me/2348136437912" target="_blank" rel="noopener noreferrer">WhatsApp</a>
           </div>
         </div>
@@ -2131,7 +2131,7 @@ function AboutPage() {
           ))}
         </div>
         <div style={{marginTop:"3rem",display:"flex",gap:"1rem",flexWrap:"wrap"}}>
-          <a className="btn btn-green" href="https://instagram.com/o.t.g_ttw" target="_blank" rel="noopener noreferrer">Instagram →</a>
+          <a className="btn btn-green" href="https://instagram.com/ontogod.xyz" target="_blank" rel="noopener noreferrer">Instagram →</a>
           <a className="btn btn-outline" href="https://wa.me/2348136437912" target="_blank" rel="noopener noreferrer">WhatsApp Us</a>
         </div>
       </div>
@@ -2202,8 +2202,8 @@ function Footer({ setPage, onSizeGuide, onSupport, onNewsletter }) {
           </div>
           <div>
             <div className="footer-col-title">Connect</div>
-            <a className="footer-link" href="https://instagram.com/o.t.g_ttw" target="_blank" rel="noopener noreferrer">Instagram</a>
-            <a className="footer-link" href="https://twitter.com/otg_ttw" target="_blank" rel="noopener noreferrer">Twitter / X</a>
+            <a className="footer-link" href="https://instagram.com/ontogod.xyz" target="_blank" rel="noopener noreferrer">Instagram</a>
+            <a className="footer-link" href="https://twitter.com/ontogod.xyz" target="_blank" rel="noopener noreferrer">Twitter / X</a>
             <a className="footer-link" href="https://wa.me/2348136437912" target="_blank" rel="noopener noreferrer">WhatsApp</a>
             <a className="footer-link" href="mailto:otgttw.001@gmail.com" target="_blank" rel="noopener noreferrer">Email</a>
           </div>
