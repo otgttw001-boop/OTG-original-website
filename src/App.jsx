@@ -1128,7 +1128,7 @@ function Nav({ page, setPage, cartCount, openCart, mobileOpen, setMobileOpen, on
     <>
       <header className="site-header">
         <div className="utility-bar">
-          <span className="utility-bar-hide">NATIONWIDE DELIVERY 5–7 WORKING DAYS · SECURE BACHS CHECKOUT</span>
+          <span className="utility-bar-hide">MEMBERS ONLY TILL JAN 23 · NATIONWIDE DELIVERY · SECURE BACHS CHECKOUT</span>
           <div style={{ display: "flex", alignItems: "center", gap: "1.2rem" }}>
             <span className="utility-loc" onClick={() => onSupport("track")}>
               TRACK ORDER
@@ -1493,7 +1493,7 @@ function HomePage({ setPage, openProduct, stockMap }) {
         />
         <div className="hero-overlay" />
         <div className="hero-content fade-up">
-          <div className="hero-eyebrow">CULTURE / COMMERCE / COMMUNITY · LAGOS, NG</div>
+          <div className="hero-eyebrow" style={{ color: "var(--acid)", fontWeight: 700 }}>MEMBERS ONLY TILL JAN 23 · LAGOS, NG</div>
           <h1 className="hero-title">ON TO<br/>GOD</h1>
           <p className="hero-sub">
             Lagos luxury streetwear built on purpose. Limited 23-piece drops featuring the new Liberty Jersey, Nocturne, and OTG Essentials.
@@ -2988,6 +2988,23 @@ function PasswordGate({ onUnlock }) {
     <div className="gate-screen">
       <div className="gate-box fade-up">
         <img src="/otg-logo-green.png" alt="OTG" className="gate-logo" />
+        <div
+          style={{
+            display: "block",
+            width: "fit-content",
+            background: "var(--acid)",
+            color: "var(--black)",
+            fontFamily: "'Space Mono', monospace",
+            fontSize: "0.58rem",
+            fontWeight: 700,
+            letterSpacing: "0.22em",
+            padding: "0.38rem 0.85rem",
+            textTransform: "uppercase",
+            margin: "0 auto 0.85rem",
+          }}
+        >
+          MEMBERS ONLY TILL JAN 23
+        </div>
         <div className="gate-eyebrow">PRIVATE DROP ACCESS · LAGOS, NG</div>
         <h1 className="gate-title">ON TO GOD</h1>
         <p className="gate-sub">
