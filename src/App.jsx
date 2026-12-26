@@ -9,6 +9,8 @@ import {
   applyReferralReward,
   validateReferralCode,
   fetchStock,
+  subscribeToNewsletter,
+  trackOrder,
 } from '../lib/orders.js';
 
 // ── CONFIG ────────────────────────────────────────────────────────────────────
@@ -174,6 +176,44 @@ export const PRODUCTS = [
 const DEFAULT_SIZE_STOCK = 5; // 5 per size × 4 sizes = 20 pieces per product
 const DEFAULT_STOCK = {};
 PRODUCTS.forEach(p => { DEFAULT_STOCK[p.id] = {}; (p.sizes || ["S","M","L","XL"]).forEach(s => { DEFAULT_STOCK[p.id][s] = DEFAULT_SIZE_STOCK; }); });
+
+// ── LOOKBOOK MANIFEST (Swap image paths here as new Lagos on-body photos are shot) ──
+const LOOKBOOK_SHOOT = [
+  {
+    slot: "hero-editorial",
+    productId: "otg-liberty-jersey",
+    color: "Black / Green",
+    image: "/hero-poster.jpg",
+    eyebrow: "LAGOS EDITORIAL · DROP 01",
+    title: "OTG LIBERTY JERSEY",
+    cta: "Shop Now →",
+    featured: true,
+  },
+  {
+    slot: "liberty-pink",
+    productId: "otg-liberty-jersey",
+    color: "Pink / White",
+    image: "/products-ready/otg-liberty-jersey-pink-front.jpg",
+    eyebrow: "6 COLOURWAYS · ₦33,528",
+    title: "LIBERTY JERSEY — PINK / WHITE",
+  },
+  {
+    slot: "nocturne-black",
+    productId: "otg-nocturne",
+    color: "Black",
+    image: "/products-ready/otg-nocturne-black-back.jpg",
+    eyebrow: "BLACK & WHITE · ₦20,000",
+    title: "OTG NOCTURNE TEE",
+  },
+  {
+    slot: "plain-tee-purple",
+    productId: "otg-plain-tee",
+    color: "Purple",
+    image: "/products-ready/otg-plain-tee-purple-front.jpg",
+    eyebrow: "8 COLOURWAYS · ₦15,000",
+    title: "OTG PLAIN TEE",
+  },
+];
 
 // ── DELIVERY ZONES ────────────────────────────────────────────────────────────
 const DELIVERY_ZONES = [
@@ -699,15 +739,65 @@ const GLOBAL_CSS = `
   .fade-up { animation: fadeUp 0.5s ease forwards; }
 `;
 
-// ── SUPPORT / POLICY MODAL ──────────────────────────────────────────────────
+// ── SUPPORT / TRACKING / POLICY MODAL ───────────────────────────────────────
 function SupportModal({ tab, setTab, onClose }) {
+  const [trackRef, setTrackRef] = useState("");
+  const [trackEmail, setTrackEmail] = useState("");
+  const [tracking, setTracking] = useState(false);
+  const [trackResult, setTrackResult] = useState(null);
+  const [trackErr, setTrackErr] = useState("");
+
+  useEffect(() => {
+    if (tab !== "track") return;
+    try {
+      const saved = JSON.parse(localStorage.getItem("otg_last_order") || "null");
+      if (saved) {
+        if (saved.ref && !trackRef) setTrackRef(saved.ref);
+        if (saved.email && !trackEmail) setTrackEmail(saved.email);
+      }
+    } catch {}
+  }, [tab]);
+
   if (!tab) return null;
   const tabs = [
+    { key: "track", label: "Track Order" },
     { key: "shipping", label: "Shipping" },
     { key: "returns", label: "Returns" },
     { key: "care", label: "Care" },
     { key: "privacy", label: "Privacy & Terms" },
   ];
+
+  const handleTrackLookup = async (e) => {
+    e.preventDefault();
+    setTracking(true);
+    setTrackErr("");
+    setTrackResult(null);
+    try {
+      let data = null;
+      try {
+        const res = await fetch("/api/track-order", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ orderRef: trackRef.trim(), email: trackEmail.trim() }),
+        });
+        data = await res.json();
+      } catch {
+        data = await trackOrder(trackRef.trim(), trackEmail.trim());
+      }
+      if (data?.ok && data.order) setTrackResult(data.order);
+      else setTrackErr(data?.error || "Could not find an order matching those details.");
+    } finally {
+      setTracking(false);
+    }
+  };
+
+  const getStageIndex = (status) => {
+    const s = String(status || "").toLowerCase();
+    if (s.includes("deliver")) return 3;
+    if (s.includes("ship") || s.includes("dispatch") || s.includes("transit")) return 2;
+    if (s.includes("pack") || s.includes("process")) return 1;
+    return 0;
+  };
 
   return (
     <div className="modal-overlay" onClick={onClose}>
@@ -718,6 +808,7 @@ function SupportModal({ tab, setTab, onClose }) {
       >
         <div className="modal-header">
           <span className="modal-title">
+            {tab === "track" && "Track Your Order"}
             {tab === "shipping" && "Shipping & Delivery"}
             {tab === "returns" && "Returns & Exchanges"}
             {tab === "care" && "Garment Care"}
@@ -738,6 +829,90 @@ function SupportModal({ tab, setTab, onClose }) {
             </button>
           ))}
         </div>
+
+        {tab === "track" && (
+          <div style={{ fontSize: "0.88rem", color: "var(--text-muted)", lineHeight: 1.6 }}>
+            <p style={{ marginBottom: "1.1rem" }}>
+              Enter the email address used at checkout (and optional Order Reference) to check your real-time OTG dispatch status.
+            </p>
+            <form onSubmit={handleTrackLookup} style={{ display: "grid", gap: "0.85rem", marginBottom: "1.2rem" }}>
+              <div className="form-group" style={{ marginBottom: 0 }}>
+                <label className="form-label">Checkout Email *</label>
+                <input
+                  className="form-input"
+                  type="email"
+                  required
+                  placeholder="you@example.com"
+                  value={trackEmail}
+                  onChange={e => setTrackEmail(e.target.value)}
+                />
+              </div>
+              <div className="form-group" style={{ marginBottom: 0 }}>
+                <label className="form-label">Order Reference (Optional)</label>
+                <input
+                  className="form-input"
+                  placeholder="e.g. OTG-COD-17... or leave blank for latest"
+                  value={trackRef}
+                  onChange={e => setTrackRef(e.target.value)}
+                />
+              </div>
+              <button className="btn btn-acid" style={{ width: "100%", justifyContent: "center" }} disabled={tracking}>
+                {tracking ? "Checking Order..." : "Check Order Status →"}
+              </button>
+            </form>
+
+            {trackErr && (
+              <div style={{ padding: "0.9rem", border: "1px solid var(--crimson)", background: "rgba(247,0,0,0.08)", color: "#ff7878", fontFamily: "'Space Mono',monospace", fontSize: "0.68rem", marginBottom: "1rem" }}>
+                {trackErr}
+              </div>
+            )}
+
+            {trackResult && (() => {
+              const stageIdx = getStageIndex(trackResult.status);
+              const stages = ["Confirmed", "Packing", "Out For Delivery", "Delivered"];
+              return (
+                <div style={{ padding: "1.1rem", border: "1px solid var(--acid)", background: "#0e0f0e" }}>
+                  <div style={{ display: "flex", justifyContent: "space-between", flexWrap: "wrap", gap: "0.5rem", marginBottom: "0.9rem" }}>
+                    <span style={{ fontFamily: "'Space Mono',monospace", fontSize: "0.62rem", color: "var(--acid)" }}>
+                      REF: {trackResult.payment_ref}
+                    </span>
+                    <span style={{ fontFamily: "'Space Mono',monospace", fontSize: "0.62rem", color: "var(--pure-white)", textTransform: "uppercase" }}>
+                      STATUS: {String(trackResult.status).replace(/_/g, " ")}
+                    </span>
+                  </div>
+                  <div style={{ display: "grid", gridTemplateColumns: "repeat(4, 1fr)", gap: "0.35rem", marginBottom: "1rem" }}>
+                    {stages.map((st, idx) => (
+                      <div
+                        key={st}
+                        style={{
+                          padding: "0.45rem 0.3rem",
+                          textAlign: "center",
+                          fontFamily: "'Space Mono',monospace",
+                          fontSize: "0.5rem",
+                          letterSpacing: "0.06em",
+                          borderTop: `3px solid ${idx <= stageIdx ? "var(--acid)" : "#2c2c2c"}`,
+                          color: idx <= stageIdx ? "var(--acid)" : "var(--text-muted)",
+                          background: idx <= stageIdx ? "rgba(94,255,21,0.07)" : "transparent",
+                        }}
+                      >
+                        {st}
+                      </div>
+                    ))}
+                  </div>
+                  {trackResult.items_text && (
+                    <div style={{ color: "var(--pure-white)", marginBottom: "0.4rem", fontSize: "0.84rem" }}>
+                      <strong>Items:</strong> {trackResult.items_text}
+                    </div>
+                  )}
+                  <div style={{ display: "flex", justifyContent: "space-between", flexWrap: "wrap", gap: "0.6rem", fontFamily: "'Space Mono',monospace", fontSize: "0.66rem", color: "var(--text-muted)" }}>
+                    <span>Total: {fmt(trackResult.total)}</span>
+                    {trackResult.delivery_zone && <span>{trackResult.delivery_zone}</span>}
+                  </div>
+                </div>
+              );
+            })()}
+          </div>
+        )}
 
         {tab === "shipping" && (
           <div style={{ fontSize: "0.86rem", color: "var(--text-muted)", lineHeight: 1.7 }}>
@@ -899,9 +1074,14 @@ function Nav({ page, setPage, cartCount, openCart, mobileOpen, setMobileOpen, on
       <header className="site-header">
         <div className="utility-bar">
           <span className="utility-bar-hide">NATIONWIDE DELIVERY 5–7 WORKING DAYS · SECURE BACHS CHECKOUT</span>
-          <span className="utility-loc" onClick={() => onSupport("shipping")}>
-            📍 SHOPPING FROM LAGOS, NG ⌄
-          </span>
+          <div style={{ display: "flex", alignItems: "center", gap: "1.2rem" }}>
+            <span className="utility-loc" onClick={() => onSupport("track")}>
+              TRACK ORDER
+            </span>
+            <span className="utility-loc" onClick={() => onSupport("shipping")}>
+              📍 SHOPPING FROM LAGOS, NG ⌄
+            </span>
+          </div>
         </div>
         <nav className="nav">
           <div className="nav-links">
@@ -1347,35 +1527,36 @@ function HomePage({ setPage, openProduct }) {
         </div>
 
         <div className="shoot-grid">
-          <div className="shoot-frame" style={{minHeight:"460px"}} onClick={() => openProduct(liberty, "Black / Green")}>
-            <img src="/hero-poster.jpg" alt="OTG Lagos Editorial Shoot" />
-            <div className="shoot-caption">
-              <div>
-                <div style={{fontFamily:"'Space Mono',monospace",fontSize:"0.55rem",color:"var(--acid)",letterSpacing:"0.22em"}}>LAGOS EDITORIAL · DROP 01</div>
-                <div style={{fontFamily:"'Syne',sans-serif",fontWeight:800,fontSize:"1.4rem",color:"var(--pure-white)"}}>OTG LIBERTY JERSEY</div>
-              </div>
-              <span className="btn btn-acid" style={{padding:"0.6rem 1.1rem",fontSize:"0.55rem"}}>Shop Now →</span>
-            </div>
-          </div>
-          <div className="shoot-stack">
-            <div className="shoot-frame" onClick={() => openProduct(liberty, "Pink / White")}>
-              <img src="/products-ready/otg-liberty-jersey-pink.jpg" alt="OTG Liberty Jersey Pink" />
-              <div className="shoot-caption">
-                <div>
-                  <div style={{fontFamily:"'Space Mono',monospace",fontSize:"0.52rem",color:"var(--acid)",letterSpacing:"0.2em"}}>6 COLOURWAYS · ₦33,528</div>
-                  <div style={{fontFamily:"'Syne',sans-serif",fontWeight:800,fontSize:"1.1rem",color:"var(--pure-white)"}}>LIBERTY JERSEY — PINK / WHITE</div>
+          {LOOKBOOK_SHOOT.slice(0, 1).map((shot) => {
+            const targetProd = PRODUCTS.find(p => p.id === shot.productId) || liberty;
+            return (
+              <div key={shot.slot} className="shoot-frame" style={{minHeight:"520px"}} onClick={() => openProduct(targetProd, shot.color)}>
+                <img src={shot.image} alt={shot.title} />
+                <div className="shoot-caption">
+                  <div>
+                    <div style={{fontFamily:"'Space Mono',monospace",fontSize:"0.55rem",color:"var(--acid)",letterSpacing:"0.22em"}}>{shot.eyebrow}</div>
+                    <div style={{fontFamily:"'Syne',sans-serif",fontWeight:800,fontSize:"1.4rem",color:"var(--pure-white)"}}>{shot.title}</div>
+                  </div>
+                  <span className="btn btn-acid" style={{padding:"0.6rem 1.1rem",fontSize:"0.55rem"}}>{shot.cta || "Shop Now →"}</span>
                 </div>
               </div>
-            </div>
-            <div className="shoot-frame" onClick={() => openProduct(nocturne, "Black")}>
-              <img src="/products-ready/otg-nocturne-black.jpg" alt="OTG Nocturne Black" />
-              <div className="shoot-caption">
-                <div>
-                  <div style={{fontFamily:"'Space Mono',monospace",fontSize:"0.52rem",color:"var(--acid)",letterSpacing:"0.2em"}}>BLACK & WHITE · ₦20,000</div>
-                  <div style={{fontFamily:"'Syne',sans-serif",fontWeight:800,fontSize:"1.1rem",color:"var(--pure-white)"}}>OTG NOCTURNE TEE</div>
+            );
+          })}
+          <div className="shoot-stack" style={{ gridTemplateRows: "repeat(3, 1fr)" }}>
+            {LOOKBOOK_SHOOT.slice(1).map((shot) => {
+              const targetProd = PRODUCTS.find(p => p.id === shot.productId) || liberty;
+              return (
+                <div key={shot.slot} className="shoot-frame" onClick={() => openProduct(targetProd, shot.color)}>
+                  <img src={shot.image} alt={shot.title} />
+                  <div className="shoot-caption">
+                    <div>
+                      <div style={{fontFamily:"'Space Mono',monospace",fontSize:"0.52rem",color:"var(--acid)",letterSpacing:"0.2em"}}>{shot.eyebrow}</div>
+                      <div style={{fontFamily:"'Syne',sans-serif",fontWeight:800,fontSize:"1.05rem",color:"var(--pure-white)"}}>{shot.title}</div>
+                    </div>
+                  </div>
                 </div>
-              </div>
-            </div>
+              );
+            })}
           </div>
         </div>
       </section>
@@ -1734,6 +1915,7 @@ function CheckoutPage({ cart, clearCart, setCart, setPage, setReturnOrder }) {
   const [checkingRef, setCheckingRef] = useState(false);
   const [note, setNote] = useState("");
   const [isProcessing, setIsProcessing] = useState(false);
+  const [confirmedRef, setConfirmedRef] = useState("");
 
   const f = (field) => (e) => setForm({ ...form, [field]: e.target.value });
 
@@ -1873,6 +2055,10 @@ function CheckoutPage({ cart, clearCart, setCart, setPage, setReturnOrder }) {
       if (referralCode && referralStatus === "valid") {
         await applyReferralReward(referralCode, finalTotal, form.email, ref);
       }
+      try {
+        localStorage.setItem("otg_last_order", JSON.stringify({ ref, email: form.email }));
+      } catch {}
+      setConfirmedRef(ref);
       setCart([]);
       setStep(3);
     } finally {
@@ -1886,6 +2072,11 @@ function CheckoutPage({ cart, clearCart, setCart, setPage, setReturnOrder }) {
         <div style={{ maxWidth: "500px", width: "100%", padding: "2.5rem", background: "var(--grey)", border: "1px solid var(--grey3)", borderRadius: "8px" }}>
           <div style={{ fontSize: "3rem", marginBottom: "1rem" }}>🎉</div>
           <h2 style={{ fontSize: "1.8rem", marginBottom: "0.5rem", color: "var(--white)" }}>Order Placed Successfully!</h2>
+          {confirmedRef && (
+            <div style={{ fontFamily: "'Space Mono',monospace", fontSize: "0.7rem", color: "var(--acid)", marginBottom: "0.8rem" }}>
+              REF: {confirmedRef}
+            </div>
+          )}
           <p style={{ color: "var(--text-muted)", marginBottom: "1.5rem", fontSize: "0.9rem" }}>
             Thank you, <strong>{form.firstName}</strong>. We've received your order and will begin processing it shortly for delivery to <strong>{form.lga}</strong>.
           </p>
@@ -2251,11 +2442,11 @@ function CreatorsPage({ setPage }) {
 function InstagramPage({ setPage }) {
   const posts = [
     { img: "/hero-poster.jpg", caption: "OTG Summer Drop · Lagos Editorial", tag: "@ontogod.xyz" },
-    { img: "/products-ready/otg-liberty-jersey-black-green.jpg", caption: "OTG Liberty Jersey — Black / Green", tag: "₦33,528" },
-    { img: "/products-ready/otg-liberty-jersey-pink.jpg", caption: "OTG Liberty Jersey — Pink / White", tag: "DROP 01" },
-    { img: "/products-ready/otg-liberty-jersey-purple.jpg", caption: "OTG Liberty Jersey — Purple / Orange", tag: "LIMITED · 20 PCS" },
-    { img: "/products-ready/otg-nocturne-black.jpg", caption: "OTG Nocturne — Black & White", tag: "₦20,000" },
-    { img: "/products-ready/otg-plain-tee-purple.jpg", caption: "OTG Plain Tee — 8 Colourways", tag: "₦15,000" },
+    { img: "/products-ready/otg-liberty-jersey-black-green-front.jpg", caption: "OTG Liberty Jersey — Black / Green", tag: "₦33,528" },
+    { img: "/products-ready/otg-liberty-jersey-pink-front.jpg", caption: "OTG Liberty Jersey — Pink / White", tag: "DROP 01" },
+    { img: "/products-ready/otg-liberty-jersey-purple-back.jpg", caption: "OTG Liberty Jersey — 001 Back Print", tag: "LIMITED · 20 PCS" },
+    { img: "/products-ready/otg-nocturne-black-back.jpg", caption: "OTG Nocturne — Black & White", tag: "₦20,000" },
+    { img: "/products-ready/otg-plain-tee-purple-front.jpg", caption: "OTG Plain Tee — 8 Colourways", tag: "₦15,000" },
   ];
 
   return (
@@ -2365,11 +2556,29 @@ function AboutPage() {
 // ── FOOTER (StreetSouk × SnugWrld) ────────────────────────────────────────────
 function Footer({ setPage, onSizeGuide, onSupport, onNewsletter }) {
   const [email, setEmail] = useState("");
-  const submitNewsletter = (e) => {
+  const [submitting, setSubmitting] = useState(false);
+  const [subStatus, setSubStatus] = useState("");
+
+  const submitNewsletter = async (e) => {
     e.preventDefault();
-    if (!email.trim() || !email.includes("@")) return;
-    onNewsletter(email.trim());
-    setEmail("");
+    const clean = email.trim().toLowerCase();
+    if (!clean || !clean.includes("@")) {
+      setSubStatus("Enter a valid email address.");
+      return;
+    }
+    setSubmitting(true);
+    setSubStatus("");
+    try {
+      const res = await onNewsletter(clean);
+      if (res?.ok) {
+        setEmail("");
+        setSubStatus(`Locked in: ${clean} ✦`);
+      } else {
+        setSubStatus(res?.error || "Could not save email right now. Please try again.");
+      }
+    } finally {
+      setSubmitting(false);
+    }
   };
 
   return (
@@ -2383,16 +2592,26 @@ function Footer({ setPage, onSizeGuide, onSupport, onNewsletter }) {
             </div>
             <p style={{color:"var(--text-muted)",fontSize:"0.88rem"}}>Early access to 20-piece drops, Lagos pop-ups &amp; creator codes.</p>
           </div>
-          <form className="newsletter-form" onSubmit={submitNewsletter}>
-            <input
-              className="newsletter-input"
-              type="email"
-              placeholder="EMAIL ADDRESS"
-              value={email}
-              onChange={e => setEmail(e.target.value)}
-            />
-            <button type="submit" className="btn btn-acid" style={{padding:"0.85rem 1.4rem"}}>Join In</button>
-          </form>
+          <div style={{ maxWidth: "460px", width: "100%" }}>
+            <form className="newsletter-form" onSubmit={submitNewsletter}>
+              <input
+                className="newsletter-input"
+                type="email"
+                placeholder="EMAIL ADDRESS"
+                value={email}
+                onChange={e => setEmail(e.target.value)}
+                disabled={submitting}
+              />
+              <button type="submit" className="btn btn-acid" style={{padding:"0.85rem 1.4rem"}} disabled={submitting}>
+                {submitting ? "Saving..." : "Join In"}
+              </button>
+            </form>
+            {subStatus && (
+              <div style={{ fontFamily: "'Space Mono',monospace", fontSize: "0.6rem", color: "var(--acid)", marginTop: "0.6rem" }}>
+                {subStatus}
+              </div>
+            )}
+          </div>
         </div>
       </div>
 
@@ -2432,6 +2651,7 @@ function Footer({ setPage, onSizeGuide, onSupport, onNewsletter }) {
           </div>
           <div>
             <div className="footer-col-title">Support</div>
+            <span className="footer-link" onClick={() => onSupport("track")}>Track Order</span>
             <span className="footer-link" onClick={() => onSupport("shipping")}>Shipping Info</span>
             <span className="footer-link" onClick={() => onSupport("returns")}>Returns & Exchanges</span>
             <span className="footer-link" onClick={() => onSupport("care")}>Garment Care</span>
@@ -2519,6 +2739,27 @@ function App() {
 
   const showFooter = !["checkout","product"].includes(page);
 
+  const handleNewsletter = async (email) => {
+    let result = null;
+    try {
+      const res = await fetch("/api/newsletter", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ email, source: "footer" }),
+      });
+      result = await res.json();
+    } catch {
+      result = await subscribeToNewsletter(email, "footer");
+    }
+    if (result?.ok) {
+      try { localStorage.setItem("otg_newsletter_email", email); } catch {}
+      showToast("You're on the OTG drop list ✦");
+    } else {
+      showToast(result?.error || "Could not save email right now");
+    }
+    return result;
+  };
+
   return (
     <>
       <style>{GLOBAL_CSS}</style>
@@ -2537,7 +2778,7 @@ function App() {
         {page === "about" && <AboutPage />}
       </main>
 
-      {showFooter && <Footer setPage={setPage} onSizeGuide={() => openSizeGuide("unisex")} onSupport={setSupportTab} onNewsletter={() => showToast("You're on the OTG drop list ✦")} />}
+      {showFooter && <Footer setPage={setPage} onSizeGuide={() => openSizeGuide("unisex")} onSupport={setSupportTab} onNewsletter={handleNewsletter} />}
 
       <SizeGuideModal open={sizeGuideOpen} onClose={() => setSizeGuideOpen(false)} category={sizeGuideCategory} />
       <SupportModal tab={supportTab} setTab={setSupportTab} onClose={() => setSupportTab(null)} />
