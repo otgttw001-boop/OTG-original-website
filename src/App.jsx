@@ -11,6 +11,7 @@ import {
   fetchStock,
   subscribeToNewsletter,
   trackOrder,
+  requestSiteAccess,
 } from '../lib/orders.js';
 
 // ── CONFIG ────────────────────────────────────────────────────────────────────
@@ -737,6 +738,37 @@ const GLOBAL_CSS = `
   }
   @keyframes fadeUp { from { opacity:0; transform: translateY(20px); } to { opacity:1; transform: translateY(0); } }
   .fade-up { animation: fadeUp 0.5s ease forwards; }
+
+  /* ── PASSWORD DROP GATE ── */
+  .gate-screen {
+    min-height: 100vh; width: 100%; background: var(--black); color: var(--pure-white);
+    display: flex; flex-direction: column; align-items: center; justify-content: center;
+    padding: 2rem 1.25rem; position: relative; overflow: hidden;
+    background-image:
+      radial-gradient(circle at 50% 30%, rgba(94,255,21,0.12), transparent 55%),
+      linear-gradient(rgba(94,255,21,0.04) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(94,255,21,0.04) 1px, transparent 1px);
+    background-size: 100% 100%, 48px 48px, 48px 48px;
+  }
+  .gate-box {
+    width: 100%; max-width: 470px; background: rgba(12,13,12,0.96);
+    border: 1px solid var(--acid); padding: 2.3rem 2rem; position: relative; z-index: 2;
+    box-shadow: 0 28px 80px rgba(0,0,0,0.85);
+  }
+  .gate-logo { width: 76px; height: auto; display: block; margin: 0 auto 1rem; }
+  .gate-eyebrow {
+    font-family: 'Space Mono', monospace; font-size: 0.56rem; letter-spacing: 0.34em;
+    color: var(--acid); text-align: center; text-transform: uppercase; margin-bottom: 0.65rem;
+  }
+  .gate-title {
+    font-family: 'Syne', sans-serif; font-weight: 800; font-size: clamp(2rem, 6vw, 2.7rem);
+    text-align: center; line-height: 0.95; text-transform: uppercase; margin-bottom: 0.7rem;
+  }
+  .gate-sub {
+    font-family: 'Nunito', sans-serif; font-size: 0.92rem; color: var(--text-muted);
+    text-align: center; line-height: 1.55; margin-bottom: 1.6rem;
+  }
+  .gate-divider { border: none; border-top: 1px solid #232523; margin: 1.5rem 0; }
 `;
 
 // ── SUPPORT / TRACKING / POLICY MODAL ───────────────────────────────────────
@@ -2675,8 +2707,167 @@ function Footer({ setPage, onSizeGuide, onSupport, onNewsletter }) {
   );
 }
 
+// ── PASSWORD DROP GATE (BLACKSHEEP) ───────────────────────────────────────────
+function PasswordGate({ onUnlock }) {
+  const [pw, setPw] = useState("");
+  const [pwErr, setPwErr] = useState("");
+  const [showRequest, setShowRequest] = useState(false);
+  const [reqEmail, setReqEmail] = useState("");
+  const [reqName, setReqName] = useState("");
+  const [reqHandle, setReqHandle] = useState("");
+  const [sending, setSending] = useState(false);
+  const [reqStatus, setReqStatus] = useState("");
+  const [reqErr, setReqErr] = useState("");
+
+  const mailtoHref =
+    "mailto:otgttw.001@gmail.com" +
+    "?subject=" +
+    encodeURIComponent("OTG Site Access Password Request (ontogod.xyz)") +
+    "&body=" +
+    encodeURIComponent(
+      "Hi OTG,\n\nI would like to request the password to access ontogod.xyz.\n\nName:\nInstagram / Phone:\n"
+    );
+
+  const handleEnter = (e) => {
+    e.preventDefault();
+    if (pw.trim().toUpperCase() === "BLACKSHEEP") {
+      setPwErr("");
+      onUnlock();
+    } else {
+      setPwErr("Incorrect password. Request access by email below.");
+    }
+  };
+
+  const handleRequestSubmit = async (e) => {
+    e.preventDefault();
+    setSending(true);
+    setReqErr("");
+    setReqStatus("");
+    try {
+      const res = await requestSiteAccess(reqEmail, reqName, reqHandle);
+      if (res?.ok) {
+        setReqStatus(`Access request sent for ${res.email}. We will email your password shortly ✦`);
+        setReqEmail("");
+        setReqName("");
+        setReqHandle("");
+      } else {
+        setReqErr(res?.error || "Could not send request. Please email otgttw.001@gmail.com directly.");
+      }
+    } finally {
+      setSending(false);
+    }
+  };
+
+  return (
+    <div className="gate-screen">
+      <div className="gate-box fade-up">
+        <img src="/otg-logo-green.png" alt="OTG" className="gate-logo" />
+        <div className="gate-eyebrow">PRIVATE DROP ACCESS · LAGOS, NG</div>
+        <h1 className="gate-title">ON TO GOD</h1>
+        <p className="gate-sub">
+          The OTG store is currently locked. Enter your drop password below, or send an email asking for the password.
+        </p>
+
+        <form onSubmit={handleEnter}>
+          <div className="form-group">
+            <label className="form-label">Access Password</label>
+            <input
+              className="form-input"
+              type="password"
+              autoFocus
+              placeholder="ENTER PASSWORD"
+              value={pw}
+              onChange={(e) => {
+                setPw(e.target.value);
+                if (pwErr) setPwErr("");
+              }}
+              style={{ letterSpacing: "0.18em", textTransform: "uppercase" }}
+            />
+          </div>
+          {pwErr && (
+            <div style={{ fontFamily: "'Space Mono',monospace", fontSize: "0.62rem", color: "#ff7878", marginBottom: "0.9rem" }}>
+              {pwErr}
+            </div>
+          )}
+          <button type="submit" className="btn btn-acid" style={{ width: "100%", justifyContent: "center" }}>
+            Enter Store →
+          </button>
+        </form>
+
+        <hr className="gate-divider" />
+
+        <div style={{ textAlign: "center" }}>
+          <div style={{ fontFamily: "'Space Mono',monospace", fontSize: "0.56rem", letterSpacing: "0.22em", color: "var(--acid)", marginBottom: "0.5rem" }}>
+            NEED THE PASSWORD?
+          </div>
+          <p style={{ fontSize: "0.84rem", color: "var(--text-muted)", marginBottom: "1rem", lineHeight: 1.55 }}>
+            Send an email to <strong style={{ color: "var(--pure-white)" }}>otgttw.001@gmail.com</strong> asking for the password.
+          </p>
+          <div style={{ display: "flex", flexDirection: "column", gap: "0.65rem" }}>
+            <a className="btn btn-outline" style={{ width: "100%", justifyContent: "center" }} href={mailtoHref}>
+              Email otgttw.001@gmail.com →
+            </a>
+            <button
+              type="button"
+              className="btn btn-outline"
+              style={{ width: "100%", justifyContent: "center", borderColor: "#2e312e", color: "var(--acid)" }}
+              onClick={() => setShowRequest((s) => !s)}
+            >
+              {showRequest ? "Hide Email Request Form" : "Or Request Password Right Here"}
+            </button>
+          </div>
+        </div>
+
+        {showRequest && (
+          <form onSubmit={handleRequestSubmit} style={{ marginTop: "1.2rem", paddingTop: "1.2rem", borderTop: "1px solid #232523" }}>
+            <div className="form-group">
+              <label className="form-label">Your Name</label>
+              <input className="form-input" placeholder="e.g. Tobi" value={reqName} onChange={(e) => setReqName(e.target.value)} />
+            </div>
+            <div className="form-group">
+              <label className="form-label">Your Email *</label>
+              <input className="form-input" type="email" required placeholder="you@example.com" value={reqEmail} onChange={(e) => setReqEmail(e.target.value)} />
+            </div>
+            <div className="form-group">
+              <label className="form-label">IG Handle / WhatsApp (Optional)</label>
+              <input className="form-input" placeholder="@yourhandle or +234..." value={reqHandle} onChange={(e) => setReqHandle(e.target.value)} />
+            </div>
+            {reqErr && (
+              <div style={{ fontFamily: "'Space Mono',monospace", fontSize: "0.6rem", color: "#ff7878", marginBottom: "0.8rem" }}>
+                {reqErr}
+              </div>
+            )}
+            {reqStatus && (
+              <div style={{ fontFamily: "'Space Mono',monospace", fontSize: "0.62rem", color: "var(--acid)", marginBottom: "0.8rem", lineHeight: 1.5 }}>
+                {reqStatus}
+              </div>
+            )}
+            <button type="submit" className="btn btn-green" style={{ width: "100%", justifyContent: "center" }} disabled={sending}>
+              {sending ? "Sending Request..." : "Send Email Request →"}
+            </button>
+          </form>
+        )}
+
+        <div style={{ marginTop: "1.5rem", textAlign: "center", fontFamily: "'Space Mono',monospace", fontSize: "0.52rem", color: "#666", letterSpacing: "0.18em" }}>
+          ONTOGOD.XYZ · WEAR THE TRUTH
+        </div>
+      </div>
+    </div>
+  );
+}
+
 // ── MAIN APP ─────────────────────────────────────────────────────────────────
 function App() {
+  const [unlocked, setUnlocked] = useState(() => {
+    if (typeof window === "undefined") return false;
+    try {
+      const params = new URLSearchParams(window.location.search);
+      if (params.get("paid") === "1") return true;
+      return localStorage.getItem("otg_site_unlocked") === "BLACKSHEEP";
+    } catch {
+      return false;
+    }
+  });
   const [page, setPage] = useState("home");
   const [selectedProduct, setSelectedProduct] = useState(null);
   const [selectedColor, setSelectedColor] = useState("");
@@ -2759,6 +2950,22 @@ function App() {
     }
     return result;
   };
+
+  if (!unlocked) {
+    return (
+      <>
+        <style>{GLOBAL_CSS}</style>
+        <PasswordGate
+          onUnlock={() => {
+            try { localStorage.setItem("otg_site_unlocked", "BLACKSHEEP"); } catch {}
+            setUnlocked(true);
+            showToast("Welcome to ON TO GOD ✦");
+          }}
+        />
+        <div className={`toast ${toast?"show":""}`}>{toast}</div>
+      </>
+    );
+  }
 
   return (
     <>
