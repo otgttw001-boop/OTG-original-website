@@ -1536,18 +1536,24 @@ function HomePage({ setPage, openProduct, stockMap }) {
       {/* SNUGWRLD "SELECT A PIECE" HORIZONTAL CLOTHES RAIL */}
       <section className="rail-band">
         <div className="rail-scroll">
-          {railPieces.map((item, idx) => (
-            <div key={idx} className="rail-item" onClick={() => openProduct(item.product, item.color)}>
-              <div className="rail-media">
-                <img className="flip-img-front" src={item.img} alt={`${item.title} front`} />
-                {item.backImg && <img className="flip-img-back" src={item.backImg} alt={`${item.title} back`} />}
+          {railPieces.map((item, idx) => {
+            const { isSoldOut } = getProductStockSummary(item.product, stockMap);
+            return (
+              <div key={idx} className="rail-item" onClick={() => openProduct(item.product, item.color)}>
+                <div className="rail-media" style={isSoldOut ? { opacity: 0.6, filter: "grayscale(40%)" } : undefined}>
+                  <img className="flip-img-front" src={item.img} alt={`${item.title} front`} />
+                  {item.backImg && <img className="flip-img-back" src={item.backImg} alt={`${item.title} back`} />}
+                  {isSoldOut && <span className="snug-badge">SOLD OUT</span>}
+                </div>
+                <div className="rail-item-meta">
+                  <div className="rail-item-title">{item.title}</div>
+                  <div className="rail-item-sub" style={isSoldOut ? { color: "var(--crimson)" } : undefined}>
+                    {isSoldOut ? "SOLD OUT" : fmt(item.product.price)}
+                  </div>
+                </div>
               </div>
-              <div className="rail-item-meta">
-                <div className="rail-item-title">{item.title}</div>
-                <div className="rail-item-sub">{fmt(item.product.price)}</div>
-              </div>
-            </div>
-          ))}
+            );
+          })}
         </div>
         <div className="rail-cta-wrap">
           <div className="rail-label">SELECT A PIECE</div>
@@ -1799,7 +1805,8 @@ function ProductPage({ product, initialColor, addToCart, setPage, openSizeGuide,
     setViewSide("front");
     setQty(1);
     setImgError(false);
-    fetchStock(product.id).then(s => setStock(s));
+    setStock(null);
+    fetchStock(product.id).then(s => { if (s) setStock(s); });
     const toPreload = [...new Set([product.image, product.backImage, ...(product.images || []), ...Object.values(product.colorImages || {}), ...Object.values(product.backImages || {})])];
     toPreload.forEach((src) => {
       if (src) {
@@ -2048,7 +2055,7 @@ function ProductPage({ product, initialColor, addToCart, setPage, openSizeGuide,
 }
 
 // ── CHECKOUT PAGE (BACHS INTEGRATED) ─────────────────────────────────────────
-function CheckoutPage({ cart, clearCart, setCart, setPage, setReturnOrder }) {
+function CheckoutPage({ cart, clearCart, setCart, setPage, setReturnOrder, onOrderComplete, onTrackOrder }) {
   const [step, setStep] = useState(1);
   const [form, setForm] = useState({ firstName:"", lastName:"", email:"", phone:"", address:"", city:"", state:"", lga:"" });
   const [payMethod, setPayMethod] = useState("bachs");
@@ -2151,6 +2158,10 @@ function CheckoutPage({ cart, clearCart, setCart, setPage, setReturnOrder }) {
           switch (event.type) {
             case "checkout.completed":
               // Webhook handles order fulfilment, stock decrement, and referral rewards
+              try {
+                localStorage.setItem("otg_last_order", JSON.stringify({ ref: "", email: form.email }));
+              } catch {}
+              onOrderComplete?.(cart);
               setIsProcessing(false);
               setCart([]);
               setStep(3);
@@ -2201,6 +2212,7 @@ function CheckoutPage({ cart, clearCart, setCart, setPage, setReturnOrder }) {
       try {
         localStorage.setItem("otg_last_order", JSON.stringify({ ref, email: form.email }));
       } catch {}
+      onOrderComplete?.(cart);
       setConfirmedRef(ref);
       setCart([]);
       setStep(3);
@@ -2223,15 +2235,38 @@ function CheckoutPage({ cart, clearCart, setCart, setPage, setReturnOrder }) {
           <p style={{ color: "var(--text-muted)", marginBottom: "1.5rem", fontSize: "0.9rem" }}>
             Thank you, <strong>{form.firstName}</strong>. We've received your order and will begin processing it shortly for delivery to <strong>{form.lga}</strong>.
           </p>
-          <button 
-            className="btn btn-green"
-            onClick={() => {
-              clearCart();
-              setPage("shop");
-            }}
-            style={{ width: "100%", justifyContent: "center" }}
-          >
-            Continue Shopping
+          <div style={{ display: "flex", flexDirection: "column", gap: "0.7rem" }}>
+            <button
+              className="btn btn-acid"
+              onClick={() => onTrackOrder?.()}
+              style={{ width: "100%", justifyContent: "center" }}
+            >
+              Track Order →
+            </button>
+            <button 
+              className="btn btn-green"
+              onClick={() => {
+                clearCart();
+                setPage("shop");
+              }}
+              style={{ width: "100%", justifyContent: "center" }}
+            >
+              Continue Shopping
+            </button>
+          </div>
+        </div>
+      </div>
+    );
+  }
+
+  if (cart.length === 0) {
+    return (
+      <div className="checkout-page" style={{ textAlign: "center", paddingTop: "8rem", paddingBottom: "5rem" }}>
+        <div className="empty-state">
+          <div className="empty-state-icon">🛍</div>
+          <p className="empty-state-text" style={{ marginBottom: "1.5rem" }}>Your bag is empty</p>
+          <button className="btn btn-acid" onClick={() => setPage("shop")}>
+            Browse Wardrobe →
           </button>
         </div>
       </div>
@@ -2970,7 +3005,17 @@ function PasswordGate({ onUnlock }) {
     setReqErr("");
     setReqStatus("");
     try {
-      const res = await requestSiteAccess(reqEmail, reqName, reqHandle);
+      let res = null;
+      try {
+        const r = await fetch("/api/request-access", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ email: reqEmail, name: reqName, handle: reqHandle }),
+        });
+        res = await r.json();
+      } catch {
+        res = await requestSiteAccess(reqEmail, reqName, reqHandle);
+      }
       if (res?.ok) {
         setReqStatus(`Access request sent for ${res.email}. We will email your password shortly ✦`);
         setReqEmail("");
@@ -3132,23 +3177,44 @@ function App() {
   const [supportTab, setSupportTab] = useState(null);
   const [stockMap, setStockMap] = useState(DEFAULT_STOCK);
 
-  useEffect(() => {
-    fetchAllInventory().then((remote) => {
-      if (remote && Object.keys(remote).length > 0) {
-        setStockMap((prev) => {
-          const next = { ...prev };
-          Object.entries(remote).forEach(([pid, sizes]) => {
-            next[pid] = { ...(next[pid] || {}), ...sizes };
-          });
-          return next;
+  const refreshInventory = async () => {
+    let remote = null;
+    try {
+      const r = await fetch("/api/inventory");
+      const json = await r.json();
+      if (json?.ok && json.inventory) remote = json.inventory;
+    } catch {
+      remote = await fetchAllInventory();
+    }
+    if (remote && Object.keys(remote).length > 0) {
+      setStockMap((prev) => {
+        const next = { ...prev };
+        Object.entries(remote).forEach(([pid, sizes]) => {
+          next[pid] = { ...(next[pid] || {}), ...sizes };
         });
-      }
-    });
+        return next;
+      });
+    }
+  };
+
+  useEffect(() => {
+    refreshInventory();
   }, []);
 
   const handleUpdateStock = async (productId, nextSizeMap) => {
     setStockMap((prev) => ({ ...prev, [productId]: nextSizeMap }));
-    const ok = await updateInventoryProduct(productId, nextSizeMap);
+    let ok = false;
+    try {
+      const r = await fetch("/api/inventory", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ productId, sizeStockMap: nextSizeMap, adminPassword: CONFIG.CREATORS_PASSWORD }),
+      });
+      const json = await r.json();
+      ok = Boolean(json?.ok);
+    } catch {
+      ok = await updateInventoryProduct(productId, nextSizeMap);
+    }
     showToast(ok ? "Stock updated live ✦" : "Updated locally (check Supabase env to persist)");
     return ok;
   };
@@ -3165,13 +3231,43 @@ function App() {
     setPage("product");
   };
 
+  const applyLocalOrderStock = (orderedItems) => {
+    if (!Array.isArray(orderedItems) || !orderedItems.length) return;
+    setStockMap((prev) => {
+      const next = { ...prev };
+      orderedItems.forEach((item) => {
+        const curProd = { ...(next[item.id] || DEFAULT_STOCK[item.id] || {}) };
+        if (item.size in curProd || DEFAULT_SIZE_STOCK_MAP[item.size] !== undefined) {
+          const curQty = curProd[item.size] ?? DEFAULT_SIZE_STOCK_MAP[item.size] ?? 0;
+          curProd[item.size] = Math.max(0, curQty - (item.qty || 1));
+        }
+        next[item.id] = curProd;
+      });
+      return next;
+    });
+    setTimeout(() => { refreshInventory(); }, 1800);
+  };
+
   const addToCart = (item) => {
+    const prod = PRODUCTS.find(p => p.id === item.id);
+    const available = prod ? (getProductStockSummary(prod, stockMap).perSize[item.size] ?? 0) : item.qty;
+    if (available <= 0) {
+      showToast(`${item.name} (${item.size}) is sold out`);
+      return;
+    }
+    let clamped = false;
     setCart(prev => {
       const idx = prev.findIndex(i => i.id === item.id && i.size === item.size && i.color === item.color);
-      if (idx >= 0) { const n = [...prev]; n[idx] = {...n[idx], qty: n[idx].qty + item.qty}; return n; }
-      return [...prev, item];
+      if (idx >= 0) {
+        const n = [...prev];
+        const nextQty = Math.min(available, n[idx].qty + item.qty);
+        if (nextQty < n[idx].qty + item.qty) clamped = true;
+        n[idx] = { ...n[idx], qty: nextQty };
+        return n;
+      }
+      return [...prev, { ...item, qty: Math.min(available, item.qty) }];
     });
-    showToast(`${item.name} added to bag ✦`);
+    showToast(clamped ? `Max available stock (${available}) in bag` : `${item.name} added to bag ✦`);
     setCartOpen(true);
   };
 
@@ -3244,7 +3340,7 @@ function App() {
         {page === "home" && <HomePage setPage={setPage} openProduct={openProduct} stockMap={stockMap} />}
         {page === "shop" && <ShopPage setPage={setPage} openProduct={openProduct} stockMap={stockMap} />}
         {page === "product" && selectedProduct && <ProductPage product={selectedProduct} initialColor={selectedColor} addToCart={addToCart} setPage={setPage} openSizeGuide={openSizeGuide} openSupport={setSupportTab} stockMap={stockMap} />}
-        {page === "checkout" && <CheckoutPage cart={cart} clearCart={clearCart} setCart={setCart} setPage={setPage} setReturnOrder={setReturnOrder} />}
+        {page === "checkout" && <CheckoutPage cart={cart} clearCart={clearCart} setCart={setCart} setPage={setPage} setReturnOrder={setReturnOrder} onOrderComplete={applyLocalOrderStock} onTrackOrder={() => setSupportTab("track")} />}
         {page === "instagram" && <InstagramPage setPage={setPage} />}
         {page === "creators" && <CreatorsPage setPage={setPage} stockMap={stockMap} onUpdateStock={handleUpdateStock} />}
         {page === "about" && <AboutPage />}
