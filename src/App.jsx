@@ -1020,7 +1020,7 @@ function SupportModal({ tab, setTab, onClose }) {
               <strong style={{ color: "var(--white)" }}>1. Eligibility:</strong> Garments must be unworn, unwashed, free of stains, deodorant, or scent, and returned in original packaging with tags intact.
             </p>
             <p style={{ marginBottom: "0.9rem" }}>
-              <strong style={{ color: "var(--white)" }}>2. Size Exchanges & Faulty Items:</strong> If you received a defective, damaged, or incorrect item, OTG covers replacement delivery at no extra cost. Size exchanges are subject to remaining drop stock (each piece is limited to 23 units).
+              <strong style={{ color: "var(--white)" }}>2. Size Exchanges & Faulty Items:</strong> If you received a defective, damaged, or incorrect item, OTG covers replacement delivery at no extra cost. Size exchanges are subject to remaining drop stock.
             </p>
             <p style={{ marginBottom: "0.9rem" }}>
               <strong style={{ color: "var(--white)" }}>3. Non-Returnable Items:</strong> Items damaged through wear, improper washing, or returned after the 7-day window cannot be accepted.
@@ -1065,7 +1065,7 @@ function SupportModal({ tab, setTab, onClose }) {
               <strong style={{ color: "var(--white)" }}>Payment Security:</strong> All online transactions are processed securely via <strong>Bachs</strong>. OTG never sees or stores your card details or banking PINs.
             </p>
             <p style={{ marginBottom: "0.9rem" }}>
-              <strong style={{ color: "var(--white)" }}>Limited Drop Terms:</strong> All pieces are priced in Nigerian Naira (₦) and sold on a first-come basis while stock lasts (23 pieces per style).
+              <strong style={{ color: "var(--white)" }}>Limited Drop Terms:</strong> All pieces are priced in Nigerian Naira (₦) and sold on a first-come basis while stock lasts.
             </p>
             <p>
               <strong style={{ color: "var(--white)" }}>Questions:</strong> Reach us anytime at <strong style={{ color: "var(--white)" }}>otgttw.001@gmail.com</strong> or <strong style={{ color: "var(--white)" }}>+234 813 643 7912</strong>.
@@ -1240,7 +1240,7 @@ function SnugProductCard({ product, onOpen, stockMap }) {
         <img className="flip-img-front" src={frontImg} alt={`${product.name} - ${previewColor} front`} />
         {backImg && <img className="flip-img-back" src={backImg} alt={`${product.name} - ${previewColor} back`} />}
         {product.tag && <span className="snug-badge snug-badge-acid">{product.tag}</span>}
-        <span className="snug-badge">{isSoldOut ? "SOLD OUT" : `${total} PCS`}</span>
+        {isSoldOut && <span className="snug-badge">SOLD OUT</span>}
         {!isSoldOut && (
           <button
             type="button"
@@ -1259,7 +1259,7 @@ function SnugProductCard({ product, onOpen, stockMap }) {
         <div className="snug-name">{product.name}</div>
         <div className="snug-price">{fmt(product.price)}.00</div>
         <div className="snug-stock" style={isSoldOut ? { color: "var(--crimson)" } : undefined}>
-          {isSoldOut ? "SOLD OUT · JOIN WAITLIST" : `In stock · ${previewColor} · ${total} left`}
+          {isSoldOut ? "SOLD OUT · JOIN WAITLIST" : `In stock · ${previewColor}`}
         </div>
         {product.colorImages && (
           <div className="snug-swatches" onClick={e => e.stopPropagation()}>
@@ -1496,7 +1496,7 @@ function HomePage({ setPage, openProduct, stockMap }) {
           <div className="hero-eyebrow" style={{ color: "var(--acid)", fontWeight: 700 }}>MEMBERS ONLY TILL JAN 23 · LAGOS, NG</div>
           <h1 className="hero-title">ON TO<br/>GOD</h1>
           <p className="hero-sub">
-            Lagos luxury streetwear built on purpose. Limited 23-piece drops featuring the new Liberty Jersey, Nocturne, and OTG Essentials.
+            Lagos luxury streetwear built on purpose. Limited drop releases featuring the new Liberty Jersey, Nocturne, and OTG Essentials.
           </p>
           <div className="hero-btns">
             <button className="btn btn-acid" onClick={() => setPage("shop")}>Enter The Store →</button>
@@ -1571,7 +1571,7 @@ function HomePage({ setPage, openProduct, stockMap }) {
         description="Heavyweight engineered mesh football jersey featuring the Statue of Liberty artwork, contrast piping, collar detail, and 001 OnToGod back print across 6 signature colourways."
         videoSrc="/videos/liberty-promo.mp4"
         posterSrc="/videos/liberty-poster.jpg"
-        specs={["NGN 33,528", "6 COLOURWAYS", "23 PIECES ONLY", "S · M · L · XL · XXL"]}
+        specs={["NGN 33,528", "6 COLOURWAYS", "LIMITED DROP", "S · M · L · XL · XXL"]}
         pieces={[
           { product: liberty, color: "Black / Green", img: liberty.colorImages["Black / Green"], label: "Black / Green", sub: fmt(liberty.price) },
           { product: liberty, color: "Pink / White", img: liberty.colorImages["Pink / White"], label: "Pink / White", sub: fmt(liberty.price) },
@@ -1683,7 +1683,7 @@ function ShopDarkCard({ product, onOpen, stockMap }) {
         <img className="flip-img-front" src={frontImg} alt={`${product.name} - ${previewColor} front`} />
         {backImg && <img className="flip-img-back" src={backImg} alt={`${product.name} - ${previewColor} back`} />}
         {product.tag && <span className="snug-badge snug-badge-acid">{product.tag}</span>}
-        <span className="snug-badge">{isSoldOut ? "SOLD OUT" : `${total} LEFT`}</span>
+        {isSoldOut && <span className="snug-badge">SOLD OUT</span>}
       </div>
       <div className="dark-card-info">
         <div className="dark-card-name">{product.name}</div>
@@ -1733,7 +1733,7 @@ function ShopPage({ setPage, openProduct, stockMap }) {
         <div style={{maxWidth:"1400px",margin:"0 auto"}}>
           <div className="section-eyebrow">ON TO GOD · OFFICIAL E-STORE</div>
           <h1 className="section-title" style={{color:"var(--acid)",marginBottom:"0.4rem"}}>OTG Wardrobe</h1>
-          <p style={{color:"var(--text-muted)",fontSize:"0.92rem"}}>Only OTG pieces. Limited 23 units per style · Lagos &amp; Nationwide Delivery.</p>
+          <p style={{color:"var(--text-muted)",fontSize:"0.92rem"}}>Only OTG pieces. Limited drop releases · Lagos &amp; Nationwide Delivery.</p>
         </div>
       </div>
 
@@ -1916,12 +1916,9 @@ function ProductPage({ product, initialColor, addToCart, setPage, openSizeGuide,
             <div style={{display:"flex",justifyContent:"space-between",alignItems:"center",marginBottom:"0.7rem"}}>
               <span style={{fontFamily:"'Space Mono',monospace",fontSize:"0.58rem",letterSpacing:"0.2em",color:"var(--text-muted)",textTransform:"uppercase"}}>
                 {isSoldOut ? (
-                  <span style={{color:"#ff6b6b"}}>Sold Out · 0 left</span>
+                  <span style={{color:"#ff6b6b"}}>Sold Out</span>
                 ) : (
-                  <>
-                    Select Size {size && <span style={{color:"var(--green-bright)"}}>— {size} ({sizeStock(size)} left)</span>}
-                    {!size && <span style={{color:"var(--green-bright)"}}> · {totalProductStock} left</span>}
-                  </>
+                  <>Select Size {size && <span style={{color:"var(--green-bright)"}}>— {size}</span>}</>
                 )}
               </span>
               <button
@@ -1947,9 +1944,11 @@ function ProductPage({ product, initialColor, addToCart, setPage, openSizeGuide,
                     disabled={stockQty === 0}
                   >
                     {s}
-                    <span style={{display:"block",fontSize:"0.46rem",marginTop:"0.2rem",opacity:0.85}}>
-                      {stockQty === 0 ? "SOLD" : `${stockQty} left`}
-                    </span>
+                    {stockQty === 0 && (
+                      <span style={{display:"block",fontSize:"0.46rem",marginTop:"0.2rem",opacity:0.85}}>
+                        SOLD
+                      </span>
+                    )}
                   </button>
                 );
               })}
@@ -2737,7 +2736,7 @@ function InstagramPage({ setPage }) {
     { img: "/hero-poster.jpg", caption: "OTG Summer Drop · Lagos Editorial", tag: "@ontogod.xyz" },
     { img: "/products-ready/otg-liberty-jersey-black-green-front.jpg", caption: "OTG Liberty Jersey — Black / Green", tag: "₦33,528" },
     { img: "/products-ready/otg-liberty-jersey-pink-front.jpg", caption: "OTG Liberty Jersey — Pink / White", tag: "DROP 01" },
-    { img: "/products-ready/otg-liberty-jersey-purple-back.jpg", caption: "OTG Liberty Jersey — 001 Back Print", tag: "LIMITED · 23 PCS" },
+    { img: "/products-ready/otg-liberty-jersey-purple-back.jpg", caption: "OTG Liberty Jersey — 001 Back Print", tag: "LIMITED DROP" },
     { img: "/products-ready/otg-nocturne-black-back.jpg", caption: "OTG Nocturne — Black & White", tag: "₦20,000" },
     { img: "/products-ready/otg-plain-tee-purple-front.jpg", caption: "OTG Plain Tee — 8 Colourways", tag: "₦15,000" },
   ];
@@ -2883,7 +2882,7 @@ function Footer({ setPage, onSizeGuide, onSupport, onNewsletter }) {
             <div style={{fontFamily:"'Syne',sans-serif",fontWeight:800,fontSize:"clamp(1.4rem,3vw,2.2rem)",textTransform:"uppercase",marginBottom:"0.4rem"}}>
               Stay In The OTG Loop.
             </div>
-            <p style={{color:"var(--text-muted)",fontSize:"0.88rem"}}>Early access to 23-piece drops, Lagos pop-ups &amp; creator codes.</p>
+            <p style={{color:"var(--text-muted)",fontSize:"0.88rem"}}>Early access to exclusive drops, Lagos pop-ups &amp; creator codes.</p>
           </div>
           <div style={{ maxWidth: "460px", width: "100%" }}>
             <form className="newsletter-form" onSubmit={submitNewsletter}>
@@ -3149,9 +3148,9 @@ function App() {
   const [unlocked, setUnlocked] = useState(() => {
     if (typeof window === "undefined") return false;
     try {
+      localStorage.removeItem("otg_site_unlocked");
       const params = new URLSearchParams(window.location.search);
-      if (params.get("paid") === "1") return true;
-      return localStorage.getItem("otg_site_unlocked") === "BLACKSHEEP";
+      return params.get("paid") === "1";
     } catch {
       return false;
     }
@@ -3267,7 +3266,7 @@ function App() {
       }
       return [...prev, { ...item, qty: Math.min(available, item.qty) }];
     });
-    showToast(clamped ? `Max available stock (${available}) in bag` : `${item.name} added to bag ✦`);
+    showToast(clamped ? "Maximum available stock for this size is already in your bag" : `${item.name} added to bag ✦`);
     setCartOpen(true);
   };
 
@@ -3318,7 +3317,6 @@ function App() {
         <style>{GLOBAL_CSS}</style>
         <PasswordGate
           onUnlock={() => {
-            try { localStorage.setItem("otg_site_unlocked", "BLACKSHEEP"); } catch {}
             setUnlocked(true);
             showToast("Welcome to ON TO GOD ✦");
           }}
