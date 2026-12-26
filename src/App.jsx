@@ -9,9 +9,12 @@ import {
   applyReferralReward,
   validateReferralCode,
   fetchStock,
+  fetchAllInventory,
+  updateInventoryProduct,
   subscribeToNewsletter,
   trackOrder,
   requestSiteAccess,
+  DEFAULT_SIZE_STOCK_MAP,
 } from '../lib/orders.js';
 
 // ── CONFIG ────────────────────────────────────────────────────────────────────
@@ -103,7 +106,8 @@ export const PRODUCTS = [
       "/products-ready/otg-liberty-jersey-navy-front.jpg",
     ],
     description: "Heavyweight engineered mesh football jersey featuring the OTG Liberty front artwork, crest, contrast collar & piping, and 001 OnToGod back print.",
-    sizes: ["S", "M", "L", "XL"],
+    sizes: ["S", "M", "L", "XL", "XXL"],
+    soldOut: false,
     colors: ["Black / Green", "Pink / White", "Red / Grey", "Purple / Orange", "Gold / Green", "Navy / Sand"]
   },
   {
@@ -127,7 +131,8 @@ export const PRODUCTS = [
       "/products-ready/otg-nocturne-white-front.jpg",
     ],
     description: "Heavyweight combed cotton tee featuring the signature OTG Nocturne chest emblem and OnToGod back graphic.",
-    sizes: ["S", "M", "L", "XL"],
+    sizes: ["S", "M", "L", "XL", "XXL"],
+    soldOut: false,
     colors: ["Black", "White"]
   },
   {
@@ -169,14 +174,32 @@ export const PRODUCTS = [
       "/products-ready/otg-plain-tee-purple-front.jpg",
     ],
     description: "Essential heavyweight combed cotton tee with tonal O.T.G collar detail across 8 signature colourways.",
-    sizes: ["S", "M", "L", "XL"],
+    sizes: ["S", "M", "L", "XL", "XXL"],
+    soldOut: false,
     colors: ["Black", "White", "Sky Blue", "Green", "Yellow", "Red", "Pink", "Purple"]
   }
 ];
 
-const DEFAULT_SIZE_STOCK = 5; // 5 per size × 4 sizes = 20 pieces per product
 const DEFAULT_STOCK = {};
-PRODUCTS.forEach(p => { DEFAULT_STOCK[p.id] = {}; (p.sizes || ["S","M","L","XL"]).forEach(s => { DEFAULT_STOCK[p.id][s] = DEFAULT_SIZE_STOCK; }); });
+PRODUCTS.forEach(p => {
+  DEFAULT_STOCK[p.id] = {};
+  (p.sizes || ["S","M","L","XL","XXL"]).forEach(s => {
+    DEFAULT_STOCK[p.id][s] = DEFAULT_SIZE_STOCK_MAP[s] ?? 0;
+  });
+});
+
+function getProductStockSummary(product, stockMap) {
+  const sizes = product.sizes || ["S","M","L","XL","XXL"];
+  const live = stockMap?.[product.id] || {};
+  const perSize = {};
+  let total = 0;
+  sizes.forEach(s => {
+    const qty = product.soldOut ? 0 : Math.max(0, Number(live[s] ?? DEFAULT_SIZE_STOCK_MAP[s] ?? 0));
+    perSize[s] = qty;
+    total += qty;
+  });
+  return { perSize, total, isSoldOut: Boolean(product.soldOut) || total === 0 };
+}
 
 // ── LOOKBOOK MANIFEST (Swap image paths here as new Lagos on-body photos are shot) ──
 const LOOKBOOK_SHOOT = [
@@ -997,7 +1020,7 @@ function SupportModal({ tab, setTab, onClose }) {
               <strong style={{ color: "var(--white)" }}>1. Eligibility:</strong> Garments must be unworn, unwashed, free of stains, deodorant, or scent, and returned in original packaging with tags intact.
             </p>
             <p style={{ marginBottom: "0.9rem" }}>
-              <strong style={{ color: "var(--white)" }}>2. Size Exchanges & Faulty Items:</strong> If you received a defective, damaged, or incorrect item, OTG covers replacement delivery at no extra cost. Size exchanges are subject to remaining drop stock (each piece is limited to 20 units).
+              <strong style={{ color: "var(--white)" }}>2. Size Exchanges & Faulty Items:</strong> If you received a defective, damaged, or incorrect item, OTG covers replacement delivery at no extra cost. Size exchanges are subject to remaining drop stock (each piece is limited to 23 units).
             </p>
             <p style={{ marginBottom: "0.9rem" }}>
               <strong style={{ color: "var(--white)" }}>3. Non-Returnable Items:</strong> Items damaged through wear, improper washing, or returned after the 7-day window cannot be accepted.
@@ -1042,7 +1065,7 @@ function SupportModal({ tab, setTab, onClose }) {
               <strong style={{ color: "var(--white)" }}>Payment Security:</strong> All online transactions are processed securely via <strong>Bachs</strong>. OTG never sees or stores your card details or banking PINs.
             </p>
             <p style={{ marginBottom: "0.9rem" }}>
-              <strong style={{ color: "var(--white)" }}>Limited Drop Terms:</strong> All pieces are priced in Nigerian Naira (₦) and sold on a first-come basis while stock lasts (20 pieces per style).
+              <strong style={{ color: "var(--white)" }}>Limited Drop Terms:</strong> All pieces are priced in Nigerian Naira (₦) and sold on a first-come basis while stock lasts (23 pieces per style).
             </p>
             <p>
               <strong style={{ color: "var(--white)" }}>Questions:</strong> Reach us anytime at <strong style={{ color: "var(--white)" }}>otgttw.001@gmail.com</strong> or <strong style={{ color: "var(--white)" }}>+234 813 643 7912</strong>.
@@ -1205,34 +1228,39 @@ function getBackSrc(product, color, fallbackFront) {
   );
 }
 
-function SnugProductCard({ product, onOpen }) {
+function SnugProductCard({ product, onOpen, stockMap }) {
   const [previewColor, setPreviewColor] = useState(product.colors?.[0] || "");
   const frontImg = product.colorImages?.[previewColor] || product.image;
   const backImg = getBackSrc(product, previewColor, frontImg);
+  const { total, isSoldOut } = getProductStockSummary(product, stockMap);
 
   return (
     <div className="snug-card" onClick={() => onOpen(product, previewColor)}>
-      <div className="snug-img-box">
+      <div className="snug-img-box" style={isSoldOut ? { opacity: 0.65, filter: "grayscale(35%)" } : undefined}>
         <img className="flip-img-front" src={frontImg} alt={`${product.name} - ${previewColor} front`} />
         {backImg && <img className="flip-img-back" src={backImg} alt={`${product.name} - ${previewColor} back`} />}
         {product.tag && <span className="snug-badge snug-badge-acid">{product.tag}</span>}
-        <span className="snug-badge">20 PCS</span>
-        <button
-          type="button"
-          className="snug-quick-btn"
-          title="Select Size & Buy"
-          onClick={(e) => {
-            e.stopPropagation();
-            onOpen(product, previewColor);
-          }}
-        >
-          +
-        </button>
+        <span className="snug-badge">{isSoldOut ? "SOLD OUT" : `${total} PCS`}</span>
+        {!isSoldOut && (
+          <button
+            type="button"
+            className="snug-quick-btn"
+            title="Select Size & Buy"
+            onClick={(e) => {
+              e.stopPropagation();
+              onOpen(product, previewColor);
+            }}
+          >
+            +
+          </button>
+        )}
       </div>
       <div className="snug-info">
         <div className="snug-name">{product.name}</div>
         <div className="snug-price">{fmt(product.price)}.00</div>
-        <div className="snug-stock">In stock · {previewColor}</div>
+        <div className="snug-stock" style={isSoldOut ? { color: "var(--crimson)" } : undefined}>
+          {isSoldOut ? "SOLD OUT · JOIN WAITLIST" : `In stock · ${previewColor} · ${total} left`}
+        </div>
         {product.colorImages && (
           <div className="snug-swatches" onClick={e => e.stopPropagation()}>
             {Object.entries(product.colorImages).map(([cName, cImg]) => (
@@ -1390,7 +1418,7 @@ function CampaignFilmSection({ theme, reversed, tag, eyebrow, title, description
 }
 
 // ── HOME PAGE (StreetSouk × SnugWrld Rebuild — 100% OTG Pieces) ───────────────
-function HomePage({ setPage, openProduct }) {
+function HomePage({ setPage, openProduct, stockMap }) {
   const videoWrapRef = useRef(null);
 
   useEffect(() => {
@@ -1468,7 +1496,7 @@ function HomePage({ setPage, openProduct }) {
           <div className="hero-eyebrow">CULTURE / COMMERCE / COMMUNITY · LAGOS, NG</div>
           <h1 className="hero-title">ON TO<br/>GOD</h1>
           <p className="hero-sub">
-            Lagos luxury streetwear built on purpose. Limited 20-piece drops featuring the new Liberty Jersey, Nocturne, and OTG Essentials.
+            Lagos luxury streetwear built on purpose. Limited 23-piece drops featuring the new Liberty Jersey, Nocturne, and OTG Essentials.
           </p>
           <div className="hero-btns">
             <button className="btn btn-acid" onClick={() => setPage("shop")}>Enter The Store →</button>
@@ -1499,7 +1527,7 @@ function HomePage({ setPage, openProduct }) {
           </div>
           <div className="wardrobe-grid">
             {PRODUCTS.map(p => (
-              <SnugProductCard key={p.id} product={p} onOpen={openProduct} />
+              <SnugProductCard key={p.id} product={p} onOpen={openProduct} stockMap={stockMap} />
             ))}
           </div>
         </div>
@@ -1537,7 +1565,7 @@ function HomePage({ setPage, openProduct }) {
         description="Heavyweight engineered mesh football jersey featuring the Statue of Liberty artwork, contrast piping, collar detail, and 001 OnToGod back print across 6 signature colourways."
         videoSrc="/videos/liberty-promo.mp4"
         posterSrc="/videos/liberty-poster.jpg"
-        specs={["NGN 33,528", "6 COLOURWAYS", "20 PIECES ONLY", "S · M · L · XL"]}
+        specs={["NGN 33,528", "6 COLOURWAYS", "23 PIECES ONLY", "S · M · L · XL · XXL"]}
         pieces={[
           { product: liberty, color: "Black / Green", img: liberty.colorImages["Black / Green"], label: "Black / Green", sub: fmt(liberty.price) },
           { product: liberty, color: "Pink / White", img: liberty.colorImages["Pink / White"], label: "Pink / White", sub: fmt(liberty.price) },
@@ -1637,24 +1665,26 @@ function HomePage({ setPage, openProduct }) {
 }
 
 // ── SHOP PAGE CARD (StreetSouk E-Store with Hover Front/Back + Swatches) ──────
-function ShopDarkCard({ product, onOpen }) {
+function ShopDarkCard({ product, onOpen, stockMap }) {
   const [previewColor, setPreviewColor] = useState(product.colors?.[0] || "");
   const frontImg = product.colorImages?.[previewColor] || product.image;
   const backImg = getBackSrc(product, previewColor, frontImg);
+  const { total, isSoldOut } = getProductStockSummary(product, stockMap);
 
   return (
     <div className="dark-card" onClick={() => onOpen(product, previewColor)}>
-      <div className="dark-card-img">
+      <div className="dark-card-img" style={isSoldOut ? { opacity: 0.55, filter: "grayscale(45%)" } : undefined}>
         <img className="flip-img-front" src={frontImg} alt={`${product.name} - ${previewColor} front`} />
         {backImg && <img className="flip-img-back" src={backImg} alt={`${product.name} - ${previewColor} back`} />}
         {product.tag && <span className="snug-badge snug-badge-acid">{product.tag}</span>}
+        <span className="snug-badge">{isSoldOut ? "SOLD OUT" : `${total} LEFT`}</span>
       </div>
       <div className="dark-card-info">
         <div className="dark-card-name">{product.name}</div>
         <div style={{display:"flex",justifyContent:"space-between",alignItems:"center",gap:"0.5rem"}}>
           <span className="dark-card-price">{fmt(product.price)}</span>
-          <span style={{fontFamily:"'Space Mono',monospace",fontSize:"0.55rem",color:"var(--text-muted)"}}>
-            {previewColor || `${product.colors?.length} COLORS`}
+          <span style={{fontFamily:"'Space Mono',monospace",fontSize:"0.55rem",color: isSoldOut ? "#ff6b6b" : "var(--text-muted)"}}>
+            {isSoldOut ? "SOLD OUT" : (previewColor || `${product.colors?.length} COLORS`)}
           </span>
         </div>
         {product.colorImages && (
@@ -1679,7 +1709,7 @@ function ShopDarkCard({ product, onOpen }) {
 }
 
 // ── SHOP PAGE (StreetSouk E-Store) ────────────────────────────────────────────
-function ShopPage({ setPage, openProduct }) {
+function ShopPage({ setPage, openProduct, stockMap }) {
   const [filter, setFilter] = useState("all");
   const [search, setSearch] = useState("");
   const cats = [
@@ -1697,7 +1727,7 @@ function ShopPage({ setPage, openProduct }) {
         <div style={{maxWidth:"1400px",margin:"0 auto"}}>
           <div className="section-eyebrow">ON TO GOD · OFFICIAL E-STORE</div>
           <h1 className="section-title" style={{color:"var(--acid)",marginBottom:"0.4rem"}}>OTG Wardrobe</h1>
-          <p style={{color:"var(--text-muted)",fontSize:"0.92rem"}}>Only OTG pieces. Limited 20 units per style · Lagos &amp; Nationwide Delivery.</p>
+          <p style={{color:"var(--text-muted)",fontSize:"0.92rem"}}>Only OTG pieces. Limited 23 units per style · Lagos &amp; Nationwide Delivery.</p>
         </div>
       </div>
 
@@ -1726,7 +1756,7 @@ function ShopPage({ setPage, openProduct }) {
         ) : (
           <div className="dark-product-grid">
             {filtered.map(p => (
-              <ShopDarkCard key={p.id} product={p} onOpen={openProduct} />
+              <ShopDarkCard key={p.id} product={p} onOpen={openProduct} stockMap={stockMap} />
             ))}
           </div>
         )}
@@ -1736,7 +1766,7 @@ function ShopPage({ setPage, openProduct }) {
 }
 
 // ── PRODUCT PAGE ──────────────────────────────────────────────────────────────
-function ProductPage({ product, initialColor, addToCart, setPage, openSizeGuide, openSupport }) {
+function ProductPage({ product, initialColor, addToCart, setPage, openSizeGuide, openSupport, stockMap }) {
   const defaultColor = initialColor && product.colors?.includes(initialColor) ? initialColor : (product.colors?.[0] || "");
   const [activeImg, setActiveImg] = useState(0);
   const [size, setSize] = useState("");
@@ -1745,11 +1775,16 @@ function ProductPage({ product, initialColor, addToCart, setPage, openSizeGuide,
   const [qty, setQty] = useState(1);
   const [stock, setStock] = useState(null);
   const [imgError, setImgError] = useState(false);
+  const [waitEmail, setWaitEmail] = useState("");
+  const [waitStatus, setWaitStatus] = useState("");
+  const [waitBusy, setWaitBusy] = useState(false);
 
   const imgs = product.images?.length ? product.images : [product.image];
-  const sizeStock = (s) => stock ? (stock[s] ?? DEFAULT_SIZE_STOCK) : DEFAULT_SIZE_STOCK;
-  const totalProductStock = product.sizes.reduce((sum, s) => sum + sizeStock(s), 0);
-  const maxQty = size ? Math.max(1, sizeStock(size)) : DEFAULT_SIZE_STOCK;
+  const mergedSummary = getProductStockSummary(product, stock ? { ...stockMap, [product.id]: stock } : stockMap);
+  const sizeStock = (s) => mergedSummary.perSize[s] ?? 0;
+  const totalProductStock = mergedSummary.total;
+  const isSoldOut = mergedSummary.isSoldOut;
+  const maxQty = size ? Math.max(1, sizeStock(size)) : 1;
   const frontSrc = product.colorImages?.[color] || imgs[activeImg] || product.image;
   const backSrc = getBackSrc(product, color, frontSrc);
   const activeSrc = viewSide === "back" && backSrc ? backSrc : frontSrc;
@@ -1837,7 +1872,14 @@ function ProductPage({ product, initialColor, addToCart, setPage, openSizeGuide,
 
           {/* DETAILS */}
           <div>
-            {product.tag && <span className="product-tag" style={{position:"static",display:"inline-block",marginBottom:"1rem"}}>{product.tag}</span>}
+            <div style={{display:"flex",gap:"0.5rem",flexWrap:"wrap",marginBottom:"1rem"}}>
+              {product.tag && <span className="product-tag" style={{position:"static",display:"inline-block"}}>{product.tag}</span>}
+              {isSoldOut && (
+                <span className="product-tag" style={{position:"static",display:"inline-block",background:"var(--crimson)",color:"var(--pure-white)"}}>
+                  SOLD OUT
+                </span>
+              )}
+            </div>
             <h1 className="product-detail-name">{product.name}</h1>
             <div className="product-detail-price">{fmt(product.price)}</div>
             <p style={{color:"var(--text-muted)",lineHeight:1.7,marginBottom:"2rem",fontSize:"0.95rem"}}>{product.description}</p>
@@ -1866,8 +1908,14 @@ function ProductPage({ product, initialColor, addToCart, setPage, openSizeGuide,
             {/* SIZES */}
             <div style={{display:"flex",justifyContent:"space-between",alignItems:"center",marginBottom:"0.7rem"}}>
               <span style={{fontFamily:"'Space Mono',monospace",fontSize:"0.58rem",letterSpacing:"0.2em",color:"var(--text-muted)",textTransform:"uppercase"}}>
-                Select Size {size && <span style={{color:"var(--green-bright)"}}>— {size} ({sizeStock(size)} left)</span>}
-                {!size && <span style={{color:"var(--green-bright)"}}> · {totalProductStock} left</span>}
+                {isSoldOut ? (
+                  <span style={{color:"#ff6b6b"}}>Sold Out · 0 left</span>
+                ) : (
+                  <>
+                    Select Size {size && <span style={{color:"var(--green-bright)"}}>— {size} ({sizeStock(size)} left)</span>}
+                    {!size && <span style={{color:"var(--green-bright)"}}> · {totalProductStock} left</span>}
+                  </>
+                )}
               </span>
               <button
                 onClick={() => openSizeGuide(product.category)}
@@ -1891,23 +1939,86 @@ function ProductPage({ product, initialColor, addToCart, setPage, openSizeGuide,
                     }}
                     disabled={stockQty === 0}
                   >
-                    {s}{stockQty === 0 && <span style={{display:"block",fontSize:"0.45rem"}}>SOLD</span>}
+                    {s}
+                    <span style={{display:"block",fontSize:"0.46rem",marginTop:"0.2rem",opacity:0.85}}>
+                      {stockQty === 0 ? "SOLD" : `${stockQty} left`}
+                    </span>
                   </button>
                 );
               })}
             </div>
 
-            {/* QTY */}
-            <div style={{fontFamily:"'Space Mono',monospace",fontSize:"0.58rem",letterSpacing:"0.2em",color:"var(--text-muted)",textTransform:"uppercase",marginBottom:"0.7rem",marginTop:"1.5rem"}}>Quantity</div>
-            <div className="qty-control">
-              <button className="qty-btn" onClick={() => setQty(q => Math.max(1,q-1))}>−</button>
-              <span className="qty-num">{qty}</span>
-              <button className="qty-btn" onClick={() => setQty(q => Math.min(maxQty, q+1))}>+</button>
-            </div>
+            {!isSoldOut ? (
+              <>
+                {/* QTY */}
+                <div style={{fontFamily:"'Space Mono',monospace",fontSize:"0.58rem",letterSpacing:"0.2em",color:"var(--text-muted)",textTransform:"uppercase",marginBottom:"0.7rem",marginTop:"1.5rem"}}>Quantity</div>
+                <div className="qty-control">
+                  <button className="qty-btn" onClick={() => setQty(q => Math.max(1,q-1))}>−</button>
+                  <span className="qty-num">{qty}</span>
+                  <button className="qty-btn" onClick={() => setQty(q => Math.min(maxQty, q+1))}>+</button>
+                </div>
 
-            <button className="btn btn-green" style={{width:"100%",justifyContent:"center",padding:"1.1rem",fontSize:"0.65rem",marginTop:"1.5rem"}} disabled={!size} onClick={() => { if(size) addToCart({ id:product.id, name:product.name, price:product.price, size, color, qty, image:activeSrc }); }}>
-              {size ? "Add to Bag →" : "Select a Size"}
-            </button>
+                <button className="btn btn-green" style={{width:"100%",justifyContent:"center",padding:"1.1rem",fontSize:"0.65rem",marginTop:"1.5rem"}} disabled={!size} onClick={() => { if(size) addToCart({ id:product.id, name:product.name, price:product.price, size, color, qty, image:activeSrc }); }}>
+                  {size ? "Add to Bag →" : "Select a Size"}
+                </button>
+              </>
+            ) : (
+              <div style={{marginTop:"1.5rem",padding:"1.2rem",border:"1px solid var(--crimson)",background:"rgba(247,0,0,0.08)"}}>
+                <div style={{fontFamily:"'Space Mono',monospace",fontSize:"0.62rem",letterSpacing:"0.18em",color:"#ff7878",marginBottom:"0.5rem"}}>
+                  CURRENTLY SOLD OUT — JOIN RESTOCK LIST
+                </div>
+                <p style={{fontSize:"0.84rem",color:"var(--text-muted)",marginBottom:"0.9rem",lineHeight:1.5}}>
+                  Drop your email to be notified first when {product.name} restocks.
+                </p>
+                <form
+                  onSubmit={async (e) => {
+                    e.preventDefault();
+                    setWaitBusy(true);
+                    setWaitStatus("");
+                    try {
+                      let r = null;
+                      try {
+                        const res = await fetch("/api/newsletter", {
+                          method: "POST",
+                          headers: { "Content-Type": "application/json" },
+                          body: JSON.stringify({ email: waitEmail, source: `restock:${product.id}` }),
+                        });
+                        r = await res.json();
+                      } catch {
+                        r = await subscribeToNewsletter(waitEmail, `restock:${product.id}`);
+                      }
+                      if (r?.ok) {
+                        setWaitEmail("");
+                        setWaitStatus("Added to restock waitlist ✦");
+                      } else {
+                        setWaitStatus(r?.error || "Enter a valid email address.");
+                      }
+                    } finally {
+                      setWaitBusy(false);
+                    }
+                  }}
+                  style={{display:"flex",gap:"0.5rem",flexWrap:"wrap"}}
+                >
+                  <input
+                    className="form-input"
+                    type="email"
+                    required
+                    placeholder="you@example.com"
+                    value={waitEmail}
+                    onChange={e => setWaitEmail(e.target.value)}
+                    style={{flex:"1 1 200px"}}
+                  />
+                  <button type="submit" className="btn btn-acid" disabled={waitBusy}>
+                    {waitBusy ? "Saving..." : "Notify Me →"}
+                  </button>
+                </form>
+                {waitStatus && (
+                  <div style={{fontFamily:"'Space Mono',monospace",fontSize:"0.6rem",color:"var(--acid)",marginTop:"0.6rem"}}>
+                    {waitStatus}
+                  </div>
+                )}
+              </div>
+            )}
 
             {/* INFO */}
             <div style={{marginTop:"2rem",padding:"1.2rem",background:"var(--grey)",border:"1px solid var(--grey3)"}}>
@@ -2256,11 +2367,12 @@ function CheckoutPage({ cart, clearCart, setCart, setPage, setReturnOrder }) {
   );
 }
 
-// ── CREATORS PAGE ────────────────────────────────────────────────────────────
-function CreatorsPage({ setPage }) {
+// ── CREATORS & ADMIN INVENTORY PORTAL ────────────────────────────────────────
+function CreatorsPage({ setPage, stockMap, onUpdateStock }) {
   const [pwInput, setPwInput] = useState("");
   const [pwOk, setPwOk] = useState(false);
   const [pwError, setPwError] = useState("");
+  const [portalTab, setPortalTab] = useState("creators");
   const [loginEmail, setLoginEmail] = useState("");
   const [loginCode, setLoginCode] = useState("");
   const [loading, setLoading] = useState(false);
@@ -2272,6 +2384,16 @@ function CreatorsPage({ setPage }) {
   const [productNote, setProductNote] = useState("");
   const [submitting, setSubmitting] = useState(false);
   const [successMsg, setSuccessMsg] = useState("");
+  const [savingInvId, setSavingInvId] = useState("");
+  const [draftStock, setDraftStock] = useState({});
+
+  useEffect(() => {
+    const init = {};
+    PRODUCTS.forEach((p) => {
+      init[p.id] = getProductStockSummary(p, stockMap).perSize;
+    });
+    setDraftStock(init);
+  }, [stockMap]);
 
   const checkPassword = () => {
     if (pwInput === CONFIG.CREATORS_PASSWORD) { setPwOk(true); setPwError(""); }
@@ -2333,27 +2455,131 @@ function CreatorsPage({ setPage }) {
   );
 
   if (!data) return (
-    <div className="creators-page" style={{display:"flex",alignItems:"center",justifyContent:"center"}}>
-      <div className="creators-login">
-        <div style={{textAlign:"center",marginBottom:"2.5rem"}}>
-          <div style={{fontFamily:"'Space Mono',monospace",fontSize:"0.58rem",letterSpacing:"0.4em",color:"var(--green-bright)",marginBottom:"0.8rem"}}>YOUR DASHBOARD</div>
-          <h1 style={{fontFamily:"'Boogaloo',cursive",fontSize:"clamp(2.5rem,8vw,4rem)",lineHeight:1}}>YOUR<br/><span style={{color:"var(--green-bright)"}}>EARNINGS</span></h1>
-        </div>
-        <div className="checkout-card">
-          <div className="form-group"><label className="form-label">Your Email</label><input className="form-input" type="email" placeholder="your@email.com" value={loginEmail} onChange={e => { setLoginEmail(e.target.value); setLoginError(""); }} /></div>
-          <div className="form-group"><label className="form-label">Your Promo Code</label><input className="form-input" placeholder="e.g. JOEL10" style={{textTransform:"uppercase",letterSpacing:"0.2em"}} value={loginCode} onChange={e => { setLoginCode(e.target.value.toUpperCase()); setLoginError(""); }} onKeyDown={e => e.key==="Enter" && handleLogin()} /></div>
-          {loginError && <p style={{fontFamily:"'Space Mono',monospace",fontSize:"0.6rem",color:"#e55",marginBottom:"1rem"}}>✗ {loginError}</p>}
-          <button className="btn btn-green" style={{width:"100%",justifyContent:"center",padding:"1rem"}} onClick={handleLogin} disabled={loading}>
-            {loading ? "Checking..." : "Access Dashboard →"}
-          </button>
-        </div>
-        <div style={{marginTop:"1.5rem",padding:"1rem",background:"rgba(26,107,58,0.08)",border:"1px solid rgba(26,107,58,0.2)",borderLeft:"3px solid var(--green-bright)"}}>
-          <p style={{fontFamily:"'Space Mono',monospace",fontSize:"0.58rem",color:"#888",lineHeight:1.8}}>
-            <span style={{color:"var(--green-bright)",display:"block",marginBottom:"0.4rem"}}>HOW IT WORKS</span>
-            Your code → buyer gets <strong style={{color:"var(--white)"}}>5% off</strong>, you earn <strong style={{color:"var(--white)"}}>7% commission</strong>. When balance hits 35% of total earned, withdraw or redeem for OTG clothing.
-          </p>
-        </div>
+    <div className="creators-page" style={{paddingBottom:"4rem"}}>
+      <div style={{maxWidth:"760px",margin:"0 auto",padding:"2rem 2rem 0",display:"flex",gap:"0.6rem",justifyContent:"center"}}>
+        <button className={`size-btn ${portalTab==="creators"?"selected":""}`} style={{width:"auto",padding:"0.6rem 1.2rem"}} onClick={() => setPortalTab("creators")}>
+          Creator Earnings
+        </button>
+        <button className={`size-btn ${portalTab==="stock"?"selected":""}`} style={{width:"auto",padding:"0.6rem 1.2rem"}} onClick={() => setPortalTab("stock")}>
+          Stock &amp; Sold Out (Admin)
+        </button>
       </div>
+
+      {portalTab === "stock" ? (
+        <div className="creators-dashboard" style={{paddingTop:"2rem"}}>
+          <div style={{marginBottom:"1.5rem"}}>
+            <div style={{fontFamily:"'Space Mono',monospace",fontSize:"0.58rem",letterSpacing:"0.3em",color:"var(--acid)",marginBottom:"0.4rem"}}>OTG INVENTORY CONTROL</div>
+            <h1 style={{fontFamily:"'Syne',sans-serif",fontWeight:800,fontSize:"2rem",textTransform:"uppercase"}}>Manage Stock &amp; Sold Out</h1>
+            <p style={{color:"var(--text-muted)",fontSize:"0.88rem",marginTop:"0.4rem"}}>
+              Set any size to 0 to mark that size SOLD, or click Mark Sold Out (0 All) to trigger Sold Out &amp; Restock Waitlist across the store.
+            </p>
+          </div>
+          {PRODUCTS.map((p) => {
+            const curSizes = draftStock[p.id] || { ...DEFAULT_SIZE_STOCK_MAP };
+            const total = Object.values(curSizes).reduce((s, n) => s + (Number(n) || 0), 0);
+            const saveForProduct = async (nextMap) => {
+              setSavingInvId(p.id);
+              await onUpdateStock(p.id, nextMap);
+              setSavingInvId("");
+            };
+            return (
+              <div key={p.id} className="checkout-card" style={{marginBottom:"1.2rem"}}>
+                <div style={{display:"flex",justifyContent:"space-between",alignItems:"center",flexWrap:"wrap",gap:"0.8rem",marginBottom:"1rem"}}>
+                  <div>
+                    <div style={{fontFamily:"'Syne',sans-serif",fontWeight:800,fontSize:"1.15rem",textTransform:"uppercase",color:"var(--acid)"}}>
+                      {p.name}
+                    </div>
+                    <div style={{fontFamily:"'Space Mono',monospace",fontSize:"0.62rem",color: total===0 ? "#ff6b6b" : "var(--text-muted)"}}>
+                      {total === 0 ? "STATUS: SOLD OUT (0 PCS)" : `TOTAL IN STOCK: ${total} PCS`}
+                    </div>
+                  </div>
+                  <div style={{display:"flex",gap:"0.5rem",flexWrap:"wrap"}}>
+                    <button
+                      type="button"
+                      className="btn btn-outline"
+                      style={{padding:"0.55rem 0.9rem",fontSize:"0.55rem",borderColor:"var(--crimson)",color:"#ff7878"}}
+                      disabled={savingInvId === p.id}
+                      onClick={() => {
+                        const zeros = {};
+                        (p.sizes || ["S","M","L","XL","XXL"]).forEach(s => { zeros[s] = 0; });
+                        setDraftStock(prev => ({ ...prev, [p.id]: zeros }));
+                        saveForProduct(zeros);
+                      }}
+                    >
+                      Mark Sold Out (0 All)
+                    </button>
+                    <button
+                      type="button"
+                      className="btn btn-outline"
+                      style={{padding:"0.55rem 0.9rem",fontSize:"0.55rem"}}
+                      disabled={savingInvId === p.id}
+                      onClick={() => {
+                        const def = { ...DEFAULT_SIZE_STOCK_MAP };
+                        setDraftStock(prev => ({ ...prev, [p.id]: def }));
+                        saveForProduct(def);
+                      }}
+                    >
+                      Reset (3 / 10 / 7 / 2 / 1)
+                    </button>
+                  </div>
+                </div>
+                <div style={{display:"grid",gridTemplateColumns:"repeat(5, minmax(0, 1fr))",gap:"0.6rem",marginBottom:"1rem"}}>
+                  {(p.sizes || ["S","M","L","XL","XXL"]).map((sz) => (
+                    <div key={sz} className="form-group" style={{marginBottom:0}}>
+                      <label className="form-label">{sz}</label>
+                      <input
+                        className="form-input"
+                        type="number"
+                        min="0"
+                        value={curSizes[sz] ?? 0}
+                        onChange={(e) => {
+                          const val = Math.max(0, parseInt(e.target.value || "0", 10) || 0);
+                          setDraftStock(prev => ({
+                            ...prev,
+                            [p.id]: { ...curSizes, [sz]: val },
+                          }));
+                        }}
+                      />
+                    </div>
+                  ))}
+                </div>
+                <button
+                  type="button"
+                  className="btn btn-acid"
+                  style={{padding:"0.7rem 1.3rem",fontSize:"0.58rem"}}
+                  disabled={savingInvId === p.id}
+                  onClick={() => saveForProduct(curSizes)}
+                >
+                  {savingInvId === p.id ? "Saving..." : `Save ${p.name} Stock →`}
+                </button>
+              </div>
+            );
+          })}
+        </div>
+      ) : (
+        <div style={{display:"flex",alignItems:"center",justifyContent:"center"}}>
+          <div className="creators-login">
+            <div style={{textAlign:"center",marginBottom:"2.5rem"}}>
+              <div style={{fontFamily:"'Space Mono',monospace",fontSize:"0.58rem",letterSpacing:"0.4em",color:"var(--green-bright)",marginBottom:"0.8rem"}}>YOUR DASHBOARD</div>
+              <h1 style={{fontFamily:"'Boogaloo',cursive",fontSize:"clamp(2.5rem,8vw,4rem)",lineHeight:1}}>YOUR<br/><span style={{color:"var(--green-bright)"}}>EARNINGS</span></h1>
+            </div>
+            <div className="checkout-card">
+              <div className="form-group"><label className="form-label">Your Email</label><input className="form-input" type="email" placeholder="your@email.com" value={loginEmail} onChange={e => { setLoginEmail(e.target.value); setLoginError(""); }} /></div>
+              <div className="form-group"><label className="form-label">Your Promo Code</label><input className="form-input" placeholder="e.g. JOEL10" style={{textTransform:"uppercase",letterSpacing:"0.2em"}} value={loginCode} onChange={e => { setLoginCode(e.target.value.toUpperCase()); setLoginError(""); }} onKeyDown={e => e.key==="Enter" && handleLogin()} /></div>
+              {loginError && <p style={{fontFamily:"'Space Mono',monospace",fontSize:"0.6rem",color:"#e55",marginBottom:"1rem"}}>✗ {loginError}</p>}
+              <button className="btn btn-green" style={{width:"100%",justifyContent:"center",padding:"1rem"}} onClick={handleLogin} disabled={loading}>
+                {loading ? "Checking..." : "Access Dashboard →"}
+              </button>
+            </div>
+            <div style={{marginTop:"1.5rem",padding:"1rem",background:"rgba(26,107,58,0.08)",border:"1px solid rgba(26,107,58,0.2)",borderLeft:"3px solid var(--green-bright)"}}>
+              <p style={{fontFamily:"'Space Mono',monospace",fontSize:"0.58rem",color:"#888",lineHeight:1.8}}>
+                <span style={{color:"var(--green-bright)",display:"block",marginBottom:"0.4rem"}}>HOW IT WORKS</span>
+                Your code → buyer gets <strong style={{color:"var(--white)"}}>5% off</strong>, you earn <strong style={{color:"var(--white)"}}>7% commission</strong>. When balance hits 35% of total earned, withdraw or redeem for OTG clothing.
+              </p>
+            </div>
+          </div>
+        </div>
+      )}
     </div>
   );
 
@@ -2476,7 +2702,7 @@ function InstagramPage({ setPage }) {
     { img: "/hero-poster.jpg", caption: "OTG Summer Drop · Lagos Editorial", tag: "@ontogod.xyz" },
     { img: "/products-ready/otg-liberty-jersey-black-green-front.jpg", caption: "OTG Liberty Jersey — Black / Green", tag: "₦33,528" },
     { img: "/products-ready/otg-liberty-jersey-pink-front.jpg", caption: "OTG Liberty Jersey — Pink / White", tag: "DROP 01" },
-    { img: "/products-ready/otg-liberty-jersey-purple-back.jpg", caption: "OTG Liberty Jersey — 001 Back Print", tag: "LIMITED · 20 PCS" },
+    { img: "/products-ready/otg-liberty-jersey-purple-back.jpg", caption: "OTG Liberty Jersey — 001 Back Print", tag: "LIMITED · 23 PCS" },
     { img: "/products-ready/otg-nocturne-black-back.jpg", caption: "OTG Nocturne — Black & White", tag: "₦20,000" },
     { img: "/products-ready/otg-plain-tee-purple-front.jpg", caption: "OTG Plain Tee — 8 Colourways", tag: "₦15,000" },
   ];
@@ -2622,7 +2848,7 @@ function Footer({ setPage, onSizeGuide, onSupport, onNewsletter }) {
             <div style={{fontFamily:"'Syne',sans-serif",fontWeight:800,fontSize:"clamp(1.4rem,3vw,2.2rem)",textTransform:"uppercase",marginBottom:"0.4rem"}}>
               Stay In The OTG Loop.
             </div>
-            <p style={{color:"var(--text-muted)",fontSize:"0.88rem"}}>Early access to 20-piece drops, Lagos pop-ups &amp; creator codes.</p>
+            <p style={{color:"var(--text-muted)",fontSize:"0.88rem"}}>Early access to 23-piece drops, Lagos pop-ups &amp; creator codes.</p>
           </div>
           <div style={{ maxWidth: "460px", width: "100%" }}>
             <form className="newsletter-form" onSubmit={submitNewsletter}>
@@ -2887,6 +3113,28 @@ function App() {
   const [sizeGuideOpen, setSizeGuideOpen] = useState(false);
   const [sizeGuideCategory, setSizeGuideCategory] = useState("unisex");
   const [supportTab, setSupportTab] = useState(null);
+  const [stockMap, setStockMap] = useState(DEFAULT_STOCK);
+
+  useEffect(() => {
+    fetchAllInventory().then((remote) => {
+      if (remote && Object.keys(remote).length > 0) {
+        setStockMap((prev) => {
+          const next = { ...prev };
+          Object.entries(remote).forEach(([pid, sizes]) => {
+            next[pid] = { ...(next[pid] || {}), ...sizes };
+          });
+          return next;
+        });
+      }
+    });
+  }, []);
+
+  const handleUpdateStock = async (productId, nextSizeMap) => {
+    setStockMap((prev) => ({ ...prev, [productId]: nextSizeMap }));
+    const ok = await updateInventoryProduct(productId, nextSizeMap);
+    showToast(ok ? "Stock updated live ✦" : "Updated locally (check Supabase env to persist)");
+    return ok;
+  };
 
   useEffect(() => {
     try { localStorage.setItem("otg_cart", JSON.stringify(cart)); } catch {}
@@ -2976,12 +3224,12 @@ function App() {
       <CartDrawer cart={cart} open={cartOpen} onClose={() => setCartOpen(false)} removeFromCart={removeFromCart} setPage={setPage} />
 
       <main>
-        {page === "home" && <HomePage setPage={setPage} openProduct={openProduct} />}
-        {page === "shop" && <ShopPage setPage={setPage} openProduct={openProduct} />}
-        {page === "product" && selectedProduct && <ProductPage product={selectedProduct} initialColor={selectedColor} addToCart={addToCart} setPage={setPage} openSizeGuide={openSizeGuide} openSupport={setSupportTab} />}
+        {page === "home" && <HomePage setPage={setPage} openProduct={openProduct} stockMap={stockMap} />}
+        {page === "shop" && <ShopPage setPage={setPage} openProduct={openProduct} stockMap={stockMap} />}
+        {page === "product" && selectedProduct && <ProductPage product={selectedProduct} initialColor={selectedColor} addToCart={addToCart} setPage={setPage} openSizeGuide={openSizeGuide} openSupport={setSupportTab} stockMap={stockMap} />}
         {page === "checkout" && <CheckoutPage cart={cart} clearCart={clearCart} setCart={setCart} setPage={setPage} setReturnOrder={setReturnOrder} />}
         {page === "instagram" && <InstagramPage setPage={setPage} />}
-        {page === "creators" && <CreatorsPage setPage={setPage} />}
+        {page === "creators" && <CreatorsPage setPage={setPage} stockMap={stockMap} onUpdateStock={handleUpdateStock} />}
         {page === "about" && <AboutPage />}
       </main>
 
